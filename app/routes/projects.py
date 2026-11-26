@@ -142,6 +142,56 @@ def api_download_project(body: DownloadProjectBody) -> dict[str, Any]:
     return {"ok": True, "project": proj, "job": job}
 
 
+class CreateMotionProjectBody(BaseModel):
+    name: str = "Motion_Scene"
+    aspect: str = "9:16"
+    duration_s: float = 10.0
+    fps: float = 30.0
+    bg_color: str = "#0A0E17"
+    template_id: str | None = None
+
+
+@router.post("/projects/create-motion", dependencies=[Depends(require_auth)])
+def api_create_motion_project(body: CreateMotionProjectBody) -> dict[str, Any]:
+    """Create a blank Full-Canvas Motion Graphics / Faceless Explainer project (no source video required)."""
+    aspect_dims = {
+        "9:16": (1080, 1920),
+        "16:9": (1920, 1080),
+        "1:1": (1080, 1080),
+        "4:5": (1080, 1350),
+    }
+    w, h = aspect_dims.get(body.aspect.strip(), (1080, 1920))
+    dur = max(1.0, min(600.0, float(body.duration_s or 10.0)))
+    fps_val = max(15.0, min(60.0, float(body.fps or 30.0)))
+    pid = uuid.uuid4().hex[:10]
+    proj_name = body.name.strip() or f"motion_{pid[:6]}"
+    proj_dir = get_video_root() / f"{slug(proj_name)}_{pid[:6]}"
+    proj_dir.mkdir(parents=True, exist_ok=True)
+
+    synthetic_probe = {
+        "duration_s": dur,
+        "video": {"width": w, "height": h, "fps": fps_val, "fps_raw": f"{int(round(fps_val))}/1"},
+        "audio": None,
+        "mode": "motion_scene",
+    }
+    proj = create_project(
+        name=proj_name,
+        dir_path=proj_dir,
+        source_path=None,
+        probe=synthetic_probe,
+        status="ready",
+        project_id=pid,
+    )
+    save_manifest(proj_dir, {"mode": "motion_scene", "bg_color": body.bg_color or "#0A0E17", "overlays": []})
+
+    if body.template_id:
+        from app.tools.templates import apply_motion_template
+
+        apply_motion_template(proj_dir, body.template_id, start_s=0.0, duration_s=min(dur, 6.0))
+
+    return {"ok": True, "project": proj}
+
+
 @router.get("/projects/{project_id}", dependencies=[Depends(require_auth)])
 def api_get_project(project_id: str) -> dict[str, Any]:
     proj = get_project(project_id)

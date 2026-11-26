@@ -93,6 +93,88 @@ MOTION_TEMPLATES: dict[str, dict[str, Any]] = {
             "right_body": "ඩිජිටල්කරණය සහ 100% විනිවිදභාවය",
         },
     },
+    "animated_bar_chart": {
+        "id": "animated_bar_chart",
+        "name": "Animated Data Bar Chart",
+        "category": "data_viz",
+        "description": "Spring-animated 4-column broadcast bar chart with glowing caps & live numeric count-up for budgets, GDP, or poll stats.",
+        "supported_aspects": ["16:9", "9:16", "1:1"],
+        "default_duration_s": 6.0,
+        "slots": {
+            "title": "ජාතික වර්ධන දත්ත (2023–2026)",
+            "subtitle": "ප්‍රතිශතාත්මක සංසන්දනය | LIVE DATA",
+            "bars": "2023:32, 2024:54, 2025:76, 2026:94",
+            "unit": "%",
+        },
+    },
+    "kinetic_sinhala_hook": {
+        "id": "kinetic_sinhala_hook",
+        "name": "Kinetic Word-Slam Typography",
+        "category": "social_reel",
+        "description": "High-retention word-by-word kinetic slam typography engineered for faceless Reels, Shorts & explosive 0-3s hooks.",
+        "supported_aspects": ["9:16", "16:9", "1:1"],
+        "default_duration_s": 4.5,
+        "slots": {
+            "kicker": "MUST WATCH · 2026",
+            "text": "ඇත්තටම මේ අලුත් වෙනස රටම හොල්ලනවා!",
+            "accent_word": "වෙනස",
+            "subtext": "AgentCut Motion Studio",
+        },
+    },
+    "social_comment_popup": {
+        "id": "social_comment_popup",
+        "name": "Social Comment Reply Card",
+        "category": "social_reel",
+        "description": "Glassmorphic Facebook/YouTube viewer comment popup with avatar monogram, verified pill & spring bounce entrance.",
+        "supported_aspects": ["9:16", "16:9", "1:1"],
+        "default_duration_s": 5.0,
+        "slots": {
+            "author": "Kasun Perera",
+            "handle": "@kasun_lk · Top Fan",
+            "comment": "මේක ඇත්තටම සුපිරි පැහැදිලි කිරීමක්! තව මේ වගේ වීඩියෝ දාන්න 🔥",
+            "likes": "2.4K",
+        },
+    },
+    "breaking_news_ticker": {
+        "id": "breaking_news_ticker",
+        "name": "Breaking News Live Ticker",
+        "category": "broadcast",
+        "description": "Broadcast TV bottom breaking-news ticker with pulsing LIVE dot, category pill & jitter-free t-driven marquee.",
+        "supported_aspects": ["16:9", "9:16"],
+        "default_duration_s": 8.0,
+        "slots": {
+            "tag": "BREAKING",
+            "headline": "විශේෂ ප්‍රවෘත්ති: ඩිජිටල් ආර්ථික ප්‍රතිසංස්කරණ පනත සම්මතයි  •  Clean Sri Lanka නව ව්‍යාපෘති ඇරඹේ  •  තාක්ෂණ අපනයන 34% කින් ඉහළට",
+        },
+    },
+    "three_d_stat_pillar": {
+        "id": "three_d_stat_pillar",
+        "name": "3D Rotating Stat Monolith",
+        "category": "3d",
+        "description": "True 3D perspective glass monolith with rotating 3D wireframe globe canvas, specular sweep & glowing KPI counter.",
+        "supported_aspects": ["9:16", "16:9", "1:1"],
+        "default_duration_s": 6.0,
+        "slots": {
+            "kicker": "3D ANALYTICS · 2026",
+            "metric": "Rs. 450B",
+            "headline": "ඩිජිටල් ආර්ථික ඉලක්කය",
+            "caption": "පසුගිය වසරට වඩා +34% වර්ධනයක්",
+        },
+    },
+    "three_d_phone_showcase": {
+        "id": "three_d_phone_showcase",
+        "name": "3D Smartphone Showcase",
+        "category": "3d",
+        "description": "Deterministic 3D orbiting smartphone mockup with floating notification card, studio rim glow & editable screen headline.",
+        "supported_aspects": ["9:16", "16:9", "1:1"],
+        "default_duration_s": 6.0,
+        "slots": {
+            "app_name": "AGENTCUT STUDIO",
+            "screen_title": "AI වීඩියෝ එඩිටින් තත්පර 60න්!",
+            "screen_sub": "Sinhala · Tamil · English Auto Captions & 3D Motion",
+            "badge": "LIVE DEMO 2026",
+        },
+    },
 }
 
 
@@ -160,6 +242,18 @@ def _base_html(title: str, body_html: str, css_extra: str, frame_js: str, durati
   const clamp = (x, a = 0, b = 1) => Math.max(a, Math.min(b, x));
   const easeOut = x => 1 - Math.pow(1 - clamp(x), 3);
   const easeIn = x => Math.pow(clamp(x), 3);
+  const easeOutBack = (x, s = 1.55) => {{ const c = clamp(x) - 1; return 1 + (s + 1) * Math.pow(c, 3) + s * Math.pow(c, 2); }};
+  const spring = (t, stiffness = 170, damping = 16) => {{
+    const s = Math.max(0, Number(t || 0));
+    if (s <= 0) return 0;
+    const w0 = Math.sqrt(stiffness);
+    const zeta = damping / (2 * w0);
+    if (zeta < 1) {{
+      const wd = w0 * Math.sqrt(1 - zeta * zeta);
+      return 1 - Math.exp(-zeta * w0 * s) * (Math.cos(wd * s) + (zeta * w0 / wd) * Math.sin(wd * s));
+    }}
+    return 1 - Math.exp(-w0 * s) * (1 + w0 * s);
+  }};
   const env = (t, inDur = 0.45, outDur = 0.40) => {{
     const aIn = easeOut(t / Math.max(0.05, inDur));
     const aOut = t > (DUR - outDur) ? 1 - easeIn((t - (DUR - outDur)) / Math.max(0.05, outDur)) : 1;
@@ -393,8 +487,8 @@ def build_template_html(template_id: str, params: dict[str, Any] | None, duratio
         """
         return _base_html(tpl["name"], body, css, js, duration_s, brandkit)
 
-    # split_comparison_card
-    css = """
+    if template_id == "split_comparison_card":
+        css = """
     .cmp-wrap {
       position: absolute; left: 50%; top: 50%; width: 84vw; max-width: 1180px;
       background: rgba(11,17,32,0.93);
@@ -415,7 +509,7 @@ def build_template_html(template_id: str, params: dict[str, Any] | None, duratio
     .cmp-right .cmp-ct { color: #6EE7B7; }
     .cmp-cb { font-size: 30px; font-weight: 600; line-height: 1.35; color: #F8FAFC; }
     """
-    body = f"""
+        body = f"""
     <div class="cmp-wrap" id="cmp-root" data-va-id="comparison_card" data-va-label="Comparison Card" data-va-text-target="none">
       <div class="cmp-head" data-va-id="header" data-va-label="Comparison Header">{_esc(slots['header'])}</div>
       <div class="cmp-grid">
@@ -430,7 +524,7 @@ def build_template_html(template_id: str, params: dict[str, Any] | None, duratio
       </div>
     </div>
     """
-    js = """
+        js = """
     const root = document.getElementById('cmp-root');
     const left = document.getElementById('cmp-left');
     const right = document.getElementById('cmp-right');
@@ -439,6 +533,386 @@ def build_template_html(template_id: str, params: dict[str, Any] | None, duratio
     root.style.transform = `translate3d(-50%, -50%, 0) scale(${(0.92 + 0.08 * easeOut(t / 0.40)).toFixed(4)})`;
     left.style.opacity = easeOut((t - 0.12) / 0.35).toFixed(4);
     right.style.opacity = easeOut((t - 0.30) / 0.35).toFixed(4);
+    """
+        return _base_html(tpl["name"], body, css, js, duration_s, brandkit)
+
+    if template_id == "animated_bar_chart":
+        raw_bars = [item.strip() for item in str(slots.get("bars", "")).split(",") if ":" in item]
+        parsed: list[tuple[str, float]] = []
+        for item in raw_bars[:6]:
+            lbl, val_s = item.split(":", 1)
+            try:
+                val = max(0.0, float(val_s.strip()))
+            except ValueError:
+                val = 50.0
+            parsed.append((lbl.strip(), val))
+        if not parsed:
+            parsed = [("2023", 32.0), ("2024", 54.0), ("2025", 76.0), ("2026", 94.0)]
+        max_v = max(v for _, v in parsed) or 100.0
+        unit = _esc(slots.get("unit", "%"))
+        cols_html = []
+        for idx, (lbl, val) in enumerate(parsed):
+            pct = max(8.0, min(100.0, (val / max_v) * 100.0))
+            cols_html.append(
+                f'<div class="bar-col">'
+                f'  <div class="bar-val" id="bv-{idx}">0{unit}</div>'
+                f'  <div class="bar-track"><div class="bar-fill" id="bf-{idx}" data-pct="{pct:.2f}" data-val="{val:.2f}"></div></div>'
+                f'  <div class="bar-lbl">{_esc(lbl)}</div>'
+                f'</div>'
+            )
+        css = """
+    .chart-card {
+      position: absolute; left: 50%; top: 50%; width: min(86vw, 980px);
+      transform: translate(-50%, -50%);
+      background: linear-gradient(155deg, rgba(11,17,32,0.95), rgba(15,23,42,0.90));
+      border: 1.5px solid rgba(56,189,248,0.35);
+      border-radius: 28px; padding: 34px 40px;
+      box-shadow: 0 32px 80px rgba(0,0,0,0.68), inset 0 1px 0 rgba(255,255,255,0.12);
+    }
+    .chart-sub { font-size: 18px; font-weight: 800; letter-spacing: 0.14em; color: var(--va-accent); text-transform: uppercase; margin-bottom: 6px; }
+    .chart-title { font-size: 38px; font-weight: 800; color: var(--va-text); margin-bottom: 28px; }
+    .chart-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(110px, 1fr)); gap: 26px; align-items: end; height: 320px; padding-top: 24px; border-bottom: 2px solid rgba(255,255,255,0.14); }
+    .bar-col { display: flex; flex-direction: column; align-items: center; height: 100%; justify-content: flex-end; gap: 10px; }
+    .bar-val { font-family: var(--va-font-en); font-size: 28px; font-weight: 900; color: var(--va-primary); font-variant-numeric: tabular-nums; }
+    .bar-track { width: 72%; height: 220px; display: flex; align-items: flex-end; background: rgba(255,255,255,0.04); border-radius: 14px 14px 4px 4px; overflow: hidden; }
+    .bar-fill { width: 100%; height: 0%; border-radius: 14px 14px 4px 4px; background: linear-gradient(180deg, var(--va-primary), var(--va-accent)); box-shadow: 0 0 28px rgba(56,189,248,0.45); }
+    .bar-lbl { font-size: 22px; font-weight: 700; color: var(--va-muted); padding: 10px 0 4px; }
+    """
+        body = f"""
+    <div class="chart-card" id="chart-root" data-va-id="bar_chart" data-va-label="Bar Chart Card" data-va-text-target="none">
+      <div class="chart-sub" data-va-id="subtitle" data-va-label="Chart Subtitle">{_esc(slots['subtitle'])}</div>
+      <div class="chart-title" data-va-id="title" data-va-label="Chart Title">{_esc(slots['title'])}</div>
+      <div class="chart-grid">{''.join(cols_html)}</div>
+    </div>
+    """
+        js = f"""
+    const root = document.getElementById('chart-root');
+    const e = env(t, 0.42, 0.42);
+    const sc = 0.90 + 0.10 * spring(t, 180, 18);
+    root.style.opacity = e.toFixed(4);
+    root.style.transform = `translate3d(-50%, -50%, 0) scale(${{sc.toFixed(4)}})`;
+    const unit = {json.dumps(slots.get('unit', '%'))};
+    const count = {len(parsed)};
+    for (let i = 0; i < count; i++) {{
+      const fill = document.getElementById('bf-' + i);
+      const valEl = document.getElementById('bv-' + i);
+      const p = clamp(spring(Math.max(0, t - 0.18 - i * 0.14), 140, 16), 0, 1.06);
+      const targetPct = parseFloat(fill.dataset.pct || '50');
+      const targetVal = parseFloat(fill.dataset.val || '50');
+      fill.style.height = (Math.min(100, targetPct * p)).toFixed(2) + '%';
+      const curNum = Math.round(targetVal * clamp(p, 0, 1));
+      valEl.textContent = curNum + unit;
+    }}
+    """
+        return _base_html(tpl["name"], body, css, js, duration_s, brandkit)
+
+    if template_id == "kinetic_sinhala_hook":
+        words = [w for w in str(slots.get("text", "")).split() if w]
+        accent = str(slots.get("accent_word", "")).strip()
+        word_spans = []
+        for idx, w in enumerate(words):
+            is_hi = bool(accent and accent in w)
+            cls = "kw kw-hi" if is_hi else "kw"
+            word_spans.append(f'<span class="{cls}" id="kw-{idx}">{_esc(w)}</span>')
+        css = """
+    .kin-bg {
+      position: absolute; inset: 0;
+      background-image: radial-gradient(rgba(56,189,248,0.16) 1.5px, transparent 1.5px);
+      background-size: 42px 42px;
+      mask-image: radial-gradient(circle at 50% 50%, black 25%, transparent 78%);
+    }
+    .kin-wrap {
+      position: absolute; left: 50%; top: 50%; width: min(88vw, 1020px);
+      transform: translate(-50%, -50%); text-align: center;
+    }
+    .kin-kicker {
+      display: inline-block; padding: 10px 24px; border-radius: 999px;
+      background: rgba(56,189,248,0.18); border: 1.5px solid rgba(56,189,248,0.55);
+      color: var(--va-accent); font-family: var(--va-font-en); font-size: 22px; font-weight: 900; letter-spacing: 0.16em;
+      margin-bottom: 26px;
+    }
+    .kin-words {
+      display: flex; flex-wrap: wrap; justify-content: center; gap: 14px 18px;
+      font-size: clamp(48px, 6.2vw, 84px); font-weight: 900; line-height: 1.2;
+      text-shadow: 0 12px 38px rgba(0,0,0,0.75);
+    }
+    .kw { display: inline-block; padding: 4px 10px; border-radius: 14px; color: #FFFFFF; opacity: 0; }
+    .kw-hi { background: var(--va-primary); color: #0B1120; text-shadow: none; box-shadow: 0 14px 36px rgba(245,176,65,0.45); }
+    .kin-sub { margin-top: 28px; font-size: 24px; font-weight: 600; color: var(--va-muted); letter-spacing: 0.06em; }
+    """
+        body = f"""
+    <div class="kin-bg" id="kin-bg"></div>
+    <div class="kin-wrap" id="kin-root" data-va-id="kinetic_card" data-va-label="Kinetic Hook" data-va-text-target="none">
+      <div class="kin-kicker" data-va-id="kicker" data-va-label="Kicker Badge">{_esc(slots['kicker'])}</div>
+      <div class="kin-words" data-va-id="headline" data-va-label="Kinetic Words">{''.join(word_spans)}</div>
+      <div class="kin-sub" data-va-id="subtext" data-va-label="Subtext">{_esc(slots['subtext'])}</div>
+    </div>
+    """
+        js = f"""
+    const root = document.getElementById('kin-root');
+    const bg = document.getElementById('kin-bg');
+    const e = env(t, 0.25, 0.38);
+    root.style.opacity = e.toFixed(4);
+    bg.style.opacity = (0.75 * e).toFixed(4);
+    bg.style.transform = `translate3d(0, ${{(t * -18).toFixed(1)}}px, 0)`;
+    const n = {len(words)};
+    for (let i = 0; i < n; i++) {{
+      const el = document.getElementById('kw-' + i);
+      if (!el) continue;
+      const dt = t - 0.12 - i * 0.14;
+      const p = clamp(spring(dt, 240, 17), 0, 1.15);
+      el.style.opacity = clamp(dt / 0.12, 0, 1).toFixed(4);
+      el.style.transform = `translate3d(0, ${{((1 - p) * 44).toFixed(1)}}px, 0) scale(${{(0.72 + 0.28 * p).toFixed(4)}})`;
+    }}
+    """
+        return _base_html(tpl["name"], body, css, js, duration_s, brandkit)
+
+    if template_id == "social_comment_popup":
+        author = str(slots.get("author", "User"))
+        initials = "".join(p[0].upper() for p in author.split()[:2]) or "U"
+        css = """
+    .sc-card {
+      position: absolute; left: 50%; top: 24%; width: min(84vw, 760px);
+      transform: translate(-50%, -50%);
+      background: rgba(15,23,42,0.92);
+      border: 1.5px solid rgba(255,255,255,0.18);
+      border-radius: 26px; padding: 26px 30px;
+      box-shadow: 0 28px 70px rgba(0,0,0,0.62);
+      backdrop-filter: blur(18px);
+    }
+    .sc-top { display: flex; align-items: center; gap: 16px; margin-bottom: 14px; }
+    .sc-av {
+      width: 58px; height: 58px; border-radius: 999px;
+      background: linear-gradient(135deg, var(--va-accent), var(--va-primary));
+      display: flex; align-items: center; justify-content: center;
+      font-family: var(--va-font-en); font-size: 24px; font-weight: 900; color: #0B1120;
+    }
+    .sc-name { font-size: 24px; font-weight: 800; color: #FFFFFF; }
+    .sc-handle { font-size: 16px; color: var(--va-accent); font-weight: 600; }
+    .sc-body { font-size: 32px; font-weight: 700; line-height: 1.35; color: #F8FAFC; }
+    .sc-foot { margin-top: 16px; display: flex; align-items: center; gap: 14px; font-size: 18px; font-weight: 700; color: var(--va-primary); }
+    """
+        body = f"""
+    <div class="sc-card" id="sc-root" data-va-id="comment_card" data-va-label="Social Comment" data-va-text-target="none">
+      <div class="sc-top">
+        <div class="sc-av">{_esc(initials)}</div>
+        <div>
+          <div class="sc-name" data-va-id="author" data-va-label="Comment Author">{_esc(author)}</div>
+          <div class="sc-handle" data-va-id="handle" data-va-label="Author Handle">{_esc(slots['handle'])}</div>
+        </div>
+      </div>
+      <div class="sc-body" data-va-id="comment" data-va-label="Comment Text">{_esc(slots['comment'])}</div>
+      <div class="sc-foot">
+        <span data-va-id="likes" data-va-label="Reaction Count">❤️ {_esc(slots['likes'])}</span>
+        <span style="color:var(--va-muted);font-weight:500;">· Replying to comment</span>
+      </div>
+    </div>
+    """
+        js = """
+    const root = document.getElementById('sc-root');
+    const e = env(t, 0.35, 0.35);
+    const p = spring(t, 210, 16);
+    const ty = (1 - p) * -40;
+    root.style.opacity = e.toFixed(4);
+    root.style.transform = `translate3d(-50%, calc(-50% + ${ty.toFixed(1)}px), 0) scale(${(0.84 + 0.16 * p).toFixed(4)})`;
+    """
+        return _base_html(tpl["name"], body, css, js, duration_s, brandkit)
+
+    if template_id == "breaking_news_ticker":
+        css = """
+    .tk-bar {
+      position: absolute; left: 0; right: 0; bottom: 4.5%; height: 78px;
+      display: flex; align-items: center; overflow: hidden;
+      background: linear-gradient(90deg, rgba(11,17,32,0.96), rgba(15,23,42,0.92));
+      border-top: 3px solid var(--va-danger);
+      border-bottom: 1.5px solid rgba(255,255,255,0.12);
+      box-shadow: 0 -10px 40px rgba(0,0,0,0.55);
+    }
+    .tk-tag {
+      flex-shrink: 0; height: 100%; padding: 0 28px;
+      display: flex; align-items: center; gap: 12px;
+      background: var(--va-danger); color: #FFFFFF;
+      font-family: var(--va-font-en); font-size: 24px; font-weight: 900; letter-spacing: 0.12em;
+      z-index: 2;
+    }
+    .tk-dot { width: 12px; height: 12px; border-radius: 999px; background: #FFFFFF; }
+    .tk-track { flex: 1; overflow: hidden; white-space: nowrap; position: relative; }
+    .tk-text {
+      display: inline-block; padding-left: 36px;
+      font-size: 30px; font-weight: 700; color: #F8FAFC; white-space: nowrap;
+    }
+    """
+        body = f"""
+    <div class="tk-bar" id="tk-root" data-va-id="ticker_bar" data-va-label="News Ticker Bar" data-va-text-target="none">
+      <div class="tk-tag"><span class="tk-dot" id="tk-dot"></span><span data-va-id="tag" data-va-label="Ticker Tag">{_esc(slots['tag'])}</span></div>
+      <div class="tk-track">
+        <div class="tk-text" id="tk-text" data-va-id="headline" data-va-label="Ticker Headline">{_esc(slots['headline'])} &nbsp;&nbsp; • &nbsp;&nbsp; {_esc(slots['headline'])}</div>
+      </div>
+    </div>
+    """
+        js = """
+    const root = document.getElementById('tk-root');
+    const dot = document.getElementById('tk-dot');
+    const txt = document.getElementById('tk-text');
+    const e = env(t, 0.35, 0.35);
+    root.style.opacity = e.toFixed(4);
+    root.style.transform = `translate3d(0, ${((1 - easeOut(t / 0.35)) * 84).toFixed(1)}px, 0)`;
+    dot.style.opacity = (0.35 + 0.65 * Math.abs(Math.sin(t * 5.0))).toFixed(3);
+    const shift = (t * 165) % Math.max(600, txt.scrollWidth / 2);
+    txt.style.transform = `translate3d(${(-shift).toFixed(1)}px, 0, 0)`;
+    """
+        return _base_html(tpl["name"], body, css, js, duration_s, brandkit)
+
+    if template_id == "three_d_stat_pillar":
+        css = """
+    .td-scene {
+      position: absolute; inset: 0;
+      display: flex; align-items: center; justify-content: center;
+      perspective: 1300px;
+    }
+    #td-globe {
+      position: absolute; inset: 0; width: 100%; height: 100%; pointer-events: none;
+    }
+    .td-card {
+      position: relative; width: min(82vw, 760px);
+      transform-style: preserve-3d;
+      background: linear-gradient(145deg, rgba(15,23,42,0.92), rgba(11,17,32,0.88));
+      border: 2px solid rgba(56,189,248,0.45);
+      border-radius: 32px; padding: 44px 48px; text-align: center;
+      box-shadow: 0 40px 90px rgba(0,0,0,0.72), 0 0 60px rgba(56,189,248,0.22);
+    }
+    .td-kicker {
+      display: inline-block; transform: translateZ(36px);
+      padding: 8px 20px; border-radius: 999px;
+      background: rgba(245,176,65,0.18); border: 1px solid rgba(245,176,65,0.6);
+      color: var(--va-primary); font-family: var(--va-font-en); font-size: 18px; font-weight: 800; letter-spacing: 0.16em;
+    }
+    .td-metric {
+      transform: translateZ(65px); margin-top: 20px;
+      font-family: var(--va-font-en); font-size: clamp(64px, 8vw, 118px); font-weight: 900; line-height: 1.02;
+      background: linear-gradient(135deg, #FFFFFF 20%, var(--va-primary) 85%);
+      -webkit-background-clip: text; color: transparent;
+      filter: drop-shadow(0 16px 28px rgba(0,0,0,0.55));
+    }
+    .td-head { transform: translateZ(42px); margin-top: 16px; font-size: 38px; font-weight: 800; color: #F8FAFC; }
+    .td-cap { transform: translateZ(26px); margin-top: 10px; font-size: 22px; color: var(--va-accent); font-weight: 600; }
+    """
+        body = f"""
+    <div class="td-scene">
+      <canvas id="td-globe"></canvas>
+      <div class="td-card" id="td-card" data-va-id="three_d_card" data-va-label="3D Stat Monolith" data-va-text-target="none">
+        <div class="td-kicker" data-va-id="kicker" data-va-label="3D Kicker">{_esc(slots['kicker'])}</div>
+        <div class="td-metric" data-va-id="metric" data-va-label="3D Metric">{_esc(slots['metric'])}</div>
+        <div class="td-head" data-va-id="headline" data-va-label="3D Headline">{_esc(slots['headline'])}</div>
+        <div class="td-cap" data-va-id="caption" data-va-label="3D Caption">{_esc(slots['caption'])}</div>
+      </div>
+    </div>
+    """
+        js = """
+    const card = document.getElementById('td-card');
+    const cvs = document.getElementById('td-globe');
+    const w = window.innerWidth || 1920, h = window.innerHeight || 1080;
+    if (cvs.width !== w || cvs.height !== h) { cvs.width = w; cvs.height = h; }
+    const ctx = cvs.getContext('2d');
+    ctx.clearRect(0, 0, w, h);
+    const e = env(t, 0.45, 0.45);
+
+    const cx = w * 0.5, cy = h * 0.5, R = Math.min(w, h) * 0.40;
+    ctx.save();
+    ctx.globalAlpha = 0.42 * e;
+    ctx.strokeStyle = getComputedStyle(document.documentElement).getPropertyValue('--va-accent').trim() || '#38BDF8';
+    ctx.lineWidth = 2;
+    for (let ring = 0; ring < 3; ring++) {
+      ctx.beginPath();
+      const tilt = 0.45 + ring * 0.42;
+      const rotY = t * (0.55 + ring * 0.18) + ring * 1.1;
+      for (let i = 0; i <= 72; i++) {
+        const a = (i / 72) * Math.PI * 2;
+        let x = Math.cos(a) * R, y = Math.sin(a) * R * Math.cos(tilt), z = Math.sin(a) * R * Math.sin(tilt);
+        const rx = x * Math.cos(rotY) - z * Math.sin(rotY);
+        const rz = x * Math.sin(rotY) + z * Math.cos(rotY);
+        const persp = 900 / (900 - rz);
+        const px = cx + rx * persp, py = cy + y * persp;
+        if (i === 0) ctx.moveTo(px, py); else ctx.lineTo(px, py);
+      }
+      ctx.stroke();
+    }
+    ctx.restore();
+
+    const p = spring(t, 130, 15);
+    const ry = Math.sin(t * 0.9) * 14 + (1 - p) * -28;
+    const rx = Math.cos(t * 0.7) * 7 + (1 - p) * 14;
+    card.style.opacity = e.toFixed(4);
+    card.style.transform = `scale(${(0.84 + 0.16 * p).toFixed(4)}) rotateY(${ry.toFixed(2)}deg) rotateX(${rx.toFixed(2)}deg)`;
+    """
+        return _base_html(tpl["name"], body, css, js, duration_s, brandkit)
+
+    # 12th template: three_d_phone_showcase
+    css = """
+    .ph-scene {
+      position: absolute; inset: 0;
+      display: flex; align-items: center; justify-content: center;
+      perspective: 1500px;
+    }
+    .ph-glow {
+      position: absolute; width: 520px; height: 520px; border-radius: 999px;
+      background: radial-gradient(circle, rgba(56,189,248,0.34), rgba(245,176,65,0.14) 45%, transparent 72%);
+      filter: blur(24px);
+    }
+    .ph-body {
+      position: relative; width: 390px; height: 760px;
+      transform-style: preserve-3d;
+      border-radius: 52px; padding: 16px;
+      background: linear-gradient(145deg, #27272A, #09090B);
+      border: 3px solid rgba(255,255,255,0.22);
+      box-shadow: 0 46px 100px rgba(0,0,0,0.82), inset 0 0 0 2px rgba(255,255,255,0.08);
+    }
+    .ph-screen {
+      width: 100%; height: 100%; border-radius: 38px; overflow: hidden;
+      background: linear-gradient(175deg, #0F172A 0%, #090D18 100%);
+      display: flex; flex-direction: column; justify-content: space-between; padding: 34px 26px;
+      position: relative;
+    }
+    .ph-notch { width: 112px; height: 26px; border-radius: 999px; background: #000000; margin: 0 auto 24px; }
+    .ph-app { font-family: var(--va-font-en); font-size: 16px; font-weight: 900; letter-spacing: 0.18em; color: var(--va-accent); text-align: center; }
+    .ph-title { font-size: 40px; font-weight: 900; line-height: 1.22; color: #FFFFFF; text-align: center; margin-top: 28px; }
+    .ph-sub { font-size: 20px; line-height: 1.45; color: var(--va-muted); text-align: center; margin-top: 16px; }
+    .ph-pill {
+      transform: translateZ(48px);
+      margin-top: auto; padding: 14px 20px; border-radius: 18px; text-align: center;
+      background: linear-gradient(135deg, var(--va-primary), #F97316);
+      color: #0B1120; font-family: var(--va-font-en); font-size: 18px; font-weight: 900; letter-spacing: 0.1em;
+      box-shadow: 0 18px 40px rgba(245,176,65,0.45);
+    }
+    """
+    body = f"""
+    <div class="ph-scene">
+      <div class="ph-glow" id="ph-glow"></div>
+      <div class="ph-body" id="ph-body" data-va-id="phone_mockup" data-va-label="3D Phone Mockup" data-va-text-target="none">
+        <div class="ph-screen">
+          <div>
+            <div class="ph-notch"></div>
+            <div class="ph-app" data-va-id="app_name" data-va-label="App Brand">{_esc(slots['app_name'])}</div>
+            <div class="ph-title" data-va-id="screen_title" data-va-label="Screen Headline">{_esc(slots['screen_title'])}</div>
+            <div class="ph-sub" data-va-id="screen_sub" data-va-label="Screen Subtitle">{_esc(slots['screen_sub'])}</div>
+          </div>
+          <div class="ph-pill" data-va-id="badge" data-va-label="CTA Pill">{_esc(slots['badge'])}</div>
+        </div>
+      </div>
+    </div>
+    """
+    js = """
+    const phone = document.getElementById('ph-body');
+    const glow = document.getElementById('ph-glow');
+    const e = env(t, 0.45, 0.45);
+    const p = spring(t, 125, 15);
+    const rotY = Math.sin(t * 0.85) * 20 + (1 - p) * -42;
+    const rotX = 6 + Math.cos(t * 0.65) * 6;
+    const floatY = Math.sin(t * 1.8) * 10 + (1 - p) * 60;
+    const fit = Math.min(1, (window.innerHeight * 0.82) / 760);
+    phone.style.opacity = e.toFixed(4);
+    phone.style.transform = `translate3d(0, ${floatY.toFixed(1)}px, 0) scale(${(fit * (0.86 + 0.14 * p)).toFixed(4)}) rotateY(${rotY.toFixed(2)}deg) rotateX(${rotX.toFixed(2)}deg)`;
+    glow.style.opacity = (0.85 * e).toFixed(4);
     """
     return _base_html(tpl["name"], body, css, js, duration_s, brandkit)
 

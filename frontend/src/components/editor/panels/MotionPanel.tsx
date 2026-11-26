@@ -14,12 +14,15 @@ interface Props {
 
 export function MotionPanel({ projectId, currentTime, brandkit, onOverlayCreated, onRefresh, onNotify }: Props) {
   const [templates, setTemplates] = useState<MotionTemplate[]>([]);
+  const [category, setCategory] = useState<string>("all");
   const [selected, setSelected] = useState<MotionTemplate | null>(null);
   const [slots, setSlots] = useState<Record<string, string>>({});
   const [durS, setDurS] = useState(5.0);
   const [showBrand, setShowBrand] = useState(false);
   const [bkDraft, setBkDraft] = useState<BrandKit | null>(brandkit || null);
   const [busy, setBusy] = useState(false);
+
+  const visibleTemplates = category === "all" ? templates : templates.filter((t) => t.category === category);
 
   useEffect(() => {
     api
@@ -116,10 +119,35 @@ export function MotionPanel({ projectId, currentTime, brandkit, onOverlayCreated
           </div>
         )}
 
+        {/* Category Filter Pills (12 Templates: 3D, Data Viz, Social, Broadcast, Explainer) */}
+        <div className="flex flex-wrap gap-1">
+          {[
+            { id: "all", label: `All (${templates.length})` },
+            { id: "3d", label: "3D" },
+            { id: "data_viz", label: "Data Viz" },
+            { id: "social_reel", label: "Reels" },
+            { id: "broadcast", label: "Broadcast" },
+            { id: "explainer", label: "Explainer" },
+          ].map((cat) => (
+            <button
+              key={cat.id}
+              onClick={() => setCategory(cat.id)}
+              className={`rounded-full px-2 py-0.5 text-[10px] font-medium transition ${
+                category === cat.id
+                  ? "bg-[#2EA8FF] text-[#05080D]"
+                  : "border border-white/10 bg-[#0D0D0F] text-zinc-400 hover:text-white"
+              }`}
+            >
+              {cat.label}
+            </button>
+          ))}
+        </div>
+
         {/* Template Grid */}
         <div className="grid grid-cols-2 gap-1.5">
-          {templates.map((tpl) => {
+          {visibleTemplates.map((tpl) => {
             const isSel = selected?.id === tpl.id;
+            const is3d = tpl.category === "3d";
             return (
               <button
                 key={tpl.id}
@@ -135,7 +163,11 @@ export function MotionPanel({ projectId, currentTime, brandkit, onOverlayCreated
                 }`}
               >
                 <div className="truncate text-[11px] font-semibold">{tpl.name.replace("Sri Lanka ", "")}</div>
-                <div className="mt-0.5 text-[9px] uppercase text-zinc-500">{tpl.category}</div>
+                <div className="mt-0.5 flex items-center gap-1 text-[9px] uppercase">
+                  <span className={is3d ? "font-bold text-[#2EA8FF]" : "text-zinc-500"}>
+                    {tpl.category.replace("_", " ")}
+                  </span>
+                </div>
               </button>
             );
           })}

@@ -1,12 +1,12 @@
 import { useRef, useState } from "react";
-import { Clock, FolderInput, FolderOpen, Link2, Play, Trash2, Upload } from "lucide-react";
+import { Clock, FolderInput, FolderOpen, Link2, Play, Sparkles, Trash2, Upload } from "lucide-react";
 import { api } from "../api";
 import type { Project } from "../types";
 
 interface Props {
   projects: Project[];
   discoverable: Array<{ folder: string; source_file: string; host_path: string }>;
-  onSelectProject: (id: string) => void;
+  onSelectProject: (id: string, initialTool?: string) => void;
   onRefresh: () => void;
   onNotify: (msg: string, kind?: "ok" | "err") => void;
 }
@@ -27,6 +27,32 @@ export function Dashboard({ projects, discoverable, onSelectProject, onRefresh, 
   const [url, setUrl] = useState("");
   const [urlName, setUrlName] = useState("");
   const [downloading, setDownloading] = useState(false);
+
+  const [motionName, setMotionName] = useState("");
+  const [motionAspect, setMotionAspect] = useState<"9:16" | "16:9" | "1:1">("9:16");
+  const [motionTemplate, setMotionTemplate] = useState("three_d_stat_pillar");
+  const [creatingMotion, setCreatingMotion] = useState(false);
+
+  const handleCreateMotion = async () => {
+    setCreatingMotion(true);
+    try {
+      const res = await api.createMotionProject({
+        name: motionName.trim() || "Motion_Explainer",
+        aspect: motionAspect,
+        duration_s: 6.0,
+        bg_color: "#0A0E17",
+        template_id: motionTemplate || undefined,
+      });
+      setMotionName("");
+      onNotify(`Created 3D / Motion Scene "${res.project.name}"!`, "ok");
+      onRefresh();
+      onSelectProject(res.project.id, "motion");
+    } catch (e: any) {
+      onNotify(e.message, "err");
+    } finally {
+      setCreatingMotion(false);
+    }
+  };
 
   const handleFile = async (file: File | undefined) => {
     if (!file) return;
@@ -86,8 +112,8 @@ export function Dashboard({ projects, discoverable, onSelectProject, onRefresh, 
 
   return (
     <main className="mx-auto max-w-[1440px] space-y-8 px-4 py-7 sm:px-6">
-      {/* Create Project Dual Cards */}
-      <section className="grid gap-5 lg:grid-cols-2">
+      {/* Create Project Triple Cards */}
+      <section className="grid gap-5 lg:grid-cols-3">
         {/* Upload MP4 */}
         <div
           onDragOver={(e) => e.preventDefault()}
@@ -166,6 +192,59 @@ export function Dashboard({ projects, discoverable, onSelectProject, onRefresh, 
               className="rounded-lg bg-emerald-600 px-4 py-2 text-xs font-semibold text-white transition hover:bg-emerald-500 disabled:opacity-50"
             >
               {downloading ? "Starting..." : "Download & Open"}
+            </button>
+          </div>
+        </div>
+
+        {/* Create Faceless / 3D Motion Scene */}
+        <div className="flex flex-col justify-between rounded-2xl border border-[#2EA8FF]/30 bg-gradient-to-br from-[#131822] to-[#0E1726] p-6">
+          <div className="space-y-3">
+            <div className="flex items-center gap-2.5">
+              <div className="rounded-lg bg-[#2EA8FF]/15 p-2 text-[#2EA8FF]">
+                <Sparkles className="h-5 w-5" />
+              </div>
+              <div>
+                <h2 className="text-base font-semibold text-white">3D &amp; Motion Scene (Faceless)</h2>
+                <p className="text-xs text-slate-400">HyperFrames-style HTML/3D/Data-Viz MP4 — no footage needed</p>
+              </div>
+            </div>
+            <input
+              value={motionName}
+              onChange={(e) => setMotionName(e.target.value)}
+              placeholder="Scene title (e.g. Budget_3D_Explainer)"
+              className="w-full rounded-lg border border-slate-700/80 bg-[#0B0E14] px-3 py-2 text-xs text-slate-100 placeholder-slate-500"
+            />
+            <div className="grid grid-cols-2 gap-2">
+              <select
+                value={motionAspect}
+                onChange={(e) => setMotionAspect(e.target.value as "9:16" | "16:9" | "1:1")}
+                className="rounded-lg border border-slate-700/80 bg-[#0B0E14] px-2.5 py-2 text-xs text-slate-100"
+              >
+                <option value="9:16">9:16 Reel / Shorts</option>
+                <option value="16:9">16:9 YouTube</option>
+                <option value="1:1">1:1 Square</option>
+              </select>
+              <select
+                value={motionTemplate}
+                onChange={(e) => setMotionTemplate(e.target.value)}
+                className="rounded-lg border border-slate-700/80 bg-[#0B0E14] px-2.5 py-2 text-xs text-slate-100"
+              >
+                <option value="three_d_stat_pillar">3D Stat Monolith</option>
+                <option value="three_d_phone_showcase">3D Phone Showcase</option>
+                <option value="kinetic_sinhala_hook">Kinetic Word-Slam</option>
+                <option value="animated_bar_chart">Animated Bar Chart</option>
+                <option value="">Blank Canvas</option>
+              </select>
+            </div>
+          </div>
+          <div className="mt-4 flex items-center justify-between">
+            <span className="text-[11px] text-slate-400">60fps live preview + NVENC MP4</span>
+            <button
+              disabled={creatingMotion}
+              onClick={handleCreateMotion}
+              className="rounded-lg bg-[#2EA8FF] px-4 py-2 text-xs font-bold text-[#05080D] transition hover:bg-[#52B8FF] disabled:opacity-50"
+            >
+              {creatingMotion ? "Creating..." : "Create Scene"}
             </button>
           </div>
         </div>

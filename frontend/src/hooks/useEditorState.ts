@@ -89,7 +89,12 @@ export function useEditorState(projectId: string, onNotify: (msg: string, kind?:
       const hasCurrent = curRel && res.files.some((f) => f.rel_path === curRel && f.kind === "video");
       if (!hasCurrent) {
         const src = res.files.find((f) => f.rel_path === "source.mp4") || res.files.find((f) => f.kind === "video");
-        if (src) setActiveVideoRel(src.rel_path);
+        if (src) {
+          setActiveVideoRel(src.rel_path);
+        } else if (curTime === 0 && (res.manifest?.overlays?.length || 0) > 0) {
+          // Jump straight to 1.2s on faceless motion scenes so animated 3D/kinetic elements are immediately visible
+          setCurTime(Math.min(1.2, (res.project.duration_s || 6) * 0.25));
+        }
       }
       setLocalOverlays(res.manifest?.overlays || []);
       if (res.tweaks?.overlays) setLocalTweaks(res.tweaks.overlays);
@@ -194,16 +199,26 @@ export function useEditorState(projectId: string, onNotify: (msg: string, kind?:
   useEffect(() => {
     if (!playing) return;
     let rafId = 0;
-    const tick = () => {
+    let lastTs = performance.now();
+    let virtualT = curTime;
+    const tick = (now: number) => {
       if (videoRef.current) {
         setCurTime(videoRef.current.currentTime);
         pushSeekToIframe(videoRef.current.currentTime);
+      } else {
+        // Virtual 60fps playhead for Faceless / 3D Motion Scenes (no <video> required!)
+        const dt = Math.min(0.1, (now - lastTs) / 1000);
+        lastTs = now;
+        const maxDur = Math.max(0.5, vidDur || 6);
+        virtualT = (virtualT + dt) % maxDur;
+        setCurTime(virtualT);
+        pushSeekToIframe(virtualT);
       }
       rafId = requestAnimationFrame(tick);
     };
     rafId = requestAnimationFrame(tick);
     return () => cancelAnimationFrame(rafId);
-  }, [playing, pushSeekToIframe]);
+  }, [playing, vidDur, pushSeekToIframe]);
 
   const seekTo = useCallback(
     (sec: number) => {
@@ -216,7 +231,10 @@ export function useEditorState(projectId: string, onNotify: (msg: string, kind?:
 
   const togglePlay = useCallback(() => {
     const v = videoRef.current;
-    if (!v) return;
+    if (!v) {
+      setPlaying((p) => !p);
+      return;
+    }
     if (v.paused) {
       v.play().catch(() => {});
       setPlaying(true);

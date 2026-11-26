@@ -303,8 +303,17 @@ export function EditorShell({ projectId, doctor, onBack, onOpenSettings, onNotif
               onBakeOverlay={async (ov) => {
                 st.setBusy("bake");
                 try {
-                  await api.renderOverlay(projectId, ov.id, { target_file: st.activeVideoRel || undefined });
-                  onNotify(`Baking "${ov.label}" onto video (GPU job started)!`, "ok");
+                  const isFaceless = !st.activeVideoFile;
+                  await api.renderOverlay(projectId, ov.id, {
+                    target_file: st.activeVideoRel || undefined,
+                    full_canvas_mp4: isFaceless,
+                  });
+                  onNotify(
+                    isFaceless
+                      ? `Rendering Full-Canvas MP4 for "${ov.label}" (NVENC job started)!`
+                      : `Baking "${ov.label}" onto video (GPU job started)!`,
+                    "ok"
+                  );
                   await st.load();
                 } catch (e: any) {
                   onNotify(e.message, "err");
@@ -322,7 +331,7 @@ export function EditorShell({ projectId, doctor, onBack, onOpenSettings, onNotif
         <div className="min-h-[195px] flex-[40] overflow-hidden">
           <TimelineDock
             projectName={project.name}
-            activeVideoName={st.activeVideoFile?.rel_path || "source.mp4"}
+            activeVideoName={st.activeVideoFile?.rel_path || "Canvas Backdrop (#0A0E17)"}
             durationS={st.vidDur}
             fps={project.fps || 30}
             currentTime={st.curTime}

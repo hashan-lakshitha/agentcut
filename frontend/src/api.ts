@@ -66,6 +66,11 @@ export const api = {
       method: "POST",
       body: JSON.stringify({ url, name }),
     }),
+  createMotionProject: (payload: { name: string; aspect: string; duration_s: number; bg_color?: string; template_id?: string }) =>
+    req<{ ok: boolean; project: Project }>("/api/projects/create-motion", {
+      method: "POST",
+      body: JSON.stringify(payload),
+    }),
   getProject: (id: string) => req<ProjectDetailResponse>(`/api/projects/${id}`),
   deleteProject: (id: string, deleteFiles = false) =>
     req<{ ok: boolean }>(`/api/projects/${id}?delete_files=${deleteFiles}`, { method: "DELETE" }),
@@ -182,7 +187,11 @@ export const api = {
       method: "POST",
       body: JSON.stringify({ t }),
     }),
-  renderOverlay: (id: string, overlayId: string, payload: { target_file?: string; output_name?: string }) =>
+  renderOverlay: (
+    id: string,
+    overlayId: string,
+    payload: { target_file?: string; output_name?: string; full_canvas_mp4?: boolean; bg_color?: string; audio_file?: string }
+  ) =>
     req<{ ok: boolean; job: JobSummary }>(`/api/projects/${id}/overlays/${overlayId}/render`, {
       method: "POST",
       body: JSON.stringify(payload),

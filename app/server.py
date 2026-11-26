@@ -40,9 +40,9 @@ def create_app() -> FastAPI:
             yield
 
     app = FastAPI(
-        title="Video Agent Studio",
-        version="2.0.0",
-        description="Unified Standalone AI Video Editing Studio + Antigravity MCP Server (36 tools)",
+        title="AgentCut Studio",
+        version="2.1.0",
+        description="Unified Standalone AI Video Editing Studio + Antigravity MCP Server (37 tools)",
         lifespan=lifespan,
     )
 
@@ -80,12 +80,12 @@ def create_app() -> FastAPI:
         return JSONResponse(
             {
                 "status": "ok",
-                "service": "video-agent-studio",
-                "version": "2.0.0",
+                "service": "agentcut-studio",
+                "version": "2.1.0",
                 "ui": _find_frontend_dist() is not None,
                 "mcp": True,
                 "native_qc": True,
-                "tools": 36,
+                "tools": 37,
             }
         )
 

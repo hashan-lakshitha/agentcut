@@ -245,8 +245,8 @@ def test_unified_studio_api_and_db(tmp_path: Path, monkeypatch) -> None:
     assert r_health.status_code == 200
     body = r_health.json()
     assert body["status"] == "ok"
-    assert body["version"] == "2.0.0"
-    assert body["tools"] == 36
+    assert body["version"] == "2.1.0"
+    assert body["tools"] == 37
     assert body["mcp"] is True
     assert body["native_qc"] is True
 
@@ -536,7 +536,7 @@ def test_v2_templates_luts_otio_markers_and_overlay_proof(tmp_path: Path) -> Non
     from app.tools.templates import apply_motion_template, list_motion_templates
 
     tpls = list_motion_templates()
-    assert tpls["count"] == 6
+    assert tpls["count"] == 12
     pdir = tmp_path / "tpl_proj"
     pdir.mkdir()
     applied = apply_motion_template(

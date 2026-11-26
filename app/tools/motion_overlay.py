@@ -17,9 +17,31 @@ VA_MOTION_RUNTIME_JS = r"""
 (function () {
   if (window.__VA_RUNTIME_READY__) return;
   window.__VA_RUNTIME_READY__ = true;
-  window.filmHost = { version: '2.0', name: 'video-agent-studio' };
+  window.filmHost = { version: '2.1', name: 'agentcut-studio' };
   window.VA_TWEAKS = window.VA_TWEAKS || {};
   window.VA_BRANDKIT = window.VA_BRANDKIT || {};
+
+  // Deterministic Motion Choreography & Easing Library (usable by any frame(t) HTML/3D scene)
+  const clamp = (x, a = 0, b = 1) => Math.max(a, Math.min(b, x));
+  const lerp = (a, b, p) => a + (b - a) * p;
+  const easeOutCubic = (x) => 1 - Math.pow(1 - clamp(x), 3);
+  const easeOutExpo = (x) => { const c = clamp(x); return c >= 1 ? 1 : 1 - Math.pow(2, -10 * c); };
+  const easeOutBack = (x, s = 1.55) => { const c = clamp(x) - 1; return 1 + (s + 1) * Math.pow(c, 3) + s * Math.pow(c, 2); };
+  const easeInOutQuart = (x) => { const c = clamp(x); return c < 0.5 ? 8 * c * c * c * c : 1 - Math.pow(-2 * c + 2, 4) / 2; };
+  const spring = (t, stiffness = 170, damping = 16) => {
+    const s = Math.max(0, Number(t || 0));
+    if (s <= 0) return 0;
+    const w0 = Math.sqrt(stiffness);
+    const zeta = damping / (2 * w0);
+    if (zeta < 1) {
+      const wd = w0 * Math.sqrt(1 - zeta * zeta);
+      return 1 - Math.exp(-zeta * w0 * s) * (Math.cos(wd * s) + (zeta * w0 / wd) * Math.sin(wd * s));
+    }
+    return 1 - Math.exp(-w0 * s) * (1 + w0 * s);
+  };
+  const stagger = (t, index, delay = 0.08, dur = 0.42) => easeOutCubic((Number(t || 0) - index * delay) / Math.max(0.01, dur));
+  const env = (t, dur, inD = 0.4, outD = 0.4) => Math.min(easeOutCubic(t / Math.max(0.01, inD)), easeOutCubic((dur - t) / Math.max(0.01, outD)));
+  window.VA_MOTION = { clamp, lerp, easeOutCubic, easeOutExpo, easeOutBack, easeInOutQuart, spring, stagger, env };
 
   function applyBrandKit(bk) {
     if (!bk || typeof bk !== 'object') return;
@@ -163,12 +185,47 @@ def playwright_available() -> bool:
         return False
 
 
+CHROMIUM_RENDER_ARGS = [
+    "--no-sandbox",
+    "--disable-gpu-sandbox",
+    "--font-render-hinting=none",
+    "--use-gl=angle",
+    "--use-angle=swiftshader",
+    "--enable-webgl",
+    "--ignore-gpu-blocklist",
+]
+
+
+def _safe_inline_json(obj: Any) -> str:
+    """Serialize JSON safely for inline <script> embedding (prevents </script> breakout)."""
+    return (
+        json.dumps(obj, ensure_ascii=False)
+        .replace("&", "\\u0026")
+        .replace("<", "\\u003c")
+        .replace(">", "\\u003e")
+        .replace("\u2028", "\\u2028")
+        .replace("\u2029", "\\u2029")
+    )
+
+
+def _hex_to_rgba_dict(bg_color: str | None) -> dict[str, int]:
+    c = (bg_color or "#0A0E17").strip().lstrip("#")
+    if len(c) == 3:
+        c = "".join(ch * 2 for ch in c)
+    if len(c) != 6:
+        return {"r": 10, "g": 14, "b": 23, "a": 1}
+    try:
+        return {"r": int(c[0:2], 16), "g": int(c[2:4], 16), "b": int(c[4:6], 16), "a": 1}
+    except ValueError:
+        return {"r": 10, "g": 14, "b": 23, "a": 1}
+
+
 def inject_runtime_into_html(html_text: str, *, tweaks: dict[str, Any] | None = None, brandkit: dict[str, Any] | None = None) -> str:
     """Inject VA_MOTION_RUNTIME_JS + initial tweaks/brandkit cleanly into an overlay HTML document."""
     seed = (
         "<script>\n"
-        f"window.VA_TWEAKS = {json.dumps(tweaks or {}, ensure_ascii=False)};\n"
-        f"window.VA_BRANDKIT = {json.dumps(brandkit or {}, ensure_ascii=False)};\n"
+        f"window.VA_TWEAKS = {_safe_inline_json(tweaks or {})};\n"
+        f"window.VA_BRANDKIT = {_safe_inline_json(brandkit or {})};\n"
         f"{VA_MOTION_RUNTIME_JS}\n"
         "</script>\n"
     )
@@ -214,7 +271,7 @@ def render_html_overlay_proof(
     html_doc = inject_runtime_into_html(html_raw, tweaks=tweaks, brandkit=brandkit)
 
     with sync_playwright() as p:
-        browser = p.chromium.launch(headless=True, args=["--no-sandbox", "--disable-gpu-sandbox", "--font-render-hinting=none"])
+        browser = p.chromium.launch(headless=True, args=CHROMIUM_RENDER_ARGS)
         try:
             ctx = browser.new_context(viewport={"width": int(width), "height": int(height)}, device_scale_factor=1)
             page = ctx.new_page()
@@ -254,10 +311,14 @@ def render_html_overlay_video(
     encoder: str = "auto",
     crf: int = 18,
     proof_png: str | None = None,
+    bg_color: str | None = None,
+    audio_path: str | None = None,
 ) -> dict[str, Any]:
     """Stream deterministic RGBA PNG frames from Chromium window.film.frame(t) directly into FFmpeg.
 
     - If `base_video_path` is provided: composites overlay at `start_in_video_s` onto the base video (copying audio).
+    - If `base_video_path` is None and `out_path` ends with `.mp4`: renders a **Full-Canvas Faceless/Motion MP4**
+      over `bg_color` (default `#0A0E17`), optionally muxing & mastering `audio_path` (e.g. edge-tts voiceover) at `-14 LUFS`.
     - Otherwise: exports standalone transparent overlay video (.mov ProRes 4444 or .webm VP9 alpha).
     """
     sync_playwright = _ensure_playwright()
@@ -277,6 +338,12 @@ def render_html_overlay_video(
         height = int(meta["video"]["height"])
         _, fps = _parse_fps(meta["video"]["fps_raw"] or str(fps))
 
+    aud_file: Path | None = None
+    if audio_path:
+        aud_file = to_container_path(audio_path).resolve()
+        if not aud_file.exists():
+            raise FileNotFoundError(f"Audio track not found: {aud_file}")
+
     fps_val = max(1.0, float(fps))
     dur = max(0.1, float(duration_s))
     total_frames = max(1, int(round(dur * fps_val)))
@@ -287,6 +354,8 @@ def render_html_overlay_video(
 
     html_raw = src_html.read_text(encoding="utf-8")
     html_doc = inject_runtime_into_html(html_raw, tweaks=tweaks, brandkit=brandkit)
+
+    is_full_canvas_mp4 = base_vid is None and out_file.suffix.lower() == ".mp4"
 
     # Build FFmpeg command consuming PNG stream from stdin
     if base_vid is not None:
@@ -324,6 +393,59 @@ def render_html_overlay_video(
             "+faststart",
             str(out_file),
         ]
+    elif is_full_canvas_mp4:
+        enc_args = _detect_video_encoder(encoder, crf=crf, preview=False)
+        ff_cmd = [
+            "ffmpeg",
+            "-y",
+            "-hide_banner",
+            "-f",
+            "image2pipe",
+            "-vcodec",
+            "png",
+            "-framerate",
+            f"{fps_val:.4f}",
+            "-i",
+            "-",
+        ]
+        if aud_file is not None:
+            ff_cmd.extend(
+                [
+                    "-i",
+                    str(aud_file),
+                    "-map",
+                    "0:v:0",
+                    "-map",
+                    "1:a:0",
+                    "-vf",
+                    "format=yuv420p",
+                    *enc_args,
+                    "-af",
+                    "loudnorm=I=-14:TP=-1.5:LRA=8",
+                    "-c:a",
+                    "aac",
+                    "-b:a",
+                    "192k",
+                    "-ar",
+                    "48000",
+                    "-shortest",
+                    "-movflags",
+                    "+faststart",
+                    str(out_file),
+                ]
+            )
+        else:
+            ff_cmd.extend(
+                [
+                    "-vf",
+                    "format=yuv420p",
+                    *enc_args,
+                    "-an",
+                    "-movflags",
+                    "+faststart",
+                    str(out_file),
+                ]
+            )
     else:
         ext = out_file.suffix.lower()
         if ext == ".webm":
@@ -355,13 +477,14 @@ def render_html_overlay_video(
 
     try:
         with sync_playwright() as p:
-            browser = p.chromium.launch(headless=True, args=["--no-sandbox", "--disable-gpu-sandbox", "--font-render-hinting=none"])
+            browser = p.chromium.launch(headless=True, args=CHROMIUM_RENDER_ARGS)
             try:
                 ctx = browser.new_context(viewport={"width": int(width), "height": int(height)}, device_scale_factor=1)
                 page = ctx.new_page()
                 cdp = ctx.new_cdp_session(page)
-                # Ensure transparent background in Chromium compositor
-                cdp.send("Emulation.setDefaultBackgroundColorOverride", {"color": {"r": 0, "g": 0, "b": 0, "a": 0}})
+                # Opaque matte studio backdrop for Full-Canvas MP4, transparent alpha for overlays
+                bg_rgba = _hex_to_rgba_dict(bg_color) if is_full_canvas_mp4 else {"r": 0, "g": 0, "b": 0, "a": 0}
+                cdp.send("Emulation.setDefaultBackgroundColorOverride", {"color": bg_rgba})
                 page.set_content(html_doc, wait_until="load")
                 page.evaluate("() => document.fonts ? document.fonts.ready : Promise.resolve()")
                 page.evaluate(

@@ -87,6 +87,9 @@ class OverlayRenderBody(BaseModel):
     t: float = 1.2
     output_name: str = ""
     encoder: str = "auto"
+    full_canvas_mp4: bool = False
+    bg_color: str | None = None
+    audio_file: str | None = None
 
 
 @router.post("/projects/{project_id}/overlays/{overlay_id}/proof", dependencies=[Depends(require_auth)])
@@ -130,11 +133,15 @@ def api_render_overlay(project_id: str, overlay_id: str, body: OverlayRenderBody
     if not ov:
         raise HTTPException(status_code=404, detail="Overlay not found.")
     html_file = resolve_project_file(proj, ov["html_rel"])
-    src_vid = str(resolve_project_file(proj, body.target_file)) if body.target_file or proj.get("source_path") else None
+    has_base_video = bool(body.target_file) or (bool(proj.get("source_path")) and Path(proj["source_path"]).exists())
+    src_vid = str(resolve_project_file(proj, body.target_file)) if (has_base_video and not body.full_canvas_mp4) else None
+    aud_path = str(resolve_project_file(proj, body.audio_file)) if body.audio_file else None
     tw = (load_tweaks(pdir).get("overlays") or {}).get(overlay_id) or {}
     bk = get_brandkit(pdir)
-    stem = slug(Path(body.output_name).stem) if body.output_name else f"{Path(src_vid).stem}_{overlay_id}" if src_vid else overlay_id
-    out_path = pdir / "processed" / f"{stem}.mp4" if src_vid else pdir / "overlays" / f"{stem}.mov"
+    bg_col = body.bg_color or manifest.get("bg_color") or "#0A0E17"
+    render_as_mp4 = body.full_canvas_mp4 or (src_vid is None)
+    stem = slug(Path(body.output_name).stem) if body.output_name else f"{Path(src_vid).stem}_{overlay_id}" if src_vid else f"scene_{overlay_id}"
+    out_path = pdir / "processed" / f"{stem}.mp4" if (src_vid or render_as_mp4) else pdir / "overlays" / f"{stem}.mov"
     proof_out = pdir / "overlays" / "verify" / f"{overlay_id}_proof.png"
     job = start_background_job(
         "video_render_html_overlay",
@@ -151,6 +158,8 @@ def api_render_overlay(project_id: str, overlay_id: str, body: OverlayRenderBody
             "start_in_video_s": float(ov.get("start_s", 0.0)),
             "encoder": body.encoder,
             "proof_png": str(proof_out),
+            "bg_color": bg_col,
+            "audio_path": aud_path,
         },
         project_id=project_id,
     )

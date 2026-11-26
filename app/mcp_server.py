@@ -766,6 +766,43 @@ def video_job_cancel(job_id: str) -> dict[str, Any]:
     return cancel_background_job(job_id=job_id)
 
 
+@mcp.tool()
+def video_render_motion_scene(
+    html_path: str,
+    out_mp4: str,
+    duration_s: float = 6.0,
+    width: int = 1080,
+    height: int = 1920,
+    fps: float = 30.0,
+    bg_color: str = "#0A0E17",
+    audio_path: str | None = None,
+    project_dir: str | None = None,
+    overlay_id: str | None = None,
+    encoder: str = "auto",
+) -> dict[str, Any]:
+    """Render a standalone Full-Canvas Faceless/3D HTML frame(t) motion scene directly to MP4 (optionally muxing voiceover audio at -14 LUFS)."""
+    tweaks = {}
+    brandkit = None
+    if project_dir:
+        if overlay_id:
+            tweaks = (load_tweaks(project_dir).get("overlays") or {}).get(overlay_id) or {}
+        brandkit = get_brandkit(project_dir)
+    return render_html_overlay_video(
+        html_path=html_path,
+        out_path=out_mp4 if out_mp4.lower().endswith(".mp4") else f"{out_mp4}.mp4",
+        duration_s=duration_s,
+        width=width,
+        height=height,
+        fps=fps,
+        tweaks=tweaks,
+        brandkit=brandkit,
+        base_video_path=None,
+        encoder=encoder,
+        bg_color=bg_color,
+        audio_path=audio_path,
+    )
+
+
 def main() -> None:
     ap = argparse.ArgumentParser(description="Video Agent Studio + MCP Server (v2.0.0)")
     ap.add_argument("--stdio", action="store_true", help="Run MCP over stdio instead of unified Studio + HTTP server")

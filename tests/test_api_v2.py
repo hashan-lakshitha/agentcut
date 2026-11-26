@@ -49,7 +49,7 @@ def test_modular_routes_end_to_end_and_security(tmp_path: Path, monkeypatch) -> 
     client = TestClient(create_app())
 
     # 1. System endpoints
-    assert client.get("/api/templates").json()["count"] == 6
+    assert client.get("/api/templates").json()["count"] == 12
     assert client.get("/api/luts").json()["count"] >= 4
 
     # 2. Create project via folder import
@@ -166,3 +166,49 @@ def test_unified_master_export_and_job_cancel(tmp_path: Path, monkeypatch) -> No
     cancelled = cancel_background_job(started["job_id"])
     assert cancelled["ok"] is True
     assert cancelled["status"] in {"cancelled", "failed"}
+
+
+def test_v21_twelve_templates_and_faceless_motion_project(tmp_path: Path, monkeypatch) -> None:
+    """Verify all 12 templates (incl. 3D & Data-Viz), create-motion API, and Full-Canvas MP4 render."""
+    from fastapi.testclient import TestClient
+    from app.server import create_app
+    from app.tools.motion_overlay import playwright_available, render_html_overlay_video
+    from app.tools.templates import MOTION_TEMPLATES, build_template_html, list_motion_templates
+
+    cat = list_motion_templates()
+    assert cat["count"] == 12
+    for tid in ("animated_bar_chart", "kinetic_sinhala_hook", "social_comment_popup", "breaking_news_ticker", "three_d_stat_pillar", "three_d_phone_showcase"):
+        assert tid in MOTION_TEMPLATES
+        doc = build_template_html(tid, None, 5.0, {"colors": {}, "fonts": {}})
+        assert "window.film" in doc and "data-va-id" in doc
+
+    monkeypatch.setenv("VIDEO_AGENT_VIDEO_DIR", str(tmp_path))
+    client = TestClient(create_app())
+    r = client.post(
+        "/api/projects/create-motion",
+        json={"name": "Test_3D_Scene", "aspect": "9:16", "duration_s": 2.0, "template_id": "three_d_stat_pillar"},
+    )
+    assert r.status_code == 200
+    proj = r.json()["project"]
+    assert proj["width"] == 1080 and proj["height"] == 1920 and proj["source_path"] is None
+
+    det = client.get(f"/api/projects/{proj['id']}").json()
+    assert len(det["manifest"]["overlays"]) == 1
+    ov = det["manifest"]["overlays"][0]
+    assert ov["template_id"] == "three_d_stat_pillar"
+
+    if playwright_available():
+        html_file = Path(proj["dir_path"]) / ov["html_rel"]
+        out_mp4 = Path(proj["dir_path"]) / "processed" / "faceless_3d.mp4"
+        res = render_html_overlay_video(
+            str(html_file),
+            str(out_mp4),
+            duration_s=0.4,
+            width=540,
+            height=960,
+            fps=10.0,
+            bg_color="#0A0E17",
+            encoder="x264",
+        )
+        assert res["ok"] is True
+        assert out_mp4.exists() and out_mp4.stat().st_size > 2000

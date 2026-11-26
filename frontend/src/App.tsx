@@ -32,11 +32,14 @@ export default function App() {
   const [settingsOpen, setSettingsOpen] = useState(false);
   const [toast, setToast] = useState<{ msg: string; kind: "ok" | "err" } | null>(null);
 
-  const openProject = useCallback((id: string) => {
+  const openProject = useCallback((id: string, initialTool?: string) => {
     setSelectedProjectId(id);
-    const url = `/editor?project=${encodeURIComponent(id)}`;
+    const params = new URLSearchParams();
+    params.set("project", id);
+    if (initialTool) params.set("tool", initialTool);
+    const url = `/editor?${params.toString()}`;
     if (window.location.pathname + window.location.search !== url) {
-      window.history.pushState({ projectId: id }, "", url);
+      window.history.pushState({ projectId: id, tool: initialTool }, "", url);
     }
   }, []);
 

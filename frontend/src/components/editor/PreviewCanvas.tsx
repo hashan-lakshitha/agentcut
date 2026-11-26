@@ -1,4 +1,4 @@
-import { useMemo, useRef, useState } from "react";
+import { useEffect, useMemo, useRef, useState } from "react";
 import {
   Grid,
   Maximize2,
@@ -97,7 +97,21 @@ export function PreviewCanvas({
 }: Props) {
   const stageBoxRef = useRef<HTMLDivElement | null>(null);
   const containerRef = useRef<HTMLDivElement | null>(null);
+  const [stageScale, setStageScale] = useState(1);
   const [fitScale, setFitScale] = useState<"fit" | "75" | "100">("fit");
+
+  useEffect(() => {
+    const el = stageBoxRef.current;
+    if (!el) return;
+    const update = () => {
+      const w = el.clientWidth;
+      if (w > 0 && width > 0) setStageScale(w / width);
+    };
+    update();
+    const ro = new ResizeObserver(update);
+    ro.observe(el);
+    return () => ro.disconnect();
+  }, [width, height]);
   const [showSafeZones, setShowSafeZones] = useState(true);
   const [showCaptions, setShowCaptions] = useState(true);
   const [snapGuide, setSnapGuide] = useState<{ x?: boolean; y?: boolean }>({});
@@ -262,13 +276,13 @@ export function PreviewCanvas({
               className="h-full w-full object-contain"
             />
           ) : (
-            <div className="flex h-full min-h-[220px] min-w-[380px] items-center justify-center text-xs text-zinc-600">
-              No video clip loaded
+            <div className="flex h-full w-full items-center justify-center bg-[#0A0E17] text-xs text-zinc-500">
+              {!activeOverlay && <span>Motion Canvas Ready — select a 3D or Kinetic template</span>}
             </div>
           )}
 
-          {/* Live Transparent HTML frame(t) Overlay Iframe (strictly sandboxed) */}
-          {activeOverlay && activeVideoFile && (
+          {/* Live Transparent HTML / 3D frame(t) Overlay Iframe — rendered at true native project resolution & scaled to fit stage! */}
+          {activeOverlay && (
             <iframe
               ref={iframeRef}
               key={activeOverlay.id}
@@ -276,7 +290,13 @@ export function PreviewCanvas({
               src={`/api/projects/${projectId}/overlays/${activeOverlay.id}/preview`}
               title={activeOverlay.label}
               onLoad={onIframeLoad}
-              className="pointer-events-none absolute inset-0 h-full w-full border-0 bg-transparent"
+              style={{
+                width: `${width || 1920}px`,
+                height: `${height || 1080}px`,
+                transform: `scale(${stageScale})`,
+                transformOrigin: "top left",
+              }}
+              className="pointer-events-none absolute top-0 left-0 border-0 bg-transparent"
             />
           )}
 
