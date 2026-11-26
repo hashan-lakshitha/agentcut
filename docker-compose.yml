@@ -1,0 +1,42 @@
+services:
+  video-agent-mcp:
+    build:
+      context: .
+      dockerfile: Dockerfile
+    container_name: video-agent-mcp
+    restart: unless-stopped
+    env_file:
+      - path: .env
+        required: false
+    environment:
+      VIDEO_AGENT_HOST: 0.0.0.0
+      VIDEO_AGENT_PORT: ${VIDEO_AGENT_PORT:-8891}
+      HOST_VIDEO_DIR: ${HOST_VIDEO_DIR:-D:\video}
+      CONTAINER_VIDEO_DIR: /data/video
+      HOST_DOWNLOADS_DIR: ${HOST_DOWNLOADS_DIR:-C:\Users\r123t\Downloads}
+      CONTAINER_DOWNLOADS_DIR: /data/downloads
+      HOST_FONTS_DIR: ${HOST_FONTS_DIR:-D:\video-agent\fonts}
+      CONTAINER_FONTS_DIR: /app/fonts
+      WHISPER_DEVICE: ${WHISPER_DEVICE:-auto}
+      WHISPER_DEFAULT_MODEL: ${WHISPER_DEFAULT_MODEL:-sinhala_best}
+      VIDEO_ENCODER: ${VIDEO_ENCODER:-auto}
+      STUDIO_PASSWORD: ${STUDIO_PASSWORD:-}
+      GEMINI_API_KEY: ${GEMINI_API_KEY:-}
+      PEXELS_API_KEY: ${PEXELS_API_KEY:-}
+      PIXABAY_API_KEY: ${PIXABAY_API_KEY:-}
+    ports:
+      - "${VIDEO_AGENT_PORT:-8891}:8891"
+    volumes:
+      - ${HOST_VIDEO_MOUNT:-D:/video}:/data/video
+      - ${HOST_DOWNLOADS_MOUNT:-C:/Users/r123t/Downloads}:/data/downloads:ro
+      - ./fonts:/app/fonts
+      - video_agent_models:/root/.cache/huggingface
+    healthcheck:
+      test: ["CMD", "curl", "-fsS", "http://127.0.0.1:8891/health"]
+      interval: 15s
+      timeout: 5s
+      retries: 5
+      start_period: 15s
+
+volumes:
+  video_agent_models:

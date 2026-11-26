@@ -1,0 +1,466 @@
+<?xml version='1.0' encoding='utf-8'?>
+<mxfile host="app.diagrams.net" modified="2026-11-26T09:20:00.000Z" agent="Antigravity Video Agent Architect" version="24.7.17" type="device">
+  <diagram id="arch_az" name="1. System Architecture (A-Z)">
+    <mxGraphModel dx="1422" dy="794" grid="1" gridSize="10" guides="1" tooltips="1" connect="1" arrows="1" fold="1" page="0" pageScale="1" pageWidth="2150" pageHeight="1380" math="0" shadow="0" defaultFontFamily="Segoe UI">
+      <root>
+        <mxCell id="0" />
+        <mxCell id="1" parent="0" />
+        <mxCell id="arch_az_title_11" value="&lt;b style='font-size:24px;color:#0F172A'&gt;Video Agent MCP Server (D:\video-agent v0.3.0) — A to Z Architecture&lt;/b&gt;&lt;br&gt;&lt;span style='font-size:13px;color:#475569'&gt;Standalone Dockerized AI Video Editing MCP Server | 24 Tools | NVIDIA RTX 5070 CUDA + NVENC | Sinhala / Tamil / English | Updated 2026-11-26&lt;/span&gt;" style="text;html=1;align=left;verticalAlign=middle;whiteSpace=wrap;rounded=0;fontFamily=Segoe UI;" vertex="1" parent="1">
+          <mxGeometry x="40" y="20" width="1500" height="65" as="geometry" />
+        </mxCell>
+        <mxCell id="arch_az_frame_12" value="Legend" style="rounded=1;arcSize=6;whiteSpace=wrap;html=1;align=left;verticalAlign=top;spacingLeft=14;spacingTop=10;fontSize=15;fontStyle=1;fontFamily=Segoe UI;fillColor=#F8FAFC;strokeColor=#CBD5E1;strokeWidth=2;fontColor=#1E293B;" vertex="1" parent="1">
+          <mxGeometry x="1600" y="18" width="490" height="74" as="geometry" />
+        </mxCell>
+        <mxCell id="arch_az_frame_17" value="1. Client &amp; Agent Orchestration Layer (Windows Host)" style="rounded=1;arcSize=6;whiteSpace=wrap;html=1;align=left;verticalAlign=top;spacingLeft=14;spacingTop=10;fontSize=15;fontStyle=1;fontFamily=Segoe UI;fillColor=#EEF2FF;strokeColor=#6366F1;strokeWidth=2;fontColor=#1E293B;" vertex="1" parent="1">
+          <mxGeometry x="40" y="110" width="2050" height="150" as="geometry" />
+        </mxCell>
+        <mxCell id="arch_az_frame_22" value="2. Docker Container: video-agent-mcp (Python 3.12-slim-bookworm + NVIDIA GPU Override)" style="rounded=1;arcSize=6;whiteSpace=wrap;html=1;align=left;verticalAlign=top;spacingLeft=14;spacingTop=10;fontSize=15;fontStyle=1;fontFamily=Segoe UI;fillColor=#F8FAFC;strokeColor=#0284C7;strokeWidth=2;fontColor=#1E293B;" vertex="1" parent="1">
+          <mxGeometry x="40" y="295" width="2050" height="890" as="geometry" />
+        </mxCell>
+        <mxCell id="arch_az_frame_26" value="3. The 24 MCP Tools Organized by Module (app/tools/*.py)" style="rounded=1;arcSize=6;whiteSpace=wrap;html=1;align=left;verticalAlign=top;spacingLeft=14;spacingTop=10;fontSize=15;fontStyle=1;fontFamily=Segoe UI;fillColor=#FFFFFF;strokeColor=#94A3B8;strokeWidth=2;fontColor=#1E293B;dashed=1;dashPattern=8 6;" vertex="1" parent="1">
+          <mxGeometry x="75" y="475" width="1975" height="485" as="geometry" />
+        </mxCell>
+        <mxCell id="arch_az_frame_34" value="4. Native Media Runtime, Hardware Acceleration &amp; Offline Baked AI Models" style="rounded=1;arcSize=6;whiteSpace=wrap;html=1;align=left;verticalAlign=top;spacingLeft=14;spacingTop=10;fontSize=15;fontStyle=1;fontFamily=Segoe UI;fillColor=#FFFBEB;strokeColor=#D97706;strokeWidth=2;fontColor=#1E293B;" vertex="1" parent="1">
+          <mxGeometry x="75" y="1000" width="1975" height="155" as="geometry" />
+        </mxCell>
+        <mxCell id="arch_az_frame_39" value="5. Verified Project Deliverables Written Back to Windows Host (D:\video\&amp;lt;project&amp;gt;\)" style="rounded=1;arcSize=6;whiteSpace=wrap;html=1;align=left;verticalAlign=top;spacingLeft=14;spacingTop=10;fontSize=15;fontStyle=1;fontFamily=Segoe UI;fillColor=#ECFDF5;strokeColor=#059669;strokeWidth=2;fontColor=#1E293B;" vertex="1" parent="1">
+          <mxGeometry x="40" y="1220" width="2050" height="160" as="geometry" />
+        </mxCell>
+        <mxCell id="arch_az_edge_45" value="1. Prompt" style="edgeStyle=orthogonalEdgeStyle;rounded=1;orthogonalLoop=1;jettySize=auto;html=1;strokeColor=#4F46E5;strokeWidth=2;endArrow=classic;endFill=1;exitX=1;exitY=0.5;exitDx=0;exitDy=0;entryX=0;entryY=0.5;entryDx=0;entryDy=0;fontFamily=Segoe UI;fontSize=11;fontColor=#334155;labelBackgroundColor=#FFFFFF;" edge="1" parent="1" source="arch_az_box_18" target="arch_az_box_19">
+          <mxGeometry relative="1" as="geometry">
+            <mxPoint x="0" y="-14" as="offset" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="arch_az_edge_46" value="2. Tool&lt;br&gt;Call" style="edgeStyle=orthogonalEdgeStyle;rounded=1;orthogonalLoop=1;jettySize=auto;html=1;strokeColor=#4F46E5;strokeWidth=2;endArrow=classic;endFill=1;exitX=1;exitY=0.5;exitDx=0;exitDy=0;entryX=0;entryY=0.5;entryDx=0;entryDy=0;fontFamily=Segoe UI;fontSize=11;fontColor=#334155;labelBackgroundColor=#FFFFFF;" edge="1" parent="1" source="arch_az_box_19" target="arch_az_box_20">
+          <mxGeometry relative="1" as="geometry">
+            <mxPoint x="0" y="-14" as="offset" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="arch_az_edge_47" value="HTTP :8891/mcp" style="edgeStyle=orthogonalEdgeStyle;rounded=1;orthogonalLoop=1;jettySize=auto;html=1;strokeColor=#0891B2;strokeWidth=2;endArrow=classic;endFill=1;exitX=0.25;exitY=1;exitDx=0;exitDy=0;entryX=0.5;entryY=0;entryDx=0;entryDy=0;fontFamily=Segoe UI;fontSize=11;fontColor=#334155;labelBackgroundColor=#FFFFFF;" edge="1" parent="1" source="arch_az_box_20" target="arch_az_box_23">
+          <mxGeometry relative="1" as="geometry">
+            <mxPoint x="0" y="-14" as="offset" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="arch_az_edge_48" value="Volume Mounts" style="edgeStyle=orthogonalEdgeStyle;rounded=1;orthogonalLoop=1;jettySize=auto;html=1;strokeColor=#D97706;strokeWidth=2;endArrow=classic;endFill=1;dashed=1;dashPattern=6 4;exitX=0.25;exitY=1;exitDx=0;exitDy=0;entryX=0.5;entryY=0;entryDx=0;entryDy=0;fontFamily=Segoe UI;fontSize=11;fontColor=#334155;labelBackgroundColor=#FFFFFF;" edge="1" parent="1" source="arch_az_box_21" target="arch_az_box_24">
+          <mxGeometry relative="1" as="geometry">
+            <mxPoint x="0" y="-14" as="offset" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="arch_az_edge_49" value="Paths" style="edgeStyle=orthogonalEdgeStyle;rounded=1;orthogonalLoop=1;jettySize=auto;html=1;strokeColor=#0891B2;strokeWidth=2;endArrow=classic;endFill=1;exitX=1;exitY=0.5;exitDx=0;exitDy=0;entryX=0;entryY=0.5;entryDx=0;entryDy=0;fontFamily=Segoe UI;fontSize=11;fontColor=#334155;labelBackgroundColor=#FFFFFF;" edge="1" parent="1" source="arch_az_box_23" target="arch_az_box_24">
+          <mxGeometry relative="1" as="geometry">
+            <mxPoint x="0" y="-14" as="offset" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="arch_az_edge_50" value="Async Dispatch" style="edgeStyle=orthogonalEdgeStyle;rounded=1;orthogonalLoop=1;jettySize=auto;html=1;strokeColor=#D97706;strokeWidth=2;endArrow=classic;endFill=1;dashed=1;dashPattern=6 4;exitX=0.8;exitY=1;exitDx=0;exitDy=0;entryX=0.2;entryY=1;entryDx=0;entryDy=0;fontFamily=Segoe UI;fontSize=11;fontColor=#334155;labelBackgroundColor=#FFFFFF;" edge="1" parent="1" source="arch_az_box_23" target="arch_az_box_25">
+          <mxGeometry relative="1" as="geometry">
+            <Array as="points">
+              <mxPoint x="547" y="456" />
+              <mxPoint x="1498" y="456" />
+            </Array>
+            <mxPoint x="0" y="-10" as="offset" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="arch_az_edge_51" value="" style="edgeStyle=orthogonalEdgeStyle;rounded=1;orthogonalLoop=1;jettySize=auto;html=1;strokeColor=#16A34A;strokeWidth=2;endArrow=classic;endFill=1;exitX=0.35;exitY=1;exitDx=0;exitDy=0;entryX=0.5;entryY=0;entryDx=0;entryDy=0;fontFamily=Segoe UI;fontSize=11;fontColor=#334155;labelBackgroundColor=#FFFFFF;" edge="1" parent="1" source="arch_az_box_23" target="arch_az_box_27">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="arch_az_edge_52" value="" style="edgeStyle=orthogonalEdgeStyle;rounded=1;orthogonalLoop=1;jettySize=auto;html=1;strokeColor=#16A34A;strokeWidth=2;endArrow=classic;endFill=1;exitX=0.2;exitY=1;exitDx=0;exitDy=0;entryX=0.5;entryY=0;entryDx=0;entryDy=0;fontFamily=Segoe UI;fontSize=11;fontColor=#334155;labelBackgroundColor=#FFFFFF;" edge="1" parent="1" source="arch_az_box_24" target="arch_az_box_28">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="arch_az_edge_53" value="" style="edgeStyle=orthogonalEdgeStyle;rounded=1;orthogonalLoop=1;jettySize=auto;html=1;strokeColor=#16A34A;strokeWidth=2;endArrow=classic;endFill=1;exitX=0.8;exitY=1;exitDx=0;exitDy=0;entryX=0.5;entryY=0;entryDx=0;entryDy=0;fontFamily=Segoe UI;fontSize=11;fontColor=#334155;labelBackgroundColor=#FFFFFF;" edge="1" parent="1" source="arch_az_box_24" target="arch_az_box_29">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="arch_az_edge_54" value="" style="edgeStyle=orthogonalEdgeStyle;rounded=1;orthogonalLoop=1;jettySize=auto;html=1;strokeColor=#16A34A;strokeWidth=2;endArrow=classic;endFill=1;exitX=0.65;exitY=1;exitDx=0;exitDy=0;entryX=0.5;entryY=0;entryDx=0;entryDy=0;fontFamily=Segoe UI;fontSize=11;fontColor=#334155;labelBackgroundColor=#FFFFFF;" edge="1" parent="1" source="arch_az_box_25" target="arch_az_box_30">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="arch_az_edge_55" value="Transcripts" style="edgeStyle=orthogonalEdgeStyle;rounded=1;orthogonalLoop=1;jettySize=auto;html=1;strokeColor=#9333EA;strokeWidth=2;endArrow=classic;endFill=1;exitX=0.5;exitY=1;exitDx=0;exitDy=0;entryX=0.35;entryY=0;entryDx=0;entryDy=0;fontFamily=Segoe UI;fontSize=11;fontColor=#334155;labelBackgroundColor=#FFFFFF;" edge="1" parent="1" source="arch_az_box_27" target="arch_az_box_31">
+          <mxGeometry relative="1" as="geometry">
+            <mxPoint x="0" y="0" as="offset" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="arch_az_edge_56" value="Clean Audio / TTS" style="edgeStyle=orthogonalEdgeStyle;rounded=1;orthogonalLoop=1;jettySize=auto;html=1;strokeColor=#2563EB;strokeWidth=2;endArrow=classic;endFill=1;exitX=0.3;exitY=1;exitDx=0;exitDy=0;entryX=0.5;entryY=0;entryDx=0;entryDy=0;fontFamily=Segoe UI;fontSize=11;fontColor=#334155;labelBackgroundColor=#FFFFFF;" edge="1" parent="1" source="arch_az_box_29" target="arch_az_box_32">
+          <mxGeometry relative="1" as="geometry">
+            <mxPoint x="0" y="0" as="offset" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="arch_az_edge_57" value="Cutlist / 9:16" style="edgeStyle=orthogonalEdgeStyle;rounded=1;orthogonalLoop=1;jettySize=auto;html=1;strokeColor=#2563EB;strokeWidth=2;endArrow=classic;endFill=1;exitX=0.2;exitY=1;exitDx=0;exitDy=0;entryX=0.85;entryY=0;entryDx=0;entryDy=0;fontFamily=Segoe UI;fontSize=11;fontColor=#334155;labelBackgroundColor=#FFFFFF;" edge="1" parent="1" source="arch_az_box_30" target="arch_az_box_32">
+          <mxGeometry relative="1" as="geometry">
+            <mxPoint x="0" y="0" as="offset" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="arch_az_edge_58" value="Verified&lt;br&gt;.ass" style="edgeStyle=orthogonalEdgeStyle;rounded=1;orthogonalLoop=1;jettySize=auto;html=1;strokeColor=#9333EA;strokeWidth=2;endArrow=classic;endFill=1;exitX=1;exitY=0.5;exitDx=0;exitDy=0;entryX=0;entryY=0.5;entryDx=0;entryDy=0;fontFamily=Segoe UI;fontSize=11;fontColor=#334155;labelBackgroundColor=#FFFFFF;" edge="1" parent="1" source="arch_az_box_31" target="arch_az_box_32">
+          <mxGeometry relative="1" as="geometry">
+            <mxPoint x="0" y="-14" as="offset" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="arch_az_edge_59" value="Master&lt;br&gt;MP4" style="edgeStyle=orthogonalEdgeStyle;rounded=1;orthogonalLoop=1;jettySize=auto;html=1;strokeColor=#DC2626;strokeWidth=2;endArrow=classic;endFill=1;exitX=1;exitY=0.5;exitDx=0;exitDy=0;entryX=0;entryY=0.5;entryDx=0;entryDy=0;fontFamily=Segoe UI;fontSize=11;fontColor=#334155;labelBackgroundColor=#FFFFFF;" edge="1" parent="1" source="arch_az_box_32" target="arch_az_box_33">
+          <mxGeometry relative="1" as="geometry">
+            <mxPoint x="0" y="-14" as="offset" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="arch_az_edge_60" value="" style="edgeStyle=orthogonalEdgeStyle;rounded=1;orthogonalLoop=1;jettySize=auto;html=1;strokeColor=#D97706;strokeWidth=2;endArrow=classic;endFill=1;dashed=1;dashPattern=6 4;exitX=0.2;exitY=1;exitDx=0;exitDy=0;entryX=0.5;entryY=0;entryDx=0;entryDy=0;fontFamily=Segoe UI;fontSize=11;fontColor=#334155;labelBackgroundColor=#FFFFFF;" edge="1" parent="1" source="arch_az_box_31" target="arch_az_box_38">
+          <mxGeometry relative="1" as="geometry">
+            <Array as="points">
+              <mxPoint x="227" y="978" />
+              <mxPoint x="1795" y="978" />
+            </Array>
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="arch_az_edge_61" value="FFmpeg Graph" style="edgeStyle=orthogonalEdgeStyle;rounded=1;orthogonalLoop=1;jettySize=auto;html=1;strokeColor=#D97706;strokeWidth=2;endArrow=classic;endFill=1;exitX=0.2;exitY=1;exitDx=0;exitDy=0;entryX=0.5;entryY=0;entryDx=0;entryDy=0;fontFamily=Segoe UI;fontSize=11;fontColor=#334155;labelBackgroundColor=#FFFFFF;" edge="1" parent="1" source="arch_az_box_32" target="arch_az_box_36">
+          <mxGeometry relative="1" as="geometry">
+            <mxPoint x="0" y="-4" as="offset" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="arch_az_edge_62" value="NVENC" style="edgeStyle=orthogonalEdgeStyle;rounded=1;orthogonalLoop=1;jettySize=auto;html=1;strokeColor=#D97706;strokeWidth=2;endArrow=classic;endFill=1;exitX=0.05;exitY=1;exitDx=0;exitDy=0;entryX=0.5;entryY=0;entryDx=0;entryDy=0;fontFamily=Segoe UI;fontSize=11;fontColor=#334155;labelBackgroundColor=#FFFFFF;" edge="1" parent="1" source="arch_az_box_32" target="arch_az_box_35">
+          <mxGeometry relative="1" as="geometry">
+            <mxPoint x="0" y="-4" as="offset" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="arch_az_edge_63" value="Doctor / Check" style="edgeStyle=orthogonalEdgeStyle;rounded=1;orthogonalLoop=1;jettySize=auto;html=1;strokeColor=#D97706;strokeWidth=2;endArrow=classic;endFill=1;dashed=1;dashPattern=6 4;exitX=0.2;exitY=1;exitDx=0;exitDy=0;entryX=0.5;entryY=0;entryDx=0;entryDy=0;fontFamily=Segoe UI;fontSize=11;fontColor=#334155;labelBackgroundColor=#FFFFFF;" edge="1" parent="1" source="arch_az_box_33" target="arch_az_box_37">
+          <mxGeometry relative="1" as="geometry">
+            <mxPoint x="0" y="-4" as="offset" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="arch_az_edge_64" value="" style="edgeStyle=orthogonalEdgeStyle;rounded=1;orthogonalLoop=1;jettySize=auto;html=1;strokeColor=#059669;strokeWidth=2;endArrow=classic;endFill=1;exitX=0.2;exitY=1;exitDx=0;exitDy=0;entryX=0.5;entryY=0;entryDx=0;entryDy=0;fontFamily=Segoe UI;fontSize=11;fontColor=#334155;labelBackgroundColor=#FFFFFF;" edge="1" parent="1" source="arch_az_box_36" target="arch_az_box_40">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="arch_az_edge_65" value="" style="edgeStyle=orthogonalEdgeStyle;rounded=1;orthogonalLoop=1;jettySize=auto;html=1;strokeColor=#059669;strokeWidth=2;endArrow=classic;endFill=1;exitX=0.2;exitY=1;exitDx=0;exitDy=0;entryX=0.5;entryY=0;entryDx=0;entryDy=0;fontFamily=Segoe UI;fontSize=11;fontColor=#334155;labelBackgroundColor=#FFFFFF;" edge="1" parent="1" source="arch_az_box_37" target="arch_az_box_41">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="arch_az_edge_66" value="" style="edgeStyle=orthogonalEdgeStyle;rounded=1;orthogonalLoop=1;jettySize=auto;html=1;strokeColor=#059669;strokeWidth=2;endArrow=classic;endFill=1;exitX=0.5;exitY=1;exitDx=0;exitDy=0;entryX=0.5;entryY=0;entryDx=0;entryDy=0;fontFamily=Segoe UI;fontSize=11;fontColor=#334155;labelBackgroundColor=#FFFFFF;" edge="1" parent="1" source="arch_az_box_37" target="arch_az_box_42">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="arch_az_edge_67" value="" style="edgeStyle=orthogonalEdgeStyle;rounded=1;orthogonalLoop=1;jettySize=auto;html=1;strokeColor=#059669;strokeWidth=2;endArrow=classic;endFill=1;exitX=0.3;exitY=1;exitDx=0;exitDy=0;entryX=0.5;entryY=0;entryDx=0;entryDy=0;fontFamily=Segoe UI;fontSize=11;fontColor=#334155;labelBackgroundColor=#FFFFFF;" edge="1" parent="1" source="arch_az_box_38" target="arch_az_box_43">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="arch_az_edge_68" value="" style="edgeStyle=orthogonalEdgeStyle;rounded=1;orthogonalLoop=1;jettySize=auto;html=1;strokeColor=#059669;strokeWidth=2;endArrow=classic;endFill=1;exitX=0.8;exitY=1;exitDx=0;exitDy=0;entryX=0.5;entryY=0;entryDx=0;entryDy=0;fontFamily=Segoe UI;fontSize=11;fontColor=#334155;labelBackgroundColor=#FFFFFF;" edge="1" parent="1" source="arch_az_box_38" target="arch_az_box_44">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="arch_az_box_13" value="&lt;b style='font-size:10px;color:#0F172A'&gt;Client / Agent&lt;/b&gt;" style="rounded=1;arcSize=10;whiteSpace=wrap;html=1;align=center;verticalAlign=middle;spacingLeft=10;spacingRight=10;spacingTop=6;spacingBottom=6;fontFamily=Segoe UI;fillColor=#EEF2FF;strokeColor=#4F46E5;strokeWidth=2;shadow=0;" vertex="1" parent="1">
+          <mxGeometry x="1615" y="50" width="108" height="30" as="geometry" />
+        </mxCell>
+        <mxCell id="arch_az_box_14" value="&lt;b style='font-size:10px;color:#0F172A'&gt;MCP / Infra&lt;/b&gt;" style="rounded=1;arcSize=10;whiteSpace=wrap;html=1;align=center;verticalAlign=middle;spacingLeft=10;spacingRight=10;spacingTop=6;spacingBottom=6;fontFamily=Segoe UI;fillColor=#ECFEFF;strokeColor=#0891B2;strokeWidth=2;shadow=0;" vertex="1" parent="1">
+          <mxGeometry x="1733" y="50" width="108" height="30" as="geometry" />
+        </mxCell>
+        <mxCell id="arch_az_box_15" value="&lt;b style='font-size:10px;color:#0F172A'&gt;AI / Media Tool&lt;/b&gt;" style="rounded=1;arcSize=10;whiteSpace=wrap;html=1;align=center;verticalAlign=middle;spacingLeft=10;spacingRight=10;spacingTop=6;spacingBottom=6;fontFamily=Segoe UI;fillColor=#F0FDF4;strokeColor=#16A34A;strokeWidth=2;shadow=0;" vertex="1" parent="1">
+          <mxGeometry x="1851" y="50" width="108" height="30" as="geometry" />
+        </mxCell>
+        <mxCell id="arch_az_box_16" value="&lt;b style='font-size:10px;color:#0F172A'&gt;GPU / Output&lt;/b&gt;" style="rounded=1;arcSize=10;whiteSpace=wrap;html=1;align=center;verticalAlign=middle;spacingLeft=10;spacingRight=10;spacingTop=6;spacingBottom=6;fontFamily=Segoe UI;fillColor=#FFFBEB;strokeColor=#D97706;strokeWidth=2;shadow=0;" vertex="1" parent="1">
+          <mxGeometry x="1969" y="50" width="108" height="30" as="geometry" />
+        </mxCell>
+        <mxCell id="arch_az_box_18" value="&lt;span style='font-size:10px;color:#4F46E5;font-weight:700'&gt;INPUT&lt;/span&gt;&lt;br&gt;&lt;b style='font-size:13px;color:#0F172A'&gt;User Request (Sinhala + English)&lt;/b&gt;&lt;br&gt;&lt;span style='font-size:11px;color:#334155'&gt;URL / Local MP4 / Parliament Speech / Reel Brief&lt;br&gt;e.g. D:\video\project\source.mp4&lt;/span&gt;" style="rounded=1;arcSize=10;whiteSpace=wrap;html=1;align=center;verticalAlign=middle;spacingLeft=10;spacingRight=10;spacingTop=6;spacingBottom=6;fontFamily=Segoe UI;fillColor=#FFFFFF;strokeColor=#4F46E5;strokeWidth=2;shadow=0;" vertex="1" parent="1">
+          <mxGeometry x="75" y="155" width="340" height="82" as="geometry" />
+        </mxCell>
+        <mxCell id="arch_az_box_19" value="&lt;span style='font-size:10px;color:#4F46E5;font-weight:700'&gt;ORCHESTRATOR&lt;/span&gt;&lt;br&gt;&lt;b style='font-size:13px;color:#0F172A'&gt;Antigravity AI Video Editor Specialist&lt;/b&gt;&lt;br&gt;&lt;span style='font-size:11px;color:#334155'&gt;Reads AGENTS.md Playbooks &amp; Production Craft Rules&lt;br&gt;Verifies proof.png, verify_joints JPGs &amp; MP3 chunks via read_file&lt;/span&gt;" style="rounded=1;arcSize=10;whiteSpace=wrap;html=1;align=center;verticalAlign=middle;spacingLeft=10;spacingRight=10;spacingTop=6;spacingBottom=6;fontFamily=Segoe UI;fillColor=#FFFFFF;strokeColor=#4F46E5;strokeWidth=2;shadow=0;" vertex="1" parent="1">
+          <mxGeometry x="475" y="155" width="460" height="82" as="geometry" />
+        </mxCell>
+        <mxCell id="arch_az_box_20" value="&lt;span style='font-size:10px;color:#4338CA;font-weight:700'&gt;PROTOCOL&lt;/span&gt;&lt;br&gt;&lt;b style='font-size:13px;color:#0F172A'&gt;MCP Transport (Streamable HTTP / --stdio)&lt;/b&gt;&lt;br&gt;&lt;span style='font-size:11px;color:#334155'&gt;http://127.0.0.1:8891/mcp (stateless_http=True)&lt;br&gt;GET /health -&gt; {status: ok, version: 0.3.0, tools: 24}&lt;/span&gt;" style="rounded=1;arcSize=10;whiteSpace=wrap;html=1;align=center;verticalAlign=middle;spacingLeft=10;spacingRight=10;spacingTop=6;spacingBottom=6;fontFamily=Segoe UI;fillColor=#E0E7FF;strokeColor=#4338CA;strokeWidth=2;shadow=0;" vertex="1" parent="1">
+          <mxGeometry x="995" y="155" width="450" height="82" as="geometry" />
+        </mxCell>
+        <mxCell id="arch_az_box_21" value="&lt;span style='font-size:10px;color:#D97706;font-weight:700'&gt;HOST STORAGE&lt;/span&gt;&lt;br&gt;&lt;b style='font-size:13px;color:#0F172A'&gt;Windows Host Bind Mounts (Transparent Path Mapping)&lt;/b&gt;&lt;br&gt;&lt;span style='font-size:11px;color:#334155'&gt;D:\video &lt;-&gt; /data/video (RW) | Downloads &lt;-&gt; /data/downloads (RO)&lt;br&gt;D:\video-agent\fonts &lt;-&gt; /app/fonts | HF Cache Volume &lt;-&gt; /root/.cache/huggingface&lt;/span&gt;" style="rounded=1;arcSize=10;whiteSpace=wrap;html=1;align=center;verticalAlign=middle;spacingLeft=10;spacingRight=10;spacingTop=6;spacingBottom=6;fontFamily=Segoe UI;fillColor=#FFFBEB;strokeColor=#D97706;strokeWidth=2;shadow=0;" vertex="1" parent="1">
+          <mxGeometry x="1505" y="155" width="550" height="82" as="geometry" />
+        </mxCell>
+        <mxCell id="arch_az_box_23" value="&lt;span style='font-size:10px;color:#0891B2;font-weight:700'&gt;ENTRY POINT&lt;/span&gt;&lt;br&gt;&lt;b style='font-size:13px;color:#0F172A'&gt;FastMCP Server Core (app/mcp_server.py)&lt;/b&gt;&lt;br&gt;&lt;span style='font-size:11px;color:#334155'&gt;Exposes 24 @mcp.tool() endpoints via Uvicorn/Starlette&lt;br&gt;UTF-8 stdout/stderr | DNS rebinding disabled for local LAN/host&lt;/span&gt;" style="rounded=1;arcSize=10;whiteSpace=wrap;html=1;align=center;verticalAlign=middle;spacingLeft=10;spacingRight=10;spacingTop=6;spacingBottom=6;fontFamily=Segoe UI;fillColor=#ECFEFF;strokeColor=#0891B2;strokeWidth=2;shadow=0;" vertex="1" parent="1">
+          <mxGeometry x="75" y="345" width="590" height="92" as="geometry" />
+        </mxCell>
+        <mxCell id="arch_az_box_24" value="&lt;span style='font-size:10px;color:#0891B2;font-weight:700'&gt;PATH &amp; FONTS&lt;/span&gt;&lt;br&gt;&lt;b style='font-size:13px;color:#0F172A'&gt;Cross-Platform Path &amp; Font Bridge (app/paths.py)&lt;/b&gt;&lt;br&gt;&lt;span style='font-size:11px;color:#334155'&gt;to_container_path() / to_host_path() / esc_filter_path()&lt;br&gt;Resolves Windows paths &lt;-&gt; Linux paths + Noto Sinhala/Tamil/EN &amp; FM TTFs&lt;/span&gt;" style="rounded=1;arcSize=10;whiteSpace=wrap;html=1;align=center;verticalAlign=middle;spacingLeft=10;spacingRight=10;spacingTop=6;spacingBottom=6;fontFamily=Segoe UI;fillColor=#ECFEFF;strokeColor=#0891B2;strokeWidth=2;shadow=0;" vertex="1" parent="1">
+          <mxGeometry x="725" y="345" width="575" height="92" as="geometry" />
+        </mxCell>
+        <mxCell id="arch_az_box_25" value="&lt;span style='font-size:10px;color:#D97706;font-weight:700'&gt;ASYNC JOBS (2 TOOLS)&lt;/span&gt;&lt;br&gt;&lt;b style='font-size:13px;color:#0F172A'&gt;Async Background Job Engine (app/tools/jobs.py)&lt;/b&gt;&lt;br&gt;&lt;span style='font-size:11px;color:#334155'&gt;ThreadPoolExecutor(max_workers=2) + atomic JSON snapshots in /tmp/video_agent_jobs/&lt;br&gt;10 whitelisted long-running tools via video_job_start / video_job_status (zero HTTP timeout)&lt;/span&gt;" style="rounded=1;arcSize=10;whiteSpace=wrap;html=1;align=center;verticalAlign=middle;spacingLeft=10;spacingRight=10;spacingTop=6;spacingBottom=6;fontFamily=Segoe UI;fillColor=#FEF3C7;strokeColor=#D97706;strokeWidth=2;shadow=0;" vertex="1" parent="1">
+          <mxGeometry x="1360" y="345" width="690" height="92" as="geometry" />
+        </mxCell>
+        <mxCell id="arch_az_box_27" value="&lt;span style='font-size:10px;color:#16A34A;font-weight:700'&gt;STAGE 1&lt;/span&gt;&lt;br&gt;&lt;b style='font-size:13px;color:#0F172A'&gt;A. Ingest &amp; Inspection (ingest.py — 3 tools)&lt;/b&gt;&lt;br&gt;&lt;span style='font-size:11px;color:#334155'&gt;• &lt;b&gt;video_download&lt;/b&gt;: yt-dlp (YouTube/FB/TikTok -&gt; MP4)&lt;br&gt;• &lt;b&gt;video_probe&lt;/b&gt;: ffprobe specs + silencedetect + scdet + ebur128 LUFS&lt;br&gt;• &lt;b&gt;video_extract_inspect&lt;/b&gt;: keyframe JPGs, 3x4 contact sheet, 20s MP3 chunks&lt;br&gt;• Helper: decode_audio_16k() mono float32 PCM pipe&lt;/span&gt;" style="rounded=1;arcSize=10;whiteSpace=wrap;html=1;align=left;verticalAlign=middle;spacingLeft=10;spacingRight=10;spacingTop=6;spacingBottom=6;fontFamily=Segoe UI;fillColor=#F0FDF4;strokeColor=#16A34A;strokeWidth=2;shadow=0;" vertex="1" parent="1">
+          <mxGeometry x="105" y="525" width="455" height="175" as="geometry" />
+        </mxCell>
+        <mxCell id="arch_az_box_28" value="&lt;span style='font-size:10px;color:#16A34A;font-weight:700'&gt;LONG-FORM (30-120 MIN)&lt;/span&gt;&lt;br&gt;&lt;b style='font-size:13px;color:#0F172A'&gt;B. Long-Form Highlights (highlights.py — 3 tools)&lt;/b&gt;&lt;br&gt;&lt;span style='font-size:11px;color:#334155'&gt;• &lt;b&gt;video_youtube_heatmap&lt;/b&gt;: Most Replayed peaks + chapters (no download)&lt;br&gt;• &lt;b&gt;video_find_highlights&lt;/b&gt;: Fuses 16kHz RMS, 0.25s bursts, scdet, heatmap, GPU ASR -&gt; NMS top-K + highlights_map.md&lt;br&gt;• &lt;b&gt;video_extract_clips&lt;/b&gt;: Lossless -c copy or NVENC trim + MP3 + 9:16 polish&lt;/span&gt;" style="rounded=1;arcSize=10;whiteSpace=wrap;html=1;align=left;verticalAlign=middle;spacingLeft=10;spacingRight=10;spacingTop=6;spacingBottom=6;fontFamily=Segoe UI;fillColor=#F0FDF4;strokeColor=#16A34A;strokeWidth=2;shadow=0;" vertex="1" parent="1">
+          <mxGeometry x="590" y="525" width="455" height="175" as="geometry" />
+        </mxCell>
+        <mxCell id="arch_az_box_29" value="&lt;span style='font-size:10px;color:#16A34A;font-weight:700'&gt;AUDIO &amp; ASR&lt;/span&gt;&lt;br&gt;&lt;b style='font-size:13px;color:#0F172A'&gt;C. AI Speech &amp; Audio (transcribe / audio_ai / tts — 4 tools)&lt;/b&gt;&lt;br&gt;&lt;span style='font-size:11px;color:#334155'&gt;• &lt;b&gt;video_transcribe&lt;/b&gt;: GPU Batched faster-whisper (SinhaSpeech CT2 / livewhisper-si / large-v3-turbo) -&gt; JSON + takes_packed.md + SRT&lt;br&gt;• &lt;b&gt;video_clean_audio&lt;/b&gt;: DeepFilterNet3 denoiser + 2-pass -14 LUFS + copy video&lt;br&gt;• &lt;b&gt;audio_mix_bgm&lt;/b&gt;: sidechaincompress auto-ducking + alimiter&lt;br&gt;• &lt;b&gt;audio_tts_generate&lt;/b&gt;: edge-tts (si/ta/en neural) + word timings JSON&lt;/span&gt;" style="rounded=1;arcSize=10;whiteSpace=wrap;html=1;align=left;verticalAlign=middle;spacingLeft=10;spacingRight=10;spacingTop=6;spacingBottom=6;fontFamily=Segoe UI;fillColor=#F0FDF4;strokeColor=#16A34A;strokeWidth=2;shadow=0;" vertex="1" parent="1">
+          <mxGeometry x="1075" y="525" width="455" height="175" as="geometry" />
+        </mxCell>
+        <mxCell id="arch_az_box_30" value="&lt;span style='font-size:10px;color:#16A34A;font-weight:700'&gt;VISION &amp; CUTTING&lt;/span&gt;&lt;br&gt;&lt;b style='font-size:13px;color:#0F172A'&gt;D. Vision, Framing &amp; Auto-Cut (3 tools)&lt;/b&gt;&lt;br&gt;&lt;span style='font-size:11px;color:#334155'&gt;• &lt;b&gt;video_smart_reframe&lt;/b&gt; (smart_reframe.py): YuNet face tracker -&gt; 9:16 / 1:1 / 4:5, ignores corner PiP, scene-cut EMA snap, wide-shot blur_bg/center&lt;br&gt;• &lt;b&gt;video_auto_cut_talking_head&lt;/b&gt; (autocut.py): Silero VAD dead-air trim + YuNet eye-line lock -&gt; alternating normal/punch_in cutlist&lt;br&gt;• &lt;b&gt;broll_search_download&lt;/b&gt; (broll.py): Pexels / Pixabay / Wikimedia&lt;/span&gt;" style="rounded=1;arcSize=10;whiteSpace=wrap;html=1;align=left;verticalAlign=middle;spacingLeft=10;spacingRight=10;spacingTop=6;spacingBottom=6;fontFamily=Segoe UI;fillColor=#F0FDF4;strokeColor=#16A34A;strokeWidth=2;shadow=0;" vertex="1" parent="1">
+          <mxGeometry x="1560" y="525" width="460" height="175" as="geometry" />
+        </mxCell>
+        <mxCell id="arch_az_box_31" value="&lt;span style='font-size:10px;color:#9333EA;font-weight:700'&gt;CAPTIONS &amp; TYPOGRAPHY&lt;/span&gt;&lt;br&gt;&lt;b style='font-size:13px;color:#0F172A'&gt;E. Multilingual Captions &amp; Fonts (captions.py — 3 tools)&lt;/b&gt;&lt;br&gt;&lt;span style='font-size:11px;color:#334155'&gt;• &lt;b&gt;fonts_list&lt;/b&gt;: Drop-in fonts/ TTFs + fc-list Noto Sinhala/Tamil/Latin&lt;br&gt;• &lt;b&gt;captions_build_fm&lt;/b&gt;: Verified Sinhala Unicode -&gt; FMRashmee legacy converter (රැ/රු/ඟ/ර්/ක්ෂ), &amp;lt;&amp;lt;EN:...&amp;gt;&amp;gt; inline English protection, phrase &amp;amp; word-karaoke modes + mandatory PIL proof PNG&lt;br&gt;• &lt;b&gt;captions_build_unicode&lt;/b&gt;: Noto Sans Sinhala/Tamil/EN ASS (Spacing=0 for HarfBuzz shaping)&lt;/span&gt;" style="rounded=1;arcSize=10;whiteSpace=wrap;html=1;align=left;verticalAlign=middle;spacingLeft=10;spacingRight=10;spacingTop=6;spacingBottom=6;fontFamily=Segoe UI;fillColor=#FAF5FF;strokeColor=#9333EA;strokeWidth=2;shadow=0;" vertex="1" parent="1">
+          <mxGeometry x="105" y="750" width="610" height="180" as="geometry" />
+        </mxCell>
+        <mxCell id="arch_az_box_32" value="&lt;span style='font-size:10px;color:#2563EB;font-weight:700'&gt;RENDER &amp; EXPORT&lt;/span&gt;&lt;br&gt;&lt;b style='font-size:13px;color:#0F172A'&gt;F. Render, Reframe &amp; NLE Handoff (editor.py / nle_export.py — 4 tools)&lt;/b&gt;&lt;br&gt;&lt;span style='font-size:11px;color:#334155'&gt;• &lt;b&gt;video_join_talking_head&lt;/b&gt;: Eye-line normal/punch_in/push_in, B-roll overlays, rare translucent dip_white (4-6f, 0.55-0.65), 30ms audio fades, 2-pass -14 LUFS, ASS LAST, verify_joints JPGs&lt;br&gt;• &lt;b&gt;video_render_broadcast&lt;/b&gt;: broadcast_lift/reel_balance/cinematic_warm grade, PiP-safe bottom scrim, gold progress bar, -14 LUFS, ASS LAST&lt;br&gt;• &lt;b&gt;video_reframe&lt;/b&gt;: Static anchored crop (9:16/16:9/1:1/4:5) &amp;amp; bitrate cap | &lt;b&gt;video_export_otio&lt;/b&gt;: DaVinci Resolve .otio&lt;/span&gt;" style="rounded=1;arcSize=10;whiteSpace=wrap;html=1;align=left;verticalAlign=middle;spacingLeft=10;spacingRight=10;spacingTop=6;spacingBottom=6;fontFamily=Segoe UI;fillColor=#EFF6FF;strokeColor=#2563EB;strokeWidth=2;shadow=0;" vertex="1" parent="1">
+          <mxGeometry x="765" y="750" width="665" height="180" as="geometry" />
+        </mxCell>
+        <mxCell id="arch_az_box_33" value="&lt;span style='font-size:10px;color:#DC2626;font-weight:700'&gt;QUALITY GATE&lt;/span&gt;&lt;br&gt;&lt;b style='font-size:13px;color:#0F172A'&gt;G. Quality Guardrails &amp; Diagnostics (quality.py — 2 tools)&lt;/b&gt;&lt;br&gt;&lt;span style='font-size:11px;color:#334155'&gt;• &lt;b&gt;video_quality_check&lt;/b&gt;: Kinocut visual/audio guardrails (overall_score, brightness, contrast, color, loudness) + ffprobe exact A/V stream sync diff (av_diff_s)&lt;br&gt;• &lt;b&gt;video_doctor&lt;/b&gt;: Verifies FFmpeg (libass, HarfBuzz, h264_nvenc probe), CUDA GPUs, DeepFilterNet3, YuNet ONNX, Silero VAD, baked SinhaSpeech CT2, mounts &amp;amp; fonts&lt;/span&gt;" style="rounded=1;arcSize=10;whiteSpace=wrap;html=1;align=left;verticalAlign=middle;spacingLeft=10;spacingRight=10;spacingTop=6;spacingBottom=6;fontFamily=Segoe UI;fillColor=#FEF2F2;strokeColor=#DC2626;strokeWidth=2;shadow=0;" vertex="1" parent="1">
+          <mxGeometry x="1480" y="750" width="540" height="180" as="geometry" />
+        </mxCell>
+        <mxCell id="arch_az_box_35" value="&lt;b style='font-size:13px;color:#0F172A'&gt;NVIDIA RTX 5070 (CUDA + NVENC)&lt;/b&gt;&lt;br&gt;&lt;span style='font-size:11px;color:#334155'&gt;docker-compose.override.yml GPU passthrough&lt;br&gt;CTranslate2 float16 + h264_nvenc (auto fallback: CPU int8 / libx264)&lt;/span&gt;" style="rounded=1;arcSize=10;whiteSpace=wrap;html=1;align=center;verticalAlign=middle;spacingLeft=10;spacingRight=10;spacingTop=6;spacingBottom=6;fontFamily=Segoe UI;fillColor=#FFFFFF;strokeColor=#D97706;strokeWidth=2;shadow=0;" vertex="1" parent="1">
+          <mxGeometry x="105" y="1045" width="455" height="85" as="geometry" />
+        </mxCell>
+        <mxCell id="arch_az_box_36" value="&lt;b style='font-size:13px;color:#0F172A'&gt;FFmpeg 7/8 GPL + libass + HarfBuzz&lt;/b&gt;&lt;br&gt;&lt;span style='font-size:11px;color:#334155'&gt;BtbN static Linux build: filter_complex, loudnorm, ebur128,&lt;br&gt;sidechaincompress, zoompan, ass/subtitles, h264_nvenc&lt;/span&gt;" style="rounded=1;arcSize=10;whiteSpace=wrap;html=1;align=center;verticalAlign=middle;spacingLeft=10;spacingRight=10;spacingTop=6;spacingBottom=6;fontFamily=Segoe UI;fillColor=#FFFFFF;strokeColor=#D97706;strokeWidth=2;shadow=0;" vertex="1" parent="1">
+          <mxGeometry x="590" y="1045" width="455" height="85" as="geometry" />
+        </mxCell>
+        <mxCell id="arch_az_box_37" value="&lt;b style='font-size:13px;color:#0F172A'&gt;Offline Baked AI Models (/app/models)&lt;/b&gt;&lt;br&gt;&lt;span style='font-size:11px;color:#334155'&gt;Stage-1 Docker Build: Moratuwa SinhaSpeech CT2 (float16)&lt;br&gt;OpenCV YuNet ONNX (face_detection_yunet_2023mar.onnx) + Silero VAD&lt;/span&gt;" style="rounded=1;arcSize=10;whiteSpace=wrap;html=1;align=center;verticalAlign=middle;spacingLeft=10;spacingRight=10;spacingTop=6;spacingBottom=6;fontFamily=Segoe UI;fillColor=#FFFFFF;strokeColor=#D97706;strokeWidth=2;shadow=0;" vertex="1" parent="1">
+          <mxGeometry x="1075" y="1045" width="465" height="85" as="geometry" />
+        </mxCell>
+        <mxCell id="arch_az_box_38" value="&lt;b style='font-size:13px;color:#0F172A'&gt;Specialized Binaries &amp; Typography&lt;/b&gt;&lt;br&gt;&lt;span style='font-size:11px;color:#334155'&gt;DeepFilterNet3 static binary (/usr/local/bin/deep-filter)&lt;br&gt;yt-dlp, Kinocut, edge-tts, OTIO, FMRashmee x.ttf &amp;amp; Noto Fonts&lt;/span&gt;" style="rounded=1;arcSize=10;whiteSpace=wrap;html=1;align=center;verticalAlign=middle;spacingLeft=10;spacingRight=10;spacingTop=6;spacingBottom=6;fontFamily=Segoe UI;fillColor=#FFFFFF;strokeColor=#D97706;strokeWidth=2;shadow=0;" vertex="1" parent="1">
+          <mxGeometry x="1570" y="1045" width="450" height="85" as="geometry" />
+        </mxCell>
+        <mxCell id="arch_az_box_40" value="&lt;b style='font-size:13px;color:#0F172A'&gt;Master Videos (.mp4)&lt;/b&gt;&lt;br&gt;&lt;span style='font-size:11px;color:#334155'&gt;H.264 NVENC/x264 (yuv420p) + AAC 192k 48kHz&lt;br&gt;-14 LUFS mastered, +faststart, ASS burned last&lt;/span&gt;" style="rounded=1;arcSize=10;whiteSpace=wrap;html=1;align=center;verticalAlign=middle;spacingLeft=10;spacingRight=10;spacingTop=6;spacingBottom=6;fontFamily=Segoe UI;fillColor=#FFFFFF;strokeColor=#059669;strokeWidth=2;shadow=0;" vertex="1" parent="1">
+          <mxGeometry x="75" y="1270" width="365" height="85" as="geometry" />
+        </mxCell>
+        <mxCell id="arch_az_box_41" value="&lt;b style='font-size:13px;color:#0F172A'&gt;Transcripts &amp; Highlight Maps&lt;/b&gt;&lt;br&gt;&lt;span style='font-size:11px;color:#334155'&gt;transcripts/*.json, takes_packed.md, *.srt&lt;br&gt;highlights_map.md &amp;amp; highlights_candidates.json&lt;/span&gt;" style="rounded=1;arcSize=10;whiteSpace=wrap;html=1;align=center;verticalAlign=middle;spacingLeft=10;spacingRight=10;spacingTop=6;spacingBottom=6;fontFamily=Segoe UI;fillColor=#FFFFFF;strokeColor=#059669;strokeWidth=2;shadow=0;" vertex="1" parent="1">
+          <mxGeometry x="475" y="1270" width="365" height="85" as="geometry" />
+        </mxCell>
+        <mxCell id="arch_az_box_42" value="&lt;b style='font-size:13px;color:#0F172A'&gt;Captions &amp; Visual Proof Gates&lt;/b&gt;&lt;br&gt;&lt;span style='font-size:11px;color:#334155'&gt;*.ass (FM legacy or Unicode karaoke)&lt;br&gt;verify/*_proof.png + verify_joints/*.jpg&lt;/span&gt;" style="rounded=1;arcSize=10;whiteSpace=wrap;html=1;align=center;verticalAlign=middle;spacingLeft=10;spacingRight=10;spacingTop=6;spacingBottom=6;fontFamily=Segoe UI;fillColor=#FFFFFF;strokeColor=#059669;strokeWidth=2;shadow=0;" vertex="1" parent="1">
+          <mxGeometry x="875" y="1270" width="365" height="85" as="geometry" />
+        </mxCell>
+        <mxCell id="arch_az_box_43" value="&lt;b style='font-size:13px;color:#0F172A'&gt;NLE &amp; Audio Assets&lt;/b&gt;&lt;br&gt;&lt;span style='font-size:11px;color:#334155'&gt;DaVinci Resolve .otio (V1, V2_Broll, A1)&lt;br&gt;auto_cuts.json, edge-tts .mp3 + .timings.json&lt;/span&gt;" style="rounded=1;arcSize=10;whiteSpace=wrap;html=1;align=center;verticalAlign=middle;spacingLeft=10;spacingRight=10;spacingTop=6;spacingBottom=6;fontFamily=Segoe UI;fillColor=#FFFFFF;strokeColor=#059669;strokeWidth=2;shadow=0;" vertex="1" parent="1">
+          <mxGeometry x="1275" y="1270" width="365" height="85" as="geometry" />
+        </mxCell>
+        <mxCell id="arch_az_box_44" value="&lt;b style='font-size:13px;color:#0F172A'&gt;Quality &amp; Sync Audit&lt;/b&gt;&lt;br&gt;&lt;span style='font-size:11px;color:#334155'&gt;Kinocut score + checks JSON&lt;br&gt;ffprobe A/V stream sync diff (av_diff_s ~= 0.00s)&lt;/span&gt;" style="rounded=1;arcSize=10;whiteSpace=wrap;html=1;align=center;verticalAlign=middle;spacingLeft=10;spacingRight=10;spacingTop=6;spacingBottom=6;fontFamily=Segoe UI;fillColor=#FFFFFF;strokeColor=#059669;strokeWidth=2;shadow=0;" vertex="1" parent="1">
+          <mxGeometry x="1675" y="1270" width="380" height="85" as="geometry" />
+        </mxCell>
+      </root>
+    </mxGraphModel>
+  </diagram>
+  <diagram id="shortform_6step" name="2. Short-Form 6-Step Pipeline">
+    <mxGraphModel dx="1422" dy="794" grid="1" gridSize="10" guides="1" tooltips="1" connect="1" arrows="1" fold="1" page="0" pageScale="1" pageWidth="2100" pageHeight="1220" math="0" shadow="0" defaultFontFamily="Segoe UI">
+      <root>
+        <mxCell id="0" />
+        <mxCell id="1" parent="0" />
+        <mxCell id="shortform_6step_title_11" value="&lt;b style='font-size:24px;color:#0F172A'&gt;Standard 6-Step Short-Form Editing Pipeline (Reels, Shorts &amp; Broadcast Clips)&lt;/b&gt;&lt;br&gt;&lt;span style='font-size:13px;color:#475569'&gt;End-to-End Execution Flow Enforced by AGENTS.md | Zero-Drift Audio | Eye-Line Lock | Mandatory PIL Proof &amp; Visual Inspection Gates&lt;/span&gt;" style="text;html=1;align=left;verticalAlign=middle;whiteSpace=wrap;rounded=0;fontFamily=Segoe UI;" vertex="1" parent="1">
+          <mxGeometry x="40" y="20" width="1650" height="65" as="geometry" />
+        </mxCell>
+        <mxCell id="shortform_6step_frame_12" value="Phase A: Ingest, Audio Mastering &amp; Smart Framing (Steps 1 – 3)" style="rounded=1;arcSize=6;whiteSpace=wrap;html=1;align=left;verticalAlign=top;spacingLeft=14;spacingTop=10;fontSize=15;fontStyle=1;fontFamily=Segoe UI;fillColor=#F0FDF4;strokeColor=#16A34A;strokeWidth=2;fontColor=#1E293B;" vertex="1" parent="1">
+          <mxGeometry x="40" y="110" width="2000" height="275" as="geometry" />
+        </mxCell>
+        <mxCell id="shortform_6step_frame_16" value="Phase B: ASR, Mandatory Caption Proof Gate, Broadcast Render &amp; QC (Steps 4 – 6)" style="rounded=1;arcSize=6;whiteSpace=wrap;html=1;align=left;verticalAlign=top;spacingLeft=14;spacingTop=10;fontSize=15;fontStyle=1;fontFamily=Segoe UI;fillColor=#EFF6FF;strokeColor=#2563EB;strokeWidth=2;fontColor=#1E293B;" vertex="1" parent="1">
+          <mxGeometry x="40" y="430" width="2000" height="415" as="geometry" />
+        </mxCell>
+        <mxCell id="shortform_6step_frame_23" value="Non-Negotiable Production Craft Rules (Hard-Coded in Tools &amp; AGENTS.md)" style="rounded=1;arcSize=6;whiteSpace=wrap;html=1;align=left;verticalAlign=top;spacingLeft=14;spacingTop=10;fontSize=15;fontStyle=1;fontFamily=Segoe UI;fillColor=#FFFBEB;strokeColor=#D97706;strokeWidth=2;fontColor=#1E293B;" vertex="1" parent="1">
+          <mxGeometry x="40" y="885" width="2000" height="290" as="geometry" />
+        </mxCell>
+        <mxCell id="shortform_6step_edge_30" value="source&lt;br&gt;.mp4" style="edgeStyle=orthogonalEdgeStyle;rounded=1;orthogonalLoop=1;jettySize=auto;html=1;strokeColor=#16A34A;strokeWidth=2;endArrow=classic;endFill=1;exitX=1;exitY=0.5;exitDx=0;exitDy=0;entryX=0;entryY=0.5;entryDx=0;entryDy=0;fontFamily=Segoe UI;fontSize=11;fontColor=#334155;labelBackgroundColor=#FFFFFF;" edge="1" parent="1" source="shortform_6step_box_13" target="shortform_6step_box_14">
+          <mxGeometry relative="1" as="geometry">
+            <mxPoint x="0" y="-14" as="offset" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="shortform_6step_edge_31" value="clean&lt;br&gt;audio" style="edgeStyle=orthogonalEdgeStyle;rounded=1;orthogonalLoop=1;jettySize=auto;html=1;strokeColor=#0891B2;strokeWidth=2;endArrow=classic;endFill=1;exitX=1;exitY=0.5;exitDx=0;exitDy=0;entryX=0;entryY=0.5;entryDx=0;entryDy=0;fontFamily=Segoe UI;fontSize=11;fontColor=#334155;labelBackgroundColor=#FFFFFF;" edge="1" parent="1" source="shortform_6step_box_14" target="shortform_6step_box_15">
+          <mxGeometry relative="1" as="geometry">
+            <mxPoint x="0" y="-14" as="offset" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="shortform_6step_edge_32" value="cutlist / 9:16 clip" style="edgeStyle=orthogonalEdgeStyle;rounded=1;orthogonalLoop=1;jettySize=auto;html=1;strokeColor=#2563EB;strokeWidth=2;endArrow=classic;endFill=1;exitX=0.5;exitY=1;exitDx=0;exitDy=0;entryX=0.5;entryY=0;entryDx=0;entryDy=0;fontFamily=Segoe UI;fontSize=11;fontColor=#334155;labelBackgroundColor=#FFFFFF;" edge="1" parent="1" source="shortform_6step_box_15" target="shortform_6step_box_17">
+          <mxGeometry relative="1" as="geometry">
+            <Array as="points">
+              <mxPoint x="1715" y="405" />
+              <mxPoint x="302" y="405" />
+            </Array>
+            <mxPoint x="0" y="-14" as="offset" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="shortform_6step_edge_33" value="verified&lt;br&gt;timings" style="edgeStyle=orthogonalEdgeStyle;rounded=1;orthogonalLoop=1;jettySize=auto;html=1;strokeColor=#7C3AED;strokeWidth=2;endArrow=classic;endFill=1;exitX=1;exitY=0.5;exitDx=0;exitDy=0;entryX=0;entryY=0.5;entryDx=0;entryDy=0;fontFamily=Segoe UI;fontSize=11;fontColor=#334155;labelBackgroundColor=#FFFFFF;" edge="1" parent="1" source="shortform_6step_box_17" target="shortform_6step_box_18">
+          <mxGeometry relative="1" as="geometry">
+            <mxPoint x="0" y="-14" as="offset" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="shortform_6step_edge_34" value="proof&lt;br&gt;.png" style="edgeStyle=orthogonalEdgeStyle;rounded=1;orthogonalLoop=1;jettySize=auto;html=1;strokeColor=#9333EA;strokeWidth=2;endArrow=classic;endFill=1;exitX=1;exitY=0.5;exitDx=0;exitDy=0;entryX=0;entryY=0.5;entryDx=0;entryDy=0;fontFamily=Segoe UI;fontSize=11;fontColor=#334155;labelBackgroundColor=#FFFFFF;" edge="1" parent="1" source="shortform_6step_box_18" target="shortform_6step_dec_19">
+          <mxGeometry relative="1" as="geometry">
+            <mxPoint x="0" y="-14" as="offset" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="shortform_6step_edge_35" value="PASS" style="edgeStyle=orthogonalEdgeStyle;rounded=1;orthogonalLoop=1;jettySize=auto;html=1;strokeColor=#059669;strokeWidth=2;endArrow=classic;endFill=1;exitX=1;exitY=0.5;exitDx=0;exitDy=0;entryX=0;entryY=0.5;entryDx=0;entryDy=0;fontFamily=Segoe UI;fontSize=11;fontColor=#334155;labelBackgroundColor=#FFFFFF;" edge="1" parent="1" source="shortform_6step_dec_19" target="shortform_6step_box_21">
+          <mxGeometry relative="1" as="geometry">
+            <mxPoint x="0" y="-14" as="offset" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="shortform_6step_edge_36" value="FAIL" style="edgeStyle=orthogonalEdgeStyle;rounded=1;orthogonalLoop=1;jettySize=auto;html=1;strokeColor=#DC2626;strokeWidth=2;endArrow=classic;endFill=1;exitX=0.5;exitY=1;exitDx=0;exitDy=0;entryX=0.5;entryY=0;entryDx=0;entryDy=0;fontFamily=Segoe UI;fontSize=11;fontColor=#334155;labelBackgroundColor=#FFFFFF;" edge="1" parent="1" source="shortform_6step_dec_19" target="shortform_6step_box_20">
+          <mxGeometry relative="1" as="geometry">
+            <mxPoint x="0" y="-14" as="offset" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="shortform_6step_edge_37" value="Re-build" style="edgeStyle=orthogonalEdgeStyle;rounded=1;orthogonalLoop=1;jettySize=auto;html=1;strokeColor=#DC2626;strokeWidth=2;endArrow=classic;endFill=1;dashed=1;dashPattern=6 4;exitX=0;exitY=0.5;exitDx=0;exitDy=0;entryX=0.5;entryY=1;entryDx=0;entryDy=0;fontFamily=Segoe UI;fontSize=11;fontColor=#334155;labelBackgroundColor=#FFFFFF;" edge="1" parent="1" source="shortform_6step_box_20" target="shortform_6step_box_18">
+          <mxGeometry relative="1" as="geometry">
+            <Array as="points">
+              <mxPoint x="830" y="762" />
+            </Array>
+            <mxPoint x="0" y="-14" as="offset" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="shortform_6step_edge_38" value="QC Passed + Frames Verified" style="edgeStyle=orthogonalEdgeStyle;rounded=1;orthogonalLoop=1;jettySize=auto;html=1;strokeColor=#059669;strokeWidth=2;endArrow=classic;endFill=1;exitX=0.5;exitY=1;exitDx=0;exitDy=0;entryX=0.5;entryY=0;entryDx=0;entryDy=0;fontFamily=Segoe UI;fontSize=11;fontColor=#334155;labelBackgroundColor=#FFFFFF;" edge="1" parent="1" source="shortform_6step_box_21" target="shortform_6step_box_22">
+          <mxGeometry relative="1" as="geometry">
+            <mxPoint x="0" y="-14" as="offset" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="shortform_6step_box_13" value="&lt;span style='font-size:10px;color:#16A34A;font-weight:700'&gt;INGEST&lt;/span&gt;&lt;br&gt;&lt;b style='font-size:13px;color:#0F172A'&gt;STEP 1: Ingest &amp; Deep Probe&lt;/b&gt;&lt;br&gt;&lt;span style='font-size:11px;color:#334155'&gt;1. &lt;b&gt;video_download&lt;/b&gt;(url) -&gt; D:\video\&amp;lt;project&amp;gt;\source.mp4 (never overwrite)&lt;br&gt;2. &lt;b&gt;video_probe&lt;/b&gt; -&gt; width/height/fps, integrated LUFS, silencedetect gaps, scdet jump cuts&lt;br&gt;3. &lt;b&gt;video_extract_inspect&lt;/b&gt; -&gt; keyframe JPGs, 3x4 contact_sheet.jpg, 20s MP3 listening chunks&lt;br&gt;&lt;i&gt;Output: source.mp4 + full technical profile&lt;/i&gt;&lt;/span&gt;" style="rounded=1;arcSize=10;whiteSpace=wrap;html=1;align=left;verticalAlign=middle;spacingLeft=10;spacingRight=10;spacingTop=6;spacingBottom=6;fontFamily=Segoe UI;fillColor=#FFFFFF;strokeColor=#16A34A;strokeWidth=2;shadow=0;" vertex="1" parent="1">
+          <mxGeometry x="75" y="160" width="560" height="195" as="geometry" />
+        </mxCell>
+        <mxCell id="shortform_6step_box_14" value="&lt;span style='font-size:10px;color:#0891B2;font-weight:700'&gt;AUDIO&lt;/span&gt;&lt;br&gt;&lt;b style='font-size:13px;color:#0F172A'&gt;STEP 2: Audio Cleanup, BGM &amp; Optional TTS&lt;/b&gt;&lt;br&gt;&lt;span style='font-size:11px;color:#334155'&gt;• Noisy outdoor / rally / parliament PA:&lt;br&gt;&amp;nbsp;&amp;nbsp;&lt;b&gt;video_clean_audio&lt;/b&gt; (DeepFilterNet3 48kHz denoiser + 2-pass -14 LUFS + lossless video copy)&lt;br&gt;• Background music under speech:&lt;br&gt;&amp;nbsp;&amp;nbsp;&lt;b&gt;audio_mix_bgm&lt;/b&gt; (FFmpeg sidechaincompress auto-ducking + alimiter)&lt;br&gt;• Faceless explainers / intros: &lt;b&gt;audio_tts_generate&lt;/b&gt; (si/ta/en neural MP3 + timings JSON)&lt;/span&gt;" style="rounded=1;arcSize=10;whiteSpace=wrap;html=1;align=left;verticalAlign=middle;spacingLeft=10;spacingRight=10;spacingTop=6;spacingBottom=6;fontFamily=Segoe UI;fillColor=#FFFFFF;strokeColor=#0891B2;strokeWidth=2;shadow=0;" vertex="1" parent="1">
+          <mxGeometry x="750" y="160" width="560" height="195" as="geometry" />
+        </mxCell>
+        <mxCell id="shortform_6step_box_15" value="&lt;span style='font-size:10px;color:#2563EB;font-weight:700'&gt;CUT &amp; FRAME&lt;/span&gt;&lt;br&gt;&lt;b style='font-size:13px;color:#0F172A'&gt;STEP 3: Auto-Cut, Face-Tracked Reframe &amp; B-Roll&lt;/b&gt;&lt;br&gt;&lt;span style='font-size:11px;color:#334155'&gt;• Remove dead air: &lt;b&gt;video_auto_cut_talking_head&lt;/b&gt; (Silero VAD + YuNet eye-line lock -&gt; alternating normal &amp;lt;-&amp;gt; punch_in 1.13x auto_cuts.json)&lt;br&gt;• 16:9 -&amp;gt; 9:16 / 1:1 / 4:5: &lt;b&gt;video_smart_reframe&lt;/b&gt; (YuNet tracking, ignore_corner_pip=True, scene-cut EMA snap, wide_shot_mode=center|blur_bg)&lt;br&gt;• Cutaways: &lt;b&gt;broll_search_download&lt;/b&gt; (Pexels / Pixabay / Wikimedia Commons)&lt;/span&gt;" style="rounded=1;arcSize=10;whiteSpace=wrap;html=1;align=left;verticalAlign=middle;spacingLeft=10;spacingRight=10;spacingTop=6;spacingBottom=6;fontFamily=Segoe UI;fillColor=#FFFFFF;strokeColor=#2563EB;strokeWidth=2;shadow=0;" vertex="1" parent="1">
+          <mxGeometry x="1425" y="160" width="580" height="195" as="geometry" />
+        </mxCell>
+        <mxCell id="shortform_6step_box_17" value="&lt;span style='font-size:10px;color:#7C3AED;font-weight:700'&gt;ASR + HUMAN-GRADE CHECK&lt;/span&gt;&lt;br&gt;&lt;b style='font-size:13px;color:#0F172A'&gt;STEP 4: Transcribe &amp; Listen Verify&lt;/b&gt;&lt;br&gt;&lt;span style='font-size:11px;color:#334155'&gt;1. &lt;b&gt;video_transcribe&lt;/b&gt; (GPU Batched faster-whisper):&lt;br&gt;&amp;nbsp;&amp;nbsp;• Sinhala: &lt;b&gt;sinhala_best&lt;/b&gt; (baked Moratuwa SinhaSpeech CT2) or &lt;b&gt;sinhala_large&lt;/b&gt;&lt;br&gt;&amp;nbsp;&amp;nbsp;• Tamil: &lt;b&gt;tamil_best&lt;/b&gt; | English: small/turbo&lt;br&gt;2. Emits transcripts/*.json + takes_packed.md + .srt&lt;br&gt;3. &lt;b&gt;CRITICAL RULE&lt;/b&gt;: Agent listens to .mp3 chunks via read_file to fix parliamentary names, numbers &amp;amp; English loanwords&lt;/span&gt;" style="rounded=1;arcSize=10;whiteSpace=wrap;html=1;align=left;verticalAlign=middle;spacingLeft=10;spacingRight=10;spacingTop=6;spacingBottom=6;fontFamily=Segoe UI;fillColor=#FFFFFF;strokeColor=#7C3AED;strokeWidth=2;shadow=0;" vertex="1" parent="1">
+          <mxGeometry x="75" y="485" width="455" height="215" as="geometry" />
+        </mxCell>
+        <mxCell id="shortform_6step_box_18" value="&lt;span style='font-size:10px;color:#9333EA;font-weight:700'&gt;CAPTIONS&lt;/span&gt;&lt;br&gt;&lt;b style='font-size:13px;color:#0F172A'&gt;STEP 5: Build Captions (FM Legacy or Unicode)&lt;/b&gt;&lt;br&gt;&lt;span style='font-size:11px;color:#334155'&gt;• &lt;b&gt;captions_build_fm&lt;/b&gt; (FMRashmee x.ttf):&lt;br&gt;&amp;nbsp;&amp;nbsp;- Wrap ALL English/numbers/symbols in &lt;b&gt;&amp;lt;&amp;lt;EN:...&amp;gt;&amp;gt;&lt;/b&gt;&lt;br&gt;&amp;nbsp;&amp;nbsp;- Verified mappings (රැ, රු, ඟ, ර්, ක්ෂ) + unmapped-char error check&lt;br&gt;&amp;nbsp;&amp;nbsp;- Modes: phrase or word-by-word gold karaoke&lt;br&gt;&amp;nbsp;&amp;nbsp;- Generates &lt;b&gt;proof_png&lt;/b&gt; via PIL&lt;br&gt;• &lt;b&gt;captions_build_unicode&lt;/b&gt; (si/ta/en): Spacing=0 for HarfBuzz&lt;/span&gt;" style="rounded=1;arcSize=10;whiteSpace=wrap;html=1;align=left;verticalAlign=middle;spacingLeft=10;spacingRight=10;spacingTop=6;spacingBottom=6;fontFamily=Segoe UI;fillColor=#FAF5FF;strokeColor=#9333EA;strokeWidth=2;shadow=0;" vertex="1" parent="1">
+          <mxGeometry x="595" y="485" width="470" height="215" as="geometry" />
+        </mxCell>
+        <mxCell id="shortform_6step_dec_19" value="&lt;b style='font-size:12px;color:#78350F'&gt;PIL Proof Gate&lt;br&gt;Open proof.png&lt;br&gt;via read_file.&lt;br&gt;All glyphs OK?&lt;/b&gt;" style="rhombus;whiteSpace=wrap;html=1;align=center;verticalAlign=middle;fontFamily=Segoe UI;fillColor=#FEF3C7;strokeColor=#D97706;strokeWidth=2;" vertex="1" parent="1">
+          <mxGeometry x="1135" y="515" width="190" height="155" as="geometry" />
+        </mxCell>
+        <mxCell id="shortform_6step_box_20" value="&lt;b style='font-size:13px;color:#0F172A'&gt;Fix Mapping / Wrap &amp;lt;&amp;lt;EN:...&amp;gt;&amp;gt;&lt;/b&gt;&lt;br&gt;&lt;span style='font-size:11px;color:#334155'&gt;Correct text &amp;amp; re-run captions_build_fm&lt;/span&gt;" style="rounded=1;arcSize=10;whiteSpace=wrap;html=1;align=center;verticalAlign=middle;spacingLeft=10;spacingRight=10;spacingTop=6;spacingBottom=6;fontFamily=Segoe UI;fillColor=#FEF2F2;strokeColor=#DC2626;strokeWidth=2;shadow=0;" vertex="1" parent="1">
+          <mxGeometry x="1120" y="720" width="220" height="85" as="geometry" />
+        </mxCell>
+        <mxCell id="shortform_6step_box_21" value="&lt;span style='font-size:10px;color:#059669;font-weight:700'&gt;RENDER + VERIFY&lt;/span&gt;&lt;br&gt;&lt;b style='font-size:13px;color:#0F172A'&gt;STEP 6: Final Render (ASS LAST), QC &amp; NLE Handoff&lt;/b&gt;&lt;br&gt;&lt;span style='font-size:11px;color:#334155'&gt;• Multi-cut talking-head: &lt;b&gt;video_join_talking_head&lt;/b&gt; (eye-line zoom, B-roll, rare dip_white, 30ms fades, 2-pass -14 LUFS, ASS LAST, verify_joints JPGs)&lt;br&gt;• Single/broadcast polish: &lt;b&gt;video_render_broadcast&lt;/b&gt; (color preset, PiP-safe bottom scrim, top gold progress bar, -14 LUFS, ASS LAST)&lt;br&gt;• Mandatory QC: &lt;b&gt;video_quality_check&lt;/b&gt; (Kinocut + av_diff_s) + inspect verify JPGs via read_file&lt;br&gt;• Optional DaVinci Resolve: &lt;b&gt;video_export_otio&lt;/b&gt; (.otio V1/V2/A1)&lt;/span&gt;" style="rounded=1;arcSize=10;whiteSpace=wrap;html=1;align=left;verticalAlign=middle;spacingLeft=10;spacingRight=10;spacingTop=6;spacingBottom=6;fontFamily=Segoe UI;fillColor=#ECFDF5;strokeColor=#059669;strokeWidth=2;shadow=0;" vertex="1" parent="1">
+          <mxGeometry x="1425" y="485" width="580" height="215" as="geometry" />
+        </mxCell>
+        <mxCell id="shortform_6step_box_22" value="&lt;b style='font-size:13px;color:#0F172A'&gt;Deliver to User (Sinhala + English + Clickable file:/// Links)&lt;/b&gt;&lt;br&gt;&lt;span style='font-size:11px;color:#334155'&gt;Master MP4 + Quality Metrics + Verified Frames + Optional .otio&lt;/span&gt;" style="rounded=1;arcSize=10;whiteSpace=wrap;html=1;align=center;verticalAlign=middle;spacingLeft=10;spacingRight=10;spacingTop=6;spacingBottom=6;fontFamily=Segoe UI;fillColor=#D1FAE5;strokeColor=#047857;strokeWidth=2;shadow=0;" vertex="1" parent="1">
+          <mxGeometry x="1425" y="730" width="580" height="80" as="geometry" />
+        </mxCell>
+        <mxCell id="shortform_6step_box_24" value="&lt;b style='font-size:13px;color:#0F172A'&gt;Rule 1: No Solid White Glitch Frames&lt;/b&gt;&lt;br&gt;&lt;span style='font-size:11px;color:#334155'&gt;Never insert 1-2 solid 100% white frames at cut joints. Use eye-line punch_in (1.12-1.15x) or B-roll. Translucent dip_white (4-6f, 0.55-0.65 opacity) strictly max 2-3 topic jumps.&lt;/span&gt;" style="rounded=1;arcSize=10;whiteSpace=wrap;html=1;align=left;verticalAlign=middle;spacingLeft=10;spacingRight=10;spacingTop=6;spacingBottom=6;fontFamily=Segoe UI;fillColor=#FFFFFF;strokeColor=#D97706;strokeWidth=2;shadow=0;" vertex="1" parent="1">
+          <mxGeometry x="75" y="935" width="300" height="205" as="geometry" />
+        </mxCell>
+        <mxCell id="shortform_6step_box_25" value="&lt;b style='font-size:13px;color:#0F172A'&gt;Rule 2: Locked Speaker Eye-Line&lt;/b&gt;&lt;br&gt;&lt;span style='font-size:11px;color:#334155'&gt;Always lock speaker (anchor_x, anchor_y) detected via OpenCV YuNet across normal &amp;lt;-&amp;gt; punch_in &amp;lt;-&amp;gt; push_in cuts so eye height never jumps.&lt;/span&gt;" style="rounded=1;arcSize=10;whiteSpace=wrap;html=1;align=left;verticalAlign=middle;spacingLeft=10;spacingRight=10;spacingTop=6;spacingBottom=6;fontFamily=Segoe UI;fillColor=#FFFFFF;strokeColor=#D97706;strokeWidth=2;shadow=0;" vertex="1" parent="1">
+          <mxGeometry x="400" y="935" width="300" height="205" as="geometry" />
+        </mxCell>
+        <mxCell id="shortform_6step_box_26" value="&lt;b style='font-size:13px;color:#0F172A'&gt;Rule 3: Zero-Drift 30ms Audio Fades&lt;/b&gt;&lt;br&gt;&lt;span style='font-size:11px;color:#334155'&gt;Apply 30ms per-segment afade=in/out at cut joints + 2-pass linear loudnorm (-14 LUFS, TP=-1.5) + alimiter. Never acrossfade without overlapping video.&lt;/span&gt;" style="rounded=1;arcSize=10;whiteSpace=wrap;html=1;align=left;verticalAlign=middle;spacingLeft=10;spacingRight=10;spacingTop=6;spacingBottom=6;fontFamily=Segoe UI;fillColor=#FFFFFF;strokeColor=#D97706;strokeWidth=2;shadow=0;" vertex="1" parent="1">
+          <mxGeometry x="725" y="935" width="300" height="205" as="geometry" />
+        </mxCell>
+        <mxCell id="shortform_6step_box_27" value="&lt;b style='font-size:13px;color:#0F172A'&gt;Rule 4: Burn Subtitles LAST&lt;/b&gt;&lt;br&gt;&lt;span style='font-size:11px;color:#334155'&gt;Strict FFmpeg filter order: Segments/Zoom -&amp;gt; Color Grade -&amp;gt; B-Roll -&amp;gt; Scrim / Progress Bar / Dip-White -&amp;gt; ASS Subtitles LAST -&amp;gt; yuv420p encode.&lt;/span&gt;" style="rounded=1;arcSize=10;whiteSpace=wrap;html=1;align=left;verticalAlign=middle;spacingLeft=10;spacingRight=10;spacingTop=6;spacingBottom=6;fontFamily=Segoe UI;fillColor=#FFFFFF;strokeColor=#D97706;strokeWidth=2;shadow=0;" vertex="1" parent="1">
+          <mxGeometry x="1050" y="935" width="300" height="205" as="geometry" />
+        </mxCell>
+        <mxCell id="shortform_6step_box_28" value="&lt;b style='font-size:13px;color:#0F172A'&gt;Rule 5: Platform &amp; PiP Safe Zones&lt;/b&gt;&lt;br&gt;&lt;span style='font-size:11px;color:#334155'&gt;16:9 Parliament w/ Sign-Language PiP: MarginV=38, scrim_spare_right_pip=True, top-left badges. 9:16 Reels: MarginV=265-275 above UI chrome.&lt;/span&gt;" style="rounded=1;arcSize=10;whiteSpace=wrap;html=1;align=left;verticalAlign=middle;spacingLeft=10;spacingRight=10;spacingTop=6;spacingBottom=6;fontFamily=Segoe UI;fillColor=#FFFFFF;strokeColor=#D97706;strokeWidth=2;shadow=0;" vertex="1" parent="1">
+          <mxGeometry x="1375" y="935" width="300" height="205" as="geometry" />
+        </mxCell>
+        <mxCell id="shortform_6step_box_29" value="&lt;b style='font-size:13px;color:#0F172A'&gt;Rule 6: Skin-Safe Color Grading&lt;/b&gt;&lt;br&gt;&lt;span style='font-size:11px;color:#334155'&gt;Preserve natural skin tones (broadcast_lift / reel_balance / cinematic_warm). Never push global saturation 2.5x+ just to game chroma floors.&lt;/span&gt;" style="rounded=1;arcSize=10;whiteSpace=wrap;html=1;align=left;verticalAlign=middle;spacingLeft=10;spacingRight=10;spacingTop=6;spacingBottom=6;fontFamily=Segoe UI;fillColor=#FFFFFF;strokeColor=#D97706;strokeWidth=2;shadow=0;" vertex="1" parent="1">
+          <mxGeometry x="1700" y="935" width="305" height="205" as="geometry" />
+        </mxCell>
+      </root>
+    </mxGraphModel>
+  </diagram>
+  <diagram id="longform_playbook" name="3. Long-Form Highlight Playbook">
+    <mxGraphModel dx="1422" dy="794" grid="1" gridSize="10" guides="1" tooltips="1" connect="1" arrows="1" fold="1" page="0" pageScale="1" pageWidth="2100" pageHeight="1200" math="0" shadow="0" defaultFontFamily="Segoe UI">
+      <root>
+        <mxCell id="0" />
+        <mxCell id="1" parent="0" />
+        <mxCell id="longform_playbook_title_11" value="&lt;b style='font-size:24px;color:#0F172A'&gt;Long-Form 30–120 Min Parliament &amp; Podcast Playbook (Coarse -&gt; Pick -&gt; Fine)&lt;/b&gt;&lt;br&gt;&lt;span style='font-size:13px;color:#475569'&gt;Never brute-force slow denoising or 9:16 tracking across an entire hour-long video — Discover Async, Slice Fast, Polish Selected Clips Only&lt;/span&gt;" style="text;html=1;align=left;verticalAlign=middle;whiteSpace=wrap;rounded=0;fontFamily=Segoe UI;" vertex="1" parent="1">
+          <mxGeometry x="40" y="20" width="1650" height="65" as="geometry" />
+        </mxCell>
+        <mxCell id="longform_playbook_frame_12" value="Phase 1: Non-Blocking Async Launch (Zero MCP HTTP Timeout)" style="rounded=1;arcSize=6;whiteSpace=wrap;html=1;align=left;verticalAlign=top;spacingLeft=14;spacingTop=10;fontSize=15;fontStyle=1;fontFamily=Segoe UI;fillColor=#FEF3C7;strokeColor=#D97706;strokeWidth=2;fontColor=#1E293B;" vertex="1" parent="1">
+          <mxGeometry x="40" y="110" width="2000" height="175" as="geometry" />
+        </mxCell>
+        <mxCell id="longform_playbook_frame_17" value="Inside video_find_highlights (app/tools/highlights.py) — Multi-Signal Viral Fusion Engine" style="rounded=1;arcSize=6;whiteSpace=wrap;html=1;align=left;verticalAlign=top;spacingLeft=14;spacingTop=10;fontSize=15;fontStyle=1;fontFamily=Segoe UI;fillColor=#EFF6FF;strokeColor=#2563EB;strokeWidth=2;fontColor=#1E293B;" vertex="1" parent="1">
+          <mxGeometry x="40" y="325" width="2000" height="365" as="geometry" />
+        </mxCell>
+        <mxCell id="longform_playbook_frame_25" value="Phases 2 – 4: AI Clip Selection, Fast Lossless Extraction &amp; Fine Polish (Selected Clips Only)" style="rounded=1;arcSize=6;whiteSpace=wrap;html=1;align=left;verticalAlign=top;spacingLeft=14;spacingTop=10;fontSize=15;fontStyle=1;fontFamily=Segoe UI;fillColor=#F0FDF4;strokeColor=#16A34A;strokeWidth=2;fontColor=#1E293B;" vertex="1" parent="1">
+          <mxGeometry x="40" y="730" width="2000" height="420" as="geometry" />
+        </mxCell>
+        <mxCell id="longform_playbook_edge_31" value="Optional" style="edgeStyle=orthogonalEdgeStyle;rounded=1;orthogonalLoop=1;jettySize=auto;html=1;strokeColor=#0891B2;strokeWidth=2;endArrow=classic;endFill=1;dashed=1;dashPattern=6 4;exitX=1;exitY=0.5;exitDx=0;exitDy=0;entryX=0;entryY=0.5;entryDx=0;entryDy=0;fontFamily=Segoe UI;fontSize=11;fontColor=#334155;labelBackgroundColor=#FFFFFF;" edge="1" parent="1" source="longform_playbook_box_13" target="longform_playbook_box_14">
+          <mxGeometry relative="1" as="geometry">
+            <mxPoint x="0" y="-14" as="offset" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="longform_playbook_edge_32" value="" style="edgeStyle=orthogonalEdgeStyle;rounded=1;orthogonalLoop=1;jettySize=auto;html=1;strokeColor=#D97706;strokeWidth=2;endArrow=classic;endFill=1;exitX=1;exitY=0.5;exitDx=0;exitDy=0;entryX=0;entryY=0.5;entryDx=0;entryDy=0;fontFamily=Segoe UI;fontSize=11;fontColor=#334155;labelBackgroundColor=#FFFFFF;" edge="1" parent="1" source="longform_playbook_box_14" target="longform_playbook_box_15">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="longform_playbook_edge_33" value="job_id" style="edgeStyle=orthogonalEdgeStyle;rounded=1;orthogonalLoop=1;jettySize=auto;html=1;strokeColor=#D97706;strokeWidth=2;endArrow=classic;endFill=1;exitX=1;exitY=0.5;exitDx=0;exitDy=0;entryX=0;entryY=0.5;entryDx=0;entryDy=0;fontFamily=Segoe UI;fontSize=11;fontColor=#334155;labelBackgroundColor=#FFFFFF;" edge="1" parent="1" source="longform_playbook_box_15" target="longform_playbook_box_16">
+          <mxGeometry relative="1" as="geometry">
+            <mxPoint x="0" y="-14" as="offset" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="longform_playbook_edge_34" value="Runs in Background" style="edgeStyle=orthogonalEdgeStyle;rounded=1;orthogonalLoop=1;jettySize=auto;html=1;strokeColor=#2563EB;strokeWidth=2;endArrow=classic;endFill=1;exitX=0.5;exitY=1;exitDx=0;exitDy=0;entryX=0.5;entryY=0;entryDx=0;entryDy=0;fontFamily=Segoe UI;fontSize=11;fontColor=#334155;labelBackgroundColor=#FFFFFF;" edge="1" parent="1" source="longform_playbook_box_15" target="longform_playbook_box_22">
+          <mxGeometry relative="1" as="geometry">
+            <mxPoint x="0" y="-14" as="offset" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="longform_playbook_edge_35" value="" style="edgeStyle=orthogonalEdgeStyle;rounded=1;orthogonalLoop=1;jettySize=auto;html=1;strokeColor=#2563EB;strokeWidth=2;endArrow=classic;endFill=1;exitX=1;exitY=0.5;exitDx=0;exitDy=0;entryX=0;entryY=0.25;entryDx=0;entryDy=0;fontFamily=Segoe UI;fontSize=11;fontColor=#334155;labelBackgroundColor=#FFFFFF;" edge="1" parent="1" source="longform_playbook_box_18" target="longform_playbook_box_22">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="longform_playbook_edge_36" value="" style="edgeStyle=orthogonalEdgeStyle;rounded=1;orthogonalLoop=1;jettySize=auto;html=1;strokeColor=#2563EB;strokeWidth=2;endArrow=classic;endFill=1;exitX=1;exitY=0.5;exitDx=0;exitDy=0;entryX=0;entryY=0.75;entryDx=0;entryDy=0;fontFamily=Segoe UI;fontSize=11;fontColor=#334155;labelBackgroundColor=#FFFFFF;" edge="1" parent="1" source="longform_playbook_box_19" target="longform_playbook_box_22">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="longform_playbook_edge_37" value="" style="edgeStyle=orthogonalEdgeStyle;rounded=1;orthogonalLoop=1;jettySize=auto;html=1;strokeColor=#7C3AED;strokeWidth=2;endArrow=classic;endFill=1;exitX=1;exitY=0.5;exitDx=0;exitDy=0;entryX=0;entryY=0.35;entryDx=0;entryDy=0;fontFamily=Segoe UI;fontSize=11;fontColor=#334155;labelBackgroundColor=#FFFFFF;" edge="1" parent="1" source="longform_playbook_box_20" target="longform_playbook_box_22">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="longform_playbook_edge_38" value="" style="edgeStyle=orthogonalEdgeStyle;rounded=1;orthogonalLoop=1;jettySize=auto;html=1;strokeColor=#0891B2;strokeWidth=2;endArrow=classic;endFill=1;exitX=1;exitY=0.5;exitDx=0;exitDy=0;entryX=0;entryY=0.65;entryDx=0;entryDy=0;fontFamily=Segoe UI;fontSize=11;fontColor=#334155;labelBackgroundColor=#FFFFFF;" edge="1" parent="1" source="longform_playbook_box_21" target="longform_playbook_box_22">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="longform_playbook_edge_39" value="Top-K&lt;br&gt;Ranked" style="edgeStyle=orthogonalEdgeStyle;rounded=1;orthogonalLoop=1;jettySize=auto;html=1;strokeColor=#059669;strokeWidth=2;endArrow=classic;endFill=1;exitX=1;exitY=0.5;exitDx=0;exitDy=0;entryX=0;entryY=0.5;entryDx=0;entryDy=0;fontFamily=Segoe UI;fontSize=11;fontColor=#334155;labelBackgroundColor=#FFFFFF;" edge="1" parent="1" source="longform_playbook_box_22" target="longform_playbook_box_23">
+          <mxGeometry relative="1" as="geometry">
+            <mxPoint x="0" y="-14" as="offset" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="longform_playbook_edge_40" value="Read highlights_map.md" style="edgeStyle=orthogonalEdgeStyle;rounded=1;orthogonalLoop=1;jettySize=auto;html=1;strokeColor=#4F46E5;strokeWidth=2;endArrow=classic;endFill=1;exitX=0.5;exitY=1;exitDx=0;exitDy=0;entryX=0.5;entryY=0;entryDx=0;entryDy=0;fontFamily=Segoe UI;fontSize=11;fontColor=#334155;labelBackgroundColor=#FFFFFF;" edge="1" parent="1" source="longform_playbook_box_23" target="longform_playbook_box_26">
+          <mxGeometry relative="1" as="geometry">
+            <Array as="points">
+              <mxPoint x="1735" y="710" />
+              <mxPoint x="280" y="710" />
+            </Array>
+            <mxPoint x="0" y="-14" as="offset" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="longform_playbook_edge_41" value="3-5&lt;br&gt;clips" style="edgeStyle=orthogonalEdgeStyle;rounded=1;orthogonalLoop=1;jettySize=auto;html=1;strokeColor=#0891B2;strokeWidth=2;endArrow=classic;endFill=1;exitX=1;exitY=0.5;exitDx=0;exitDy=0;entryX=0;entryY=0.5;entryDx=0;entryDy=0;fontFamily=Segoe UI;fontSize=11;fontColor=#334155;labelBackgroundColor=#FFFFFF;" edge="1" parent="1" source="longform_playbook_box_26" target="longform_playbook_box_27">
+          <mxGeometry relative="1" as="geometry">
+            <mxPoint x="0" y="-14" as="offset" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="longform_playbook_edge_42" value="verified&lt;br&gt;bounds" style="edgeStyle=orthogonalEdgeStyle;rounded=1;orthogonalLoop=1;jettySize=auto;html=1;strokeColor=#16A34A;strokeWidth=2;endArrow=classic;endFill=1;exitX=1;exitY=0.5;exitDx=0;exitDy=0;entryX=0;entryY=0.5;entryDx=0;entryDy=0;fontFamily=Segoe UI;fontSize=11;fontColor=#334155;labelBackgroundColor=#FFFFFF;" edge="1" parent="1" source="longform_playbook_box_27" target="longform_playbook_box_28">
+          <mxGeometry relative="1" as="geometry">
+            <mxPoint x="0" y="-14" as="offset" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="longform_playbook_edge_43" value="polished&lt;br&gt;reels" style="edgeStyle=orthogonalEdgeStyle;rounded=1;orthogonalLoop=1;jettySize=auto;html=1;strokeColor=#059669;strokeWidth=2;endArrow=classic;endFill=1;exitX=1;exitY=0.5;exitDx=0;exitDy=0;entryX=0;entryY=0.5;entryDx=0;entryDy=0;fontFamily=Segoe UI;fontSize=11;fontColor=#334155;labelBackgroundColor=#FFFFFF;" edge="1" parent="1" source="longform_playbook_box_28" target="longform_playbook_box_29">
+          <mxGeometry relative="1" as="geometry">
+            <mxPoint x="0" y="-14" as="offset" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="longform_playbook_box_13" value="&lt;span style='font-size:10px;color:#D97706;font-weight:700'&gt;INPUT&lt;/span&gt;&lt;br&gt;&lt;b style='font-size:13px;color:#0F172A'&gt;Long Video / YouTube URL&lt;/b&gt;&lt;br&gt;&lt;span style='font-size:11px;color:#334155'&gt;30–120 min Parliament Debate,&lt;br&gt;Interview, Podcast or Rally&lt;/span&gt;" style="rounded=1;arcSize=10;whiteSpace=wrap;html=1;align=center;verticalAlign=middle;spacingLeft=10;spacingRight=10;spacingTop=6;spacingBottom=6;fontFamily=Segoe UI;fillColor=#FFFFFF;strokeColor=#D97706;strokeWidth=2;shadow=0;" vertex="1" parent="1">
+          <mxGeometry x="75" y="158" width="360" height="95" as="geometry" />
+        </mxCell>
+        <mxCell id="longform_playbook_box_14" value="&lt;span style='font-size:10px;color:#0891B2;font-weight:700'&gt;OPTIONAL FAST CHECK&lt;/span&gt;&lt;br&gt;&lt;b style='font-size:13px;color:#0F172A'&gt;Optional Instant Peek: video_youtube_heatmap&lt;/b&gt;&lt;br&gt;&lt;span style='font-size:11px;color:#334155'&gt;Fetches YouTube Most Replayed peaks,&lt;br&gt;chapters &amp;amp; captions without downloading&lt;/span&gt;" style="rounded=1;arcSize=10;whiteSpace=wrap;html=1;align=center;verticalAlign=middle;spacingLeft=10;spacingRight=10;spacingTop=6;spacingBottom=6;fontFamily=Segoe UI;fillColor=#FFFFFF;strokeColor=#0891B2;strokeWidth=2;shadow=0;" vertex="1" parent="1">
+          <mxGeometry x="495" y="158" width="380" height="95" as="geometry" />
+        </mxCell>
+        <mxCell id="longform_playbook_box_15" value="&lt;span style='font-size:10px;color:#D97706;font-weight:700'&gt;ASYNC DISPATCH&lt;/span&gt;&lt;br&gt;&lt;b style='font-size:13px;color:#0F172A'&gt;video_job_start('video_find_highlights', {...})&lt;/b&gt;&lt;br&gt;&lt;span style='font-size:11px;color:#334155'&gt;Enqueues in ThreadPoolExecutor(max_workers=2)&lt;br&gt;Returns job_id immediately + saves /tmp/video_agent_jobs/&amp;lt;id&amp;gt;.json&lt;/span&gt;" style="rounded=1;arcSize=10;whiteSpace=wrap;html=1;align=center;verticalAlign=middle;spacingLeft=10;spacingRight=10;spacingTop=6;spacingBottom=6;fontFamily=Segoe UI;fillColor=#FFFBEB;strokeColor=#D97706;strokeWidth=2;shadow=0;" vertex="1" parent="1">
+          <mxGeometry x="935" y="158" width="490" height="95" as="geometry" />
+        </mxCell>
+        <mxCell id="longform_playbook_box_16" value="&lt;span style='font-size:10px;color:#D97706;font-weight:700'&gt;POLLING&lt;/span&gt;&lt;br&gt;&lt;b style='font-size:13px;color:#0F172A'&gt;video_job_status(job_id)&lt;/b&gt;&lt;br&gt;&lt;span style='font-size:11px;color:#334155'&gt;Polls status (running / completed / failed), elapsed_s,&lt;br&gt;and final result paths once background scan completes&lt;/span&gt;" style="rounded=1;arcSize=10;whiteSpace=wrap;html=1;align=center;verticalAlign=middle;spacingLeft=10;spacingRight=10;spacingTop=6;spacingBottom=6;fontFamily=Segoe UI;fillColor=#FFFFFF;strokeColor=#D97706;strokeWidth=2;shadow=0;" vertex="1" parent="1">
+          <mxGeometry x="1485" y="158" width="520" height="95" as="geometry" />
+        </mxCell>
+        <mxCell id="longform_playbook_box_18" value="&lt;b style='font-size:13px;color:#0F172A'&gt;Signal 1: Audio RMS Energy&lt;/b&gt;&lt;br&gt;&lt;span style='font-size:11px;color:#334155'&gt;FFmpeg 16kHz PCM decode&lt;br&gt;Per-sec RMS dB (Weight: 35–42%)&lt;/span&gt;" style="rounded=1;arcSize=10;whiteSpace=wrap;html=1;align=center;verticalAlign=middle;spacingLeft=10;spacingRight=10;spacingTop=6;spacingBottom=6;fontFamily=Segoe UI;fillColor=#FFFFFF;strokeColor=#2563EB;strokeWidth=2;shadow=0;" vertex="1" parent="1">
+          <mxGeometry x="75" y="375" width="345" height="95" as="geometry" />
+        </mxCell>
+        <mxCell id="longform_playbook_box_19" value="&lt;b style='font-size:13px;color:#0F172A'&gt;Signal 2: 0.25s Burst Spikes&lt;/b&gt;&lt;br&gt;&lt;span style='font-size:11px;color:#334155'&gt;Detects applause, desk-thumping &amp;amp;&lt;br&gt;raised voice peaks (Weight: 20–23%)&lt;/span&gt;" style="rounded=1;arcSize=10;whiteSpace=wrap;html=1;align=center;verticalAlign=middle;spacingLeft=10;spacingRight=10;spacingTop=6;spacingBottom=6;fontFamily=Segoe UI;fillColor=#FFFFFF;strokeColor=#2563EB;strokeWidth=2;shadow=0;" vertex="1" parent="1">
+          <mxGeometry x="75" y="485" width="345" height="95" as="geometry" />
+        </mxCell>
+        <mxCell id="longform_playbook_box_20" value="&lt;b style='font-size:13px;color:#0F172A'&gt;Signal 3: GPU Batched SinhaSpeech ASR&lt;/b&gt;&lt;br&gt;&lt;span style='font-size:11px;color:#334155'&gt;Moratuwa CT2 float16 (batch_size=16)&lt;br&gt;Speech pace + active ratio (Weight: 25–35%)&lt;/span&gt;" style="rounded=1;arcSize=10;whiteSpace=wrap;html=1;align=center;verticalAlign=middle;spacingLeft=10;spacingRight=10;spacingTop=6;spacingBottom=6;fontFamily=Segoe UI;fillColor=#FFFFFF;strokeColor=#7C3AED;strokeWidth=2;shadow=0;" vertex="1" parent="1">
+          <mxGeometry x="460" y="375" width="375" height="95" as="geometry" />
+        </mxCell>
+        <mxCell id="longform_playbook_box_21" value="&lt;b style='font-size:13px;color:#0F172A'&gt;Signal 4: YouTube Heatmap + Scene Cuts&lt;/b&gt;&lt;br&gt;&lt;span style='font-size:11px;color:#334155'&gt;Most Replayed bins (Weight: 20% if URL)&lt;br&gt;Fast 2fps 320px FFmpeg scene-cut count&lt;/span&gt;" style="rounded=1;arcSize=10;whiteSpace=wrap;html=1;align=center;verticalAlign=middle;spacingLeft=10;spacingRight=10;spacingTop=6;spacingBottom=6;fontFamily=Segoe UI;fillColor=#FFFFFF;strokeColor=#0891B2;strokeWidth=2;shadow=0;" vertex="1" parent="1">
+          <mxGeometry x="460" y="485" width="375" height="95" as="geometry" />
+        </mxCell>
+        <mxCell id="longform_playbook_box_22" value="&lt;span style='font-size:10px;color:#1D4ED8;font-weight:700'&gt;FUSION &amp; RANKING&lt;/span&gt;&lt;br&gt;&lt;b style='font-size:13px;color:#0F172A'&gt;Sliding Window Scorer + Sentence Snap + NMS&lt;/b&gt;&lt;br&gt;&lt;span style='font-size:11px;color:#334155'&gt;• Slides 60s window every 20s across full timeline&lt;br&gt;• Weighted score (0–100) * speech_active_multiplier&lt;br&gt;• Snaps start/end to clean ASR segment boundaries (±8s)&lt;br&gt;• Non-Max Suppression: min_gap_s=25s, max overlap &amp;lt; 35%&lt;br&gt;• Tags reasons: High Vocal Energy / Applause / Dense Pace / Most Replayed&lt;/span&gt;" style="rounded=1;arcSize=10;whiteSpace=wrap;html=1;align=left;verticalAlign=middle;spacingLeft=10;spacingRight=10;spacingTop=6;spacingBottom=6;fontFamily=Segoe UI;fillColor=#FFFFFF;strokeColor=#1D4ED8;strokeWidth=2;shadow=0;" vertex="1" parent="1">
+          <mxGeometry x="905" y="385" width="490" height="185" as="geometry" />
+        </mxCell>
+        <mxCell id="longform_playbook_box_23" value="&lt;span style='font-size:10px;color:#059669;font-weight:700'&gt;OUTPUTS&lt;/span&gt;&lt;br&gt;&lt;b style='font-size:13px;color:#0F172A'&gt;Highlight Discovery Artifacts&lt;/b&gt;&lt;br&gt;&lt;span style='font-size:11px;color:#334155'&gt;1. &lt;b&gt;highlights_map.md&lt;/b&gt;: Top-K ranked viral clips + signals + transcript excerpts + 2-minute timeline overview&lt;br&gt;2. &lt;b&gt;highlights_candidates.json&lt;/b&gt;: Machine-readable timestamps &amp;amp; scores&lt;br&gt;3. Full &lt;b&gt;transcripts/source.json&lt;/b&gt; + &lt;b&gt;source.srt&lt;/b&gt; cached for reuse&lt;/span&gt;" style="rounded=1;arcSize=10;whiteSpace=wrap;html=1;align=left;verticalAlign=middle;spacingLeft=10;spacingRight=10;spacingTop=6;spacingBottom=6;fontFamily=Segoe UI;fillColor=#ECFDF5;strokeColor=#059669;strokeWidth=2;shadow=0;" vertex="1" parent="1">
+          <mxGeometry x="1465" y="385" width="540" height="185" as="geometry" />
+        </mxCell>
+        <mxCell id="longform_playbook_box_24" value="&lt;b style='font-size:12px;color:#0F172A'&gt;Why Coarse -&gt; Pick -&gt; Fine?  A 60-min video takes ~1-2 min to scan via GPU Batched SinhaSpeech + 16kHz PCM, instead of 30+ min of wasted full-video DeepFilterNet3 &amp; YuNet frame processing!&lt;/b&gt;" style="rounded=1;arcSize=10;whiteSpace=wrap;html=1;align=center;verticalAlign=middle;spacingLeft=10;spacingRight=10;spacingTop=6;spacingBottom=6;fontFamily=Segoe UI;fillColor=#DBEAFE;strokeColor=#3B82F6;strokeWidth=2;shadow=0;" vertex="1" parent="1">
+          <mxGeometry x="75" y="600" width="1930" height="62" as="geometry" />
+        </mxCell>
+        <mxCell id="longform_playbook_box_26" value="&lt;span style='font-size:10px;color:#4F46E5;font-weight:700'&gt;PICK&lt;/span&gt;&lt;br&gt;&lt;b style='font-size:13px;color:#0F172A'&gt;PHASE 2: AI Review &amp; Selection&lt;/b&gt;&lt;br&gt;&lt;span style='font-size:11px;color:#334155'&gt;Antigravity reads &lt;b&gt;highlights_map.md&lt;/b&gt;&lt;br&gt;• Picks top 3–5 viral reels (30–60s)&lt;br&gt;• Verifies strong 0–3s hook&lt;br&gt;• Ensures clean sentence start/end&lt;br&gt;• Checks energy &amp;amp; debate punchlines&lt;/span&gt;" style="rounded=1;arcSize=10;whiteSpace=wrap;html=1;align=left;verticalAlign=middle;spacingLeft=10;spacingRight=10;spacingTop=6;spacingBottom=6;fontFamily=Segoe UI;fillColor=#FFFFFF;strokeColor=#4F46E5;strokeWidth=2;shadow=0;" vertex="1" parent="1">
+          <mxGeometry x="75" y="785" width="410" height="190" as="geometry" />
+        </mxCell>
+        <mxCell id="longform_playbook_box_27" value="&lt;span style='font-size:10px;color:#0891B2;font-weight:700'&gt;COARSE EXTRACT&lt;/span&gt;&lt;br&gt;&lt;b style='font-size:13px;color:#0F172A'&gt;PHASE 3: Fast Lossless Slice + Listen Check&lt;/b&gt;&lt;br&gt;&lt;span style='font-size:11px;color:#334155'&gt;&lt;b&gt;video_extract_clips&lt;/b&gt;(&lt;br&gt;&amp;nbsp;&amp;nbsp;accurate_trim=False (-c copy, seconds!),&lt;br&gt;&amp;nbsp;&amp;nbsp;extract_audio_mp3=True&lt;br&gt;)&lt;br&gt;• Slices only chosen windows into clip_01.mp4 + clip_01.mp3&lt;br&gt;• Agent listens to .mp3 via read_file to verify exact Sinhala words&lt;/span&gt;" style="rounded=1;arcSize=10;whiteSpace=wrap;html=1;align=left;verticalAlign=middle;spacingLeft=10;spacingRight=10;spacingTop=6;spacingBottom=6;fontFamily=Segoe UI;fillColor=#FFFFFF;strokeColor=#0891B2;strokeWidth=2;shadow=0;" vertex="1" parent="1">
+          <mxGeometry x="545" y="785" width="465" height="190" as="geometry" />
+        </mxCell>
+        <mxCell id="longform_playbook_box_28" value="&lt;span style='font-size:10px;color:#16A34A;font-weight:700'&gt;FINE POLISH&lt;/span&gt;&lt;br&gt;&lt;b style='font-size:13px;color:#0F172A'&gt;PHASE 4: Fine Polish Selected Clips Only&lt;/b&gt;&lt;br&gt;&lt;span style='font-size:11px;color:#334155'&gt;&lt;b&gt;Option A (One-Shot Vertical):&lt;/b&gt;&lt;br&gt;video_extract_clips(accurate_trim=True, auto_polish_vertical=True, ignore_corner_pip=True) -&gt; DeepFilterNet3 + YuNet 9:16&lt;br&gt;&lt;b&gt;Option B (Full Broadcast / Karaoke Chain):&lt;/b&gt;&lt;br&gt;video_clean_audio -&gt; video_smart_reframe -&gt; captions_build_fm (karaoke + proof.png) -&gt; video_render_broadcast&lt;/span&gt;" style="rounded=1;arcSize=10;whiteSpace=wrap;html=1;align=left;verticalAlign=middle;spacingLeft=10;spacingRight=10;spacingTop=6;spacingBottom=6;fontFamily=Segoe UI;fillColor=#FFFFFF;strokeColor=#16A34A;strokeWidth=2;shadow=0;" vertex="1" parent="1">
+          <mxGeometry x="1070" y="785" width="490" height="190" as="geometry" />
+        </mxCell>
+        <mxCell id="longform_playbook_box_29" value="&lt;span style='font-size:10px;color:#059669;font-weight:700'&gt;DELIVER&lt;/span&gt;&lt;br&gt;&lt;b style='font-size:13px;color:#0F172A'&gt;Final QC, Visual Verify &amp; Delivery&lt;/b&gt;&lt;br&gt;&lt;span style='font-size:11px;color:#334155'&gt;• &lt;b&gt;video_quality_check&lt;/b&gt; (Kinocut + A/V sync)&lt;br&gt;• Open verify JPGs &amp;amp; proof.png via read_file&lt;br&gt;• Optional &lt;b&gt;video_export_otio&lt;/b&gt; -&gt; DaVinci Resolve&lt;br&gt;• Deliver 3–5 Viral Reels with file:/// links&lt;/span&gt;" style="rounded=1;arcSize=10;whiteSpace=wrap;html=1;align=left;verticalAlign=middle;spacingLeft=10;spacingRight=10;spacingTop=6;spacingBottom=6;fontFamily=Segoe UI;fillColor=#D1FAE5;strokeColor=#059669;strokeWidth=2;shadow=0;" vertex="1" parent="1">
+          <mxGeometry x="1620" y="785" width="385" height="190" as="geometry" />
+        </mxCell>
+        <mxCell id="longform_playbook_box_30" value="&lt;b style='font-size:13px;color:#0F172A'&gt;Typical Output Folder Layout:  D:\video\&amp;lt;project&amp;gt;\&lt;/b&gt;&lt;br&gt;&lt;span style='font-size:11px;color:#334155'&gt;source.mp4  |  highlights_map.md  |  highlights_candidates.json  |  transcripts/source.json  |  clips/clip_01.mp4 + clip_01.mp3 + clip_01_vertical_clean.mp4  |  captions/clip_01.ass + verify/clip_01_proof.png  |  final/clip_01_master.mp4&lt;/span&gt;" style="rounded=1;arcSize=10;whiteSpace=wrap;html=1;align=center;verticalAlign=middle;spacingLeft=10;spacingRight=10;spacingTop=6;spacingBottom=6;fontFamily=Segoe UI;fillColor=#FFFFFF;strokeColor=#059669;strokeWidth=2;shadow=0;" vertex="1" parent="1">
+          <mxGeometry x="75" y="1020" width="1930" height="95" as="geometry" />
+        </mxCell>
+      </root>
+    </mxGraphModel>
+  </diagram>
+</mxfile>

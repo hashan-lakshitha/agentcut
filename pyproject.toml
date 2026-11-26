@@ -1,0 +1,32 @@
+[build-system]
+requires = ["setuptools>=68.0"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "video-agent"
+version = "2.0.0"
+description = "Video Agent Studio v2.0 — Unified Dockerized AI Video Editing Web Studio & Antigravity MCP Server (SinhaSpeech ASR, DeepFilterNet3, YuNet 9:16, Transcript Cut-by-Text, HTML frame(t) Motion Overlays & tweaks.json, Sri Lankan Motion.md Templates, Frame Notes, .cube 3D LUTs, FM/Unicode Karaoke, Native QC, DaVinci OTIO)."
+readme = "README.md"
+requires-python = ">=3.11"
+dependencies = [
+    "fastapi>=0.115.0",
+    "python-multipart>=0.0.9",
+    "mcp>=1.27.0,<2",
+    "faster-whisper>=1.2.1",
+    "yt-dlp>=2024.10.0",
+    "pillow>=10.0",
+    "fonttools>=4.50",
+    "numpy>=1.26",
+    "opencv-python-headless>=4.10.0",
+    "edge-tts>=7.0.0",
+    "opentimelineio>=0.18.0",
+    "requests>=2.32.0",
+    "uvicorn>=0.30",
+    "starlette>=0.40",
+    "httpx>=0.27",
+    "pytest>=8.0",
+]
+
+[tool.setuptools.packages.find]
+where = ["."]
+include = ["app*"]

@@ -1,0 +1,45 @@
+# Python
+__pycache__/
+*.py[cod]
+*$py.class
+*.egg-info/
+.pytest_cache/
+.venv/
+venv/
+
+# Frontend / Node
+frontend/node_modules/
+frontend/dist/
+node_modules/
+dist/
+*.tsbuildinfo
+
+# Secrets & Environment
+.env
+.env.*
+!.env.example
+
+# Local Tool Caches & Security Audit Outputs
+.scannerwork/
+Combined_Security_Report.md
+ZAP_Security_Report.html
+Trivy_Security_Report.txt
+0.26.0
+
+# Media, SQLite & Runtime Outputs
+*.mp4
+*.mov
+*.mkv
+*.webm
+*.mp3
+*.wav
+*.db
+*.db-journal
+*.db-wal
+*.sqlite*
+
+# OS / Editor
+.DS_Store
+Thumbs.db
+.vscode/
+.idea/
