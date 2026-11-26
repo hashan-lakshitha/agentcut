@@ -45,6 +45,19 @@ export const api = {
 
   doctor: () => req<DoctorInfo>("/api/doctor"),
   fonts: () => req<{ custom_fonts: Array<{ filename: string; family: string }> }>("/api/fonts"),
+  uploadFont: (file: File) => {
+    const fd = new FormData();
+    fd.append("file", file);
+    return req<{ ok: boolean; fonts: { custom_fonts: Array<{ filename: string; family: string }> } }>("/api/fonts/upload", {
+      method: "POST",
+      body: fd,
+    });
+  },
+  convertFm: (text: string, font_filename?: string) =>
+    req<{ ok: boolean; fm_encoded_pure: string; fm_html_mixed: string; font_filename: string | null }>("/api/fonts/convert-fm", {
+      method: "POST",
+      body: JSON.stringify({ text, font_filename }),
+    }),
   getSettings: () => req<{ ok: boolean; settings: StudioSettings }>("/api/settings"),
   saveSettings: (payload: Partial<StudioSettings>) =>
     req<{ ok: boolean; settings: StudioSettings }>("/api/settings", { method: "PUT", body: JSON.stringify(payload) }),

@@ -192,6 +192,7 @@ export interface BrandKit {
   fonts: {
     sinhala: string;
     sinhala_fm: string;
+    sinhala_font_mode?: "fm" | "unicode";
     tamil: string;
     english: string;
     mono: string;

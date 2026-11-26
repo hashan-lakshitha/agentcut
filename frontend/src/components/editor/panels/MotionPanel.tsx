@@ -1,5 +1,5 @@
-import { useEffect, useState } from "react";
-import { Palette, Plus, Save } from "lucide-react";
+import { useEffect, useRef, useState } from "react";
+import { Palette, Plus, Save, Upload } from "lucide-react";
 import { api } from "../../../api";
 import type { BrandKit, MotionTemplate } from "../../../types";
 
@@ -20,9 +20,15 @@ export function MotionPanel({ projectId, currentTime, brandkit, onOverlayCreated
   const [durS, setDurS] = useState(5.0);
   const [showBrand, setShowBrand] = useState(false);
   const [bkDraft, setBkDraft] = useState<BrandKit | null>(brandkit || null);
+  const [customFonts, setCustomFonts] = useState<Array<{ filename: string; family: string }>>([]);
+  const fontInputRef = useRef<HTMLInputElement | null>(null);
   const [busy, setBusy] = useState(false);
 
   const visibleTemplates = category === "all" ? templates : templates.filter((t) => t.category === category);
+
+  useEffect(() => {
+    api.fonts().then((r) => setCustomFonts(r.custom_fonts || [])).catch(() => {});
+  }, []);
 
   useEffect(() => {
     api
@@ -65,27 +71,114 @@ export function MotionPanel({ projectId, currentTime, brandkit, onOverlayCreated
   return (
     <div className="flex h-full flex-col overflow-hidden">
       <div className="flex h-10 shrink-0 items-center justify-between border-b border-white/[0.06] px-3">
-        <span className="text-xs font-semibold text-zinc-200">Text &amp; Motion</span>
+        <div className="flex items-center gap-1.5">
+          <span className="text-xs font-semibold text-zinc-200">Text &amp; Motion</span>
+          <span className="rounded bg-amber-500/15 px-1.5 py-0.5 text-[9px] font-bold text-amber-300">
+            {(bkDraft?.fonts?.sinhala_font_mode || "fm") === "fm" ? "FM" : "UNI"}
+          </span>
+        </div>
         <button
           onClick={() => setShowBrand((v) => !v)}
           className={`flex items-center gap-1 rounded-md px-2 py-0.5 text-[10px] font-medium transition ${
             showBrand ? "bg-[#2EA8FF]/20 text-[#2EA8FF]" : "text-zinc-400 hover:text-white"
           }`}
         >
-          <Palette className="h-3 w-3" /> BrandKit
+          <Palette className="h-3 w-3" /> BrandKit &amp; FM
         </button>
       </div>
 
       <div className="flex-1 space-y-3 overflow-y-auto p-3 text-xs">
         {showBrand && bkDraft && (
-          <div className="space-y-2 rounded-xl border border-white/10 bg-[#0D0D0F] p-2.5">
-            <div className="text-[10px] font-semibold uppercase tracking-wider text-zinc-400">BrandKit Tokens</div>
+          <div className="space-y-2.5 rounded-xl border border-white/10 bg-[#0D0D0F] p-2.5">
+            <div className="text-[10px] font-semibold uppercase tracking-wider text-zinc-400">BrandKit &amp; Sinhala FM Font</div>
             <input
               value={bkDraft.channel_name}
               onChange={(e) => setBkDraft({ ...bkDraft, channel_name: e.target.value })}
               placeholder="Channel name"
               className="w-full rounded-md border border-white/10 bg-[#141416] px-2 py-1 text-xs text-white"
             />
+            <div className="space-y-1">
+              <div className="text-[10px] text-zinc-400">Sinhala Rendering Engine</div>
+              <div className="grid grid-cols-2 gap-1.5">
+                <button
+                  type="button"
+                  onClick={() =>
+                    setBkDraft({ ...bkDraft, fonts: { ...bkDraft.fonts, sinhala_font_mode: "fm" } })
+                  }
+                  className={`rounded-md border px-2 py-1 text-[10px] font-semibold transition ${
+                    (bkDraft.fonts.sinhala_font_mode || "fm") === "fm"
+                      ? "border-amber-400 bg-amber-500/20 text-amber-200"
+                      : "border-white/10 bg-[#141416] text-zinc-400"
+                  }`}
+                >
+                  FM Legacy (Broadcast)
+                </button>
+                <button
+                  type="button"
+                  onClick={() =>
+                    setBkDraft({ ...bkDraft, fonts: { ...bkDraft.fonts, sinhala_font_mode: "unicode" } })
+                  }
+                  className={`rounded-md border px-2 py-1 text-[10px] font-semibold transition ${
+                    bkDraft.fonts.sinhala_font_mode === "unicode"
+                      ? "border-[#2EA8FF] bg-[#2EA8FF]/20 text-[#2EA8FF]"
+                      : "border-white/10 bg-[#141416] text-zinc-400"
+                  }`}
+                >
+                  Unicode (Noto Sans)
+                </button>
+              </div>
+            </div>
+
+            {(bkDraft.fonts.sinhala_font_mode || "fm") === "fm" && (
+              <div className="space-y-1.5">
+                <div className="flex items-center justify-between text-[10px] text-zinc-400">
+                  <span>FM Font (.ttf / .otf)</span>
+                  <button
+                    type="button"
+                    onClick={() => fontInputRef.current?.click()}
+                    className="flex items-center gap-1 text-[#2EA8FF] hover:underline"
+                  >
+                    <Upload className="h-2.5 w-2.5" /> Upload FM Font
+                  </button>
+                  <input
+                    ref={fontInputRef}
+                    type="file"
+                    accept=".ttf,.otf"
+                    className="hidden"
+                    onChange={async (e) => {
+                      const f = e.target.files?.[0];
+                      if (!f) return;
+                      try {
+                        const r = await api.uploadFont(f);
+                        setCustomFonts(r.fonts.custom_fonts || []);
+                        setBkDraft({ ...bkDraft, fonts: { ...bkDraft.fonts, sinhala_fm: f.name } });
+                        onNotify(`Uploaded FM font "${f.name}"! Click Save BrandKit to apply.`, "ok");
+                      } catch (err: any) {
+                        onNotify(err.message, "err");
+                      }
+                    }}
+                  />
+                </div>
+                <select
+                  value={bkDraft.fonts.sinhala_fm || "FMRashmee x.ttf"}
+                  onChange={(e) =>
+                    setBkDraft({ ...bkDraft, fonts: { ...bkDraft.fonts, sinhala_fm: e.target.value } })
+                  }
+                  className="w-full rounded-md border border-white/10 bg-[#141416] px-2 py-1.5 text-[11px] text-white"
+                >
+                  {customFonts.length === 0 && <option value="FMRashmee x.ttf">FMRashmee x.ttf</option>}
+                  {customFonts.map((f) => (
+                    <option key={f.filename} value={f.filename}>
+                      {f.family} ({f.filename})
+                    </option>
+                  ))}
+                </select>
+                <p className="text-[10px] text-zinc-500">
+                  Type normal Sinhala Unicode — ispili/papili auto-convert to FM glyphs while English &amp; numbers stay crisp!
+                </p>
+              </div>
+            )}
+
             <div className="grid grid-cols-2 gap-2">
               <label className="flex items-center gap-1.5 text-[10px] text-zinc-400">
                 <input
@@ -109,7 +202,7 @@ export function MotionPanel({ projectId, currentTime, brandkit, onOverlayCreated
             <button
               onClick={async () => {
                 await api.saveBrandKit(projectId, bkDraft);
-                onNotify("BrandKit colors & fonts saved.", "ok");
+                onNotify("BrandKit & FM font settings saved.", "ok");
                 await onRefresh();
               }}
               className="flex w-full items-center justify-center gap-1 rounded-md bg-white/10 py-1.5 text-[11px] font-semibold text-white hover:bg-white/15"

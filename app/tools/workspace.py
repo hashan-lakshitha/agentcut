@@ -50,6 +50,7 @@ DEFAULT_BRANDKIT: dict[str, Any] = {
     "fonts": {
         "sinhala": "Noto Sans Sinhala",
         "sinhala_fm": "FMRashmee x.ttf",
+        "sinhala_font_mode": "fm",
         "tamil": "Noto Sans Tamil",
         "english": "Inter",
         "mono": "DejaVu Sans Mono",

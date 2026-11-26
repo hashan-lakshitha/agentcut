@@ -42,7 +42,7 @@ def create_app() -> FastAPI:
     app = FastAPI(
         title="AgentCut Studio",
         version="2.1.0",
-        description="Unified Standalone AI Video Editing Studio + Antigravity MCP Server (37 tools)",
+        description="Unified Standalone AI Video Editing Studio + Antigravity MCP Server (38 tools)",
         lifespan=lifespan,
     )
 
@@ -85,7 +85,7 @@ def create_app() -> FastAPI:
                 "ui": _find_frontend_dist() is not None,
                 "mcp": True,
                 "native_qc": True,
-                "tools": 37,
+                "tools": 38,
             }
         )
 

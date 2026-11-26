@@ -11,6 +11,7 @@ from typing import Any
 from app.paths import path_info, to_container_path
 from app.tools.editor import _detect_video_encoder, _parse_fps
 from app.tools.ingest import probe_video
+from app.tools.sinhala_fm import build_fm_font_face_css
 
 # Injected before overlay script runs (both in headless render and Studio live preview iframe)
 VA_MOTION_RUNTIME_JS = r"""
@@ -43,6 +44,74 @@ VA_MOTION_RUNTIME_JS = r"""
   const env = (t, dur, inD = 0.4, outD = 0.4) => Math.min(easeOutCubic(t / Math.max(0.01, inD)), easeOutCubic((dur - t) / Math.max(0.01, outD)));
   window.VA_MOTION = { clamp, lerp, easeOutCubic, easeOutExpo, easeOutBack, easeInOutQuart, spring, stagger, env };
 
+  // Live Browser Sinhala Unicode -> FM Legacy Converter (mirrors app/tools/sinhala_fm.py for real-time tweaks editing)
+  const FM_MULTI = [
+    ['ත්‍රෛ','ff;%'],['ශෛ','ffY'],['චෛ','ffp'],['ජෛ','ffc'],['කෛ','ffl'],['මෛ','ffu'],['පෛ','ffm'],['දෛ','ffo'],['තෛ','ff;'],['නෛ','ffk'],['ධෛ','ffO'],['වෛ','ffj'],['ප්‍රෞ','fm%!'],
+    ['ෂ්‍යෝ','fIHda'],['ශ්‍යෝ','fYHda'],['ක්‍ෂ්‍යෝ','f\xcbHda'],['බ්‍යෝ','fnHda'],['ච්‍යෝ','fpHda'],['ඩ්‍යෝ','fvHda'],['ග්‍යෝ','f.Hda'],['ජ්‍යෝ','fcHda'],['ක්‍යෝ','flHda'],['ල්‍යෝ','f,Hda'],['ම්‍යෝ','fuHda'],['න්‍යෝ','fkHda'],['ප්‍යෝ','fmHda'],['ද්‍යෝ','foHda'],['ස්‍යෝ','fiHda'],['ට්‍යෝ','fgHda'],['ව්‍යෝ','fjHda'],['ත්‍යෝ','f;Hda'],
+    ['ෂ්‍යො','fIHd'],['ශ්‍යො','fYHd'],['ක්‍ෂ්‍යො','f\xcbHd'],['බ්‍යො','fnHd'],['ව්‍යො','fjHd'],['ඩ්‍යො','fvHd'],['ග්‍යො','f.Hd'],['ජ්‍යො','fcHd'],['ක්‍යො','flHd'],['ම්‍යො','fuHd'],['ප්‍යො','fmHd'],['ද්‍යො','foHd'],['ස්‍යො','fiHd'],['ට්‍යො','fgHd'],['ත්‍යො','f;Hd'],
+    ['ෂ්‍යෙ','fIH'],['ශ්‍යෙ','fYH'],['ක්‍ෂ්‍යෙ','f\xcbH'],['බ්‍යෙ','fnH'],['ඩ්‍යෙ','fvH'],['ග්‍යෙ','f.H'],['ජ්‍යෙ','fcH'],['ක්‍යෙ','flH'],['ම්‍යෙ','fuH'],['ප්‍යෙ','fmH'],['ද්‍යෙ','foH'],['ස්‍යෙ','fiH'],['ට්‍යෙ','fgH'],['ව්‍යෙ','fjH'],['ත්‍යෙ','f;H'],
+    ['ෂ්‍රෝ','fI%da'],['ශ්‍රෝ','fY%da'],['ක්‍ෂ්‍රෝ','f\xcb%da'],['බ්‍රෝ','fn%da'],['ඩ්‍රෝ','fv%da'],['ග්‍රෝ','f.%da'],['ක්‍රෝ','fl%da'],['ම්‍රෝ','fu%da'],['ප්‍රෝ','fm%da'],['ද්‍රෝ','fo%da'],['ස්‍රෝ','fi%da'],['ට්‍රෝ','fg%da'],['ත්‍රෝ','f;%da'],
+    ['ෂ්‍රො','fI%d'],['ශ්‍රො','fY%d'],['ක්‍ෂ්‍රො','f\xcb%d'],['බ්‍රො','fn%d'],['ඩ්‍රො','fv%d'],['ග්‍රො','f.%d'],['ක්‍රො','fl%d'],['ම්‍රො','fu%d'],['ප්‍රො','fm%d'],['ද්‍රො','fo%d'],['ස්‍රො','fi%d'],['ට්‍රො','fg%d'],['ත්‍රො','f;%d'],
+    ['ෂ්‍රේ','fI%a'],['ශ්‍රේ','fY%a'],['ක්‍ෂ්‍රේ','f\xcb%a'],['බ්‍රේ','fn%a'],['ඩ්‍රේ','fv%a'],['ග්‍රේ','f.%a'],['ක්‍රේ','fl%a'],['ම්‍රේ','fu%a'],['ප්‍රේ','fm%a'],['ද්‍රේ','fo%a'],['ස්‍රේ','fi%a'],['ට්‍රේ','fg%a'],['ත්‍රේ','f;%a'],
+    ['ෂ්‍රෙ','fI%'],['ශ්‍රෙ','fY%'],['ක්‍ෂ්‍රෙ','f\xcb%'],['බ්‍රෙ','fn%'],['ඩ්‍රෙ','fv%'],['ග්‍රෙ','f.%'],['ක්‍රෙ','fl%'],['ම්‍රෙ','fu%'],['ප්‍රෙ','fm%'],['ද්‍රෙ','fo%'],['ස්‍රෙ','fi%'],['ට්‍රෙ','fg%'],['ත්‍රෙ','f;%'],
+    ['ක්‍ෂෞ','f\xcb!'],['ක්ෂෞ','f\xcb!'],['ක්‍ෂෝ','f\xcbda'],['ක්ෂෝ','f\xcbda'],['ක්‍ෂො','f\xcbd'],['ක්ෂො','f\xcbd'],['ක්‍ෂේ','f\xcba'],['ක්ෂේ','f\xcba'],['ක්‍ෂෙ','f\xcb'],['ක්ෂෙ','f\xcb'],
+    ['ක්‍ෂ','\xcb'],['ක්ෂ','\xcb'],['ර්\u200d','\xbe'],['ර්','\xbe'],
+    ['ශ්‍රී','Y%S'],['ශ්‍රි','Y%s'],
+    ['ක්‍ර','l%'],['ග්‍ර','.%'],['ප්‍ර','m%'],['බ්‍ර','n%'],['ද්‍ර','o%'],['ත්‍ර',';%'],['ශ්‍ර','Y%'],['ස්‍ර','i%'],['ම්‍ර','u%'],['ව්‍ර','j%'],['ඩ්‍ර','v%'],['ට්‍ර','g%'],['ෆ්‍ර','*%'],['භ්‍ර','N%'],['ධ්‍ර','O%'],
+    ['්‍ය','H'],['්‍ර','%'],
+    ['මේ','f\xef'],['මී','\xf3'],['මි','\xf1'],['ම්','\xef'],
+    ['වී','\xf9'],['වි','\xfa'],['ව්','\xf5'],
+    ['ඩී','\xe4'],['ඩි','\xe3'],['ඩ්','\xe2'],
+    ['ටී','\xe1'],['ටි','\xe0'],['ට්','\xdc'],
+    ['බී','\xee'],['බි','\xed'],['බ්','\xec'],
+    ['චී','\xd2'],['චි','\xd1'],['ච්','\xc9'],
+    ['ජී','\xd4'],['ජි','\xc2'],['ජ්','\xca'],
+    ['ඹී','\xf6'],['ඹි','\xf4'],['ඹ්','\xf2'],
+    ['රී','\xdf'],['රි','\xcd'],
+    ['ඬූ','\xfc'],['ඬු','\xfb'],['ඬී','\xb0'],['ඬි','\xaf'],['ඬ්','\xe5'],
+    ['ඳී','\xa3'],['ඳි','\xa2'],['ඳු','\xf7'],['ඳූ','|Q'],
+    ['දී','\xa7'],['දි','\xc8'],['දු','\xf8'],['දූ','\xa5'],
+    ['ලූ','\xc6'],['ලු','\xa8'],
+    ['රැ','r='],['රෑ','r+'],['රු','re'],['රූ','rE'],
+    ['ළු','<q'],['ළූ','<Q'],['දැ','oe'],['දෑ','oE'],['දෘ','oD'],['ඳැ','|e'],['ඳෑ','|E'],
+    ['කු','l='],['කූ','l+'],['ගු','.='],['ගූ','.+'],['ඟු','\xd5='],['ඟූ','\xd5+'],['තු',';='],['තූ',';+'],['භු','N='],['භූ','N+'],['ශු','Y='],['ශූ','Y+']
+  ];
+  const FM_CONS = [
+    ['ඥ','{'],['ඤ','['],['ඛ','L'],['ඝ','>'],['ඟ','\xd5'],['ච','p'],['ඡ','P'],['ජ','c'],['ඣ','CO'],['ඦ','fc'],
+    ['ට','g'],['ඨ','G'],['ඩ','v'],['ඪ','V'],['ණ','K'],['ඬ','\xae'],['ත',';'],['ථ',':'],['ද','o'],['ධ','O'],
+    ['න','k'],['ඳ','|'],['ප','m'],['ඵ','M'],['බ','n'],['භ','N'],['ම','u'],['ඹ','U'],['ය','h'],['ර','r'],
+    ['ල',','],['ව','j'],['ශ','Y'],['ෂ','I'],['ස','i'],['හ','y'],['ළ','<'],['ෆ','*'],['ක','l'],['ග','.']
+  ];
+  const FM_VOW = [
+    ['අ','w'],['ආ','wd'],['ඇ','we'],['ඈ','wE'],['ඉ','b'],['ඊ','B'],['උ','W'],['ඌ','W!'],
+    ['එ','t'],['ඒ','ta'],['ඓ','ft'],['ඔ','T'],['ඕ','Ta'],['ඖ','T!'],['ඍ','D'],
+    ['ං','x'],['ඃ','H'],['්','a'],['ා','d'],['ැ','e'],['ෑ','E'],['ි','s'],['ී','S'],
+    ['ු','q'],['ූ','Q'],['ෘ','D'],['ෲ','DD'],['ෟ','!']
+  ];
+  function unicodeToFmJs(text) {
+    if (!text) return '';
+    let t = String(text).replace(/\u200b/g, '').replace(/—/g, '-').replace(/,/g, '"').replace(/\./g, '\xa1').replace(/\?/g, '@').replace(/!/g, '\xe6').replace(/'/g, 'z');
+    for (const [s, d] of FM_MULTI) t = t.split(s).join(d);
+    t = t.replace(/\u200d/g, '');
+    for (const [u, f] of FM_CONS) {
+      t = t.split(u + 'ෞ').join('f' + f + '!').split(u + 'ෝ').join('f' + f + 'da').split(u + 'ො').join('f' + f + 'd').split(u + 'ේ').join('f' + f + 'a').split(u + 'ෙ').join('f' + f);
+    }
+    for (const [u, f] of FM_CONS) t = t.split(u).join(f);
+    for (const [s, d] of FM_VOW) t = t.split(s).join(d);
+    return t;
+  }
+  function escHtml(s) {
+    return String(s).replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;');
+  }
+  function formatFmHtmlJs(text) {
+    const raw = String(text || '');
+    if (!/[\u0D80-\u0DFF]/.test(raw)) return escHtml(raw);
+    return raw.replace(/([\u0D80-\u0DFF][\u0D80-\u0DFF\u200c\u200d]*(?:[ \t]+[\u0D80-\u0DFF][\u0D80-\u0DFF\u200c\u200d]*)*)/g, function (m) {
+      return '<span class="va-fm">' + escHtml(unicodeToFmJs(m)) + '</span>';
+    });
+  }
+  window.VA_FM = { unicodeToFm: unicodeToFmJs, formatHtml: formatFmHtmlJs };
+
   function applyBrandKit(bk) {
     if (!bk || typeof bk !== 'object') return;
     window.VA_BRANDKIT = bk;
@@ -57,6 +126,25 @@ VA_MOTION_RUNTIME_JS = r"""
     const f = bk.fonts || {};
     if (f.sinhala) root.style.setProperty('--va-font-si', '"' + f.sinhala + '", "Noto Sans Sinhala", sans-serif');
     if (f.english) root.style.setProperty('--va-font-en', '"' + f.english + '", "Inter", system-ui, sans-serif');
+    const fmMode = (f.sinhala_font_mode || 'fm') === 'fm';
+    if (window.VA_FM) {
+      document.querySelectorAll('[data-va-id], .kw, .va-auto-fm').forEach(function (el) {
+        if (el.getAttribute('data-va-text-target') === 'none') return;
+        if (el.querySelector && el.querySelector('.kw')) return;
+        let raw = el.getAttribute('data-va-raw');
+        if (raw === null) {
+          if (el.querySelector && el.querySelector('.va-fm')) return;
+          raw = (el.textContent || '');
+          if (!/[\u0D80-\u0DFF]/.test(raw)) return;
+          el.setAttribute('data-va-raw', raw);
+        }
+        if (fmMode && /[\u0D80-\u0DFF]/.test(raw)) {
+          el.innerHTML = window.VA_FM.formatHtml(raw);
+        } else {
+          el.textContent = raw;
+        }
+      });
+    }
   }
 
   function applyTweaks(tweaks, t) {
@@ -89,7 +177,16 @@ VA_MOTION_RUNTIME_JS = r"""
       }
 
       if (typeof tw.text === 'string' && el.getAttribute('data-va-text-target') !== 'none') {
-        if (el.textContent !== tw.text) el.textContent = tw.text;
+        const prevRaw = el.getAttribute('data-va-raw');
+        if (prevRaw !== tw.text) {
+          el.setAttribute('data-va-raw', tw.text);
+          const fmMode = ((window.VA_BRANDKIT && window.VA_BRANDKIT.fonts && window.VA_BRANDKIT.fonts.sinhala_font_mode) || 'fm') === 'fm';
+          if (fmMode && /[\u0D80-\u0DFF]/.test(tw.text) && window.VA_FM) {
+            el.innerHTML = window.VA_FM.formatHtml(tw.text);
+          } else {
+            el.textContent = tw.text;
+          }
+        }
       }
       if (tw.color) el.style.color = tw.color;
       if (tw.bg_color) el.style.backgroundColor = tw.bg_color;
@@ -122,7 +219,7 @@ VA_MOTION_RUNTIME_JS = r"""
       out.push({
         id: id,
         label: label,
-        text: (el.textContent || '').trim(),
+        text: (el.getAttribute('data-va-raw') || el.textContent || '').trim(),
         editable_text: el.getAttribute('data-va-text-target') !== 'none',
         color: cs.color,
         font_size: parseFloat(cs.fontSize || '24'),
@@ -220,12 +317,22 @@ def _hex_to_rgba_dict(bg_color: str | None) -> dict[str, int]:
         return {"r": 10, "g": 14, "b": 23, "a": 1}
 
 
-def inject_runtime_into_html(html_text: str, *, tweaks: dict[str, Any] | None = None, brandkit: dict[str, Any] | None = None) -> str:
-    """Inject VA_MOTION_RUNTIME_JS + initial tweaks/brandkit cleanly into an overlay HTML document."""
+def inject_runtime_into_html(
+    html_text: str,
+    *,
+    tweaks: dict[str, Any] | None = None,
+    brandkit: dict[str, Any] | None = None,
+    embed_fonts_base64: bool = True,
+) -> str:
+    """Inject VA_MOTION_RUNTIME_JS + FM @font-face CSS + initial tweaks/brandkit cleanly into an overlay HTML document."""
+    bk = brandkit or {}
+    fm_font_name = (bk.get("fonts") or {}).get("sinhala_fm") or "FMRashmee x.ttf"
+    fm_css = build_fm_font_face_css(fm_font_name, embed_base64=embed_fonts_base64)
+    style_tag = f"<style id=\"va-fm-font-css\">\n{fm_css}\n</style>\n" if fm_css else ""
     seed = (
-        "<script>\n"
+        f"{style_tag}<script>\n"
         f"window.VA_TWEAKS = {_safe_inline_json(tweaks or {})};\n"
-        f"window.VA_BRANDKIT = {_safe_inline_json(brandkit or {})};\n"
+        f"window.VA_BRANDKIT = {_safe_inline_json(bk)};\n"
         f"{VA_MOTION_RUNTIME_JS}\n"
         "</script>\n"
     )

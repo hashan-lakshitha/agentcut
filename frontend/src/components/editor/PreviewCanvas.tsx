@@ -77,6 +77,7 @@ export function PreviewCanvas({
   activeOverlay,
   activeElements,
   localTweaks,
+  brandkit,
   captions,
   notes,
   colorGrade,
@@ -285,7 +286,7 @@ export function PreviewCanvas({
           {activeOverlay && (
             <iframe
               ref={iframeRef}
-              key={activeOverlay.id}
+              key={`${activeOverlay.id}_${brandkit?.fonts?.sinhala_fm || "fm"}_${brandkit?.fonts?.sinhala_font_mode || "fm"}`}
               sandbox="allow-scripts"
               src={`/api/projects/${projectId}/overlays/${activeOverlay.id}/preview`}
               title={activeOverlay.label}

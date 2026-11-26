@@ -25,6 +25,7 @@ from app.tools.master_export import render_master_project
 from app.tools.motion_overlay import render_html_overlay_proof, render_html_overlay_video
 from app.tools.nle_export import export_otio_timeline
 from app.tools.quality import check_video_quality, run_doctor
+from app.tools.sinhala_fm import convert_sinhala_fm_tool
 from app.tools.smart_reframe import smart_reframe_vertical
 from app.tools.templates import apply_motion_template, list_motion_templates
 from app.tools.textcut import build_cutlist_from_transcript
@@ -51,16 +52,20 @@ PORT = int(os.environ.get("VIDEO_AGENT_PORT", "8891"))
 mcp = FastMCP(
     "video-agent",
     instructions=(
-        "Dockerized AI Video Editing Studio & MCP Server (v2.0.0, 34 tools, GPU CUDA/NVENC accelerated). Supports download, "
+        "AgentCut — Dockerized AI Video Editing Studio & MCP Server (v2.1.0, 38 tools, GPU CUDA/NVENC accelerated). Supports download, "
         "ffprobe/silence/scene probing, DeepFilterNet3 AI speech denoising, sidechain BGM ducking, "
         "scene-aware YuNet face-tracked 9:16 smart reframing (corner PiP + wide-shot safe), Silero VAD auto-jumpcut, "
         "transcript cut-by-text editing, GPU-batched faster-whisper (including baked Moratuwa SinhaSpeech CTranslate2 sinhala_best) + SRT, "
         "long-form highlight discovery (YouTube Most Replayed heatmap + audio peaks + scene cuts + transcript map), "
-        "deterministic HTML frame(t) motion overlays + non-destructive tweaks.json, Sri Lankan Motion.md templates & BrandKit, "
+        "deterministic HTML/3D frame(t) motion overlays & full-canvas faceless MP4 scenes + non-destructive tweaks.json, "
+        "12 Sri Lankan Motion.md templates (including 3D & Data-Viz) & BrandKit with native Sinhala FM legacy font support (FMRashmee/FMGanganee/custom .ttf), "
         "visual frame notes with cropped close-ups, immutable project version snapshots, .cube 3D LUT color grading, "
         "lossless/accurate multi-clip extraction, async background jobs, verified Sinhala FM legacy & Unicode "
         "Sinhala/Tamil/English phrase/karaoke ASS captions with PIL glyph proofs, talking-head polish, broadcast finishes, "
         "edge-tts voiceovers, free stock B-roll, OpenTimelineIO (.otio) DaVinci Resolve export with markers, and native QC. "
+        "SINHALA FM FONT RULE: Always keep BrandKit fonts.sinhala_font_mode='fm' for Sri Lankan broadcast typography so ispili/papili/kombuwa/rakaranshaya/sanyaka render accurately. "
+        "In HTML/3D templates pass normal Sinhala Unicode (AgentCut auto-splits Sinhala runs into <span class='va-fm'> and English/numbers/% into <span class='va-en'>); "
+        "for custom HTML or standalone FM text use `sinhala_convert_fm` and inspect its proof PNG; for ASS captions (`captions_build_fm`) wrap English/numbers/symbols in <<EN:...>>. "
         "All paths accept Windows host paths (D:\\video\\..., C:\\Users\\r123t\\Downloads\\...) or container paths (/data/video/...)."
     ),
     host=HOST,
@@ -801,6 +806,16 @@ def video_render_motion_scene(
         bg_color=bg_color,
         audio_path=audio_path,
     )
+
+
+@mcp.tool()
+def sinhala_convert_fm(
+    text: str,
+    font_filename: str | None = None,
+    proof_png: str | None = None,
+) -> dict[str, Any]:
+    """Convert Sinhala Unicode text into verified FM legacy glyph encoding (FMRashmee/FMGanganee/FMAbhaya) + safe mixed HTML (<span class='va-fm'>/<span class='va-en'>) + optional PIL proof PNG so ispili/papili/kombuwa/rakaranshaya/sanyaka never break."""
+    return convert_sinhala_fm_tool(text=text, font_filename=font_filename, proof_png=proof_png)
 
 
 def main() -> None:

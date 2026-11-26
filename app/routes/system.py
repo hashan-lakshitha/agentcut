@@ -3,19 +3,23 @@
 from __future__ import annotations
 
 import hmac
+import re
+import subprocess
 from pathlib import Path
 from typing import Any
 
 from fastapi import APIRouter, Cookie, Depends, File, HTTPException, Request, Response, UploadFile
+from fastapi.responses import FileResponse
 from pydantic import BaseModel
 
 from app.db import get_all_settings, update_settings
-from app.paths import path_info
+from app.paths import get_fonts_dir, path_info
 from app.routes.deps import COOKIE_NAME, require_auth, session_token, slug, studio_password
 from app.tools.captions import list_fonts
 from app.tools.highlights import fetch_youtube_heatmap
 from app.tools.luts import get_luts_dir, list_luts
 from app.tools.quality import run_doctor
+from app.tools.sinhala_fm import convert_sinhala_fm_tool, resolve_fm_font_path
 from app.tools.templates import list_motion_templates
 
 router = APIRouter()
@@ -63,6 +67,55 @@ def api_doctor() -> dict[str, Any]:
 @router.get("/fonts", dependencies=[Depends(require_auth)])
 def api_fonts() -> dict[str, Any]:
     return list_fonts()
+
+
+@router.get("/fonts/file/{filename}")
+def api_serve_font_file(filename: str) -> FileResponse:
+    """Serve installed FM / custom .ttf/.otf font files for live iframe @font-face rendering."""
+    fp = resolve_fm_font_path(filename)
+    if fp is None or fp.name.lower() != Path(filename).name.lower():
+        raise HTTPException(status_code=404, detail="Font file not found.")
+    media = "font/otf" if fp.suffix.lower() == ".otf" else "font/ttf"
+    return FileResponse(
+        str(fp),
+        media_type=media,
+        headers={
+            "Cache-Control": "public, max-age=86400",
+            "Access-Control-Allow-Origin": "*",
+        },
+    )
+
+
+@router.post("/fonts/upload", dependencies=[Depends(require_auth)])
+async def api_upload_font(file: UploadFile = File(...)) -> dict[str, Any]:
+    """Upload a custom Sinhala FM (.ttf/.otf) font into /app/fonts and refresh fontconfig."""
+    fname = Path(file.filename or "custom_fm.ttf").name
+    ext = Path(fname).suffix.lower()
+    if ext not in {".ttf", ".otf"}:
+        raise HTTPException(status_code=400, detail="Only .ttf and .otf font files are supported.")
+    data = await file.read()
+    if len(data) > 25 * 1024 * 1024:
+        raise HTTPException(status_code=413, detail="Font file too large (max 25 MB).")
+    safe_name = re.sub(r"[^A-Za-z0-9._ -]+", "_", fname).strip() or f"custom{ext}"
+    fdir = get_fonts_dir()
+    fdir.mkdir(parents=True, exist_ok=True)
+    dest = fdir / safe_name
+    dest.write_bytes(data)
+    try:
+        subprocess.run(["fc-cache", "-fv", str(fdir)], capture_output=True, timeout=15)
+    except Exception:
+        pass
+    return {"ok": True, "font": path_info(dest), "fonts": list_fonts()}
+
+
+class ConvertFmBody(BaseModel):
+    text: str
+    font_filename: str | None = None
+
+
+@router.post("/fonts/convert-fm", dependencies=[Depends(require_auth)])
+def api_convert_fm(body: ConvertFmBody) -> dict[str, Any]:
+    return convert_sinhala_fm_tool(body.text, font_filename=body.font_filename)
 
 
 @router.get("/settings", dependencies=[Depends(require_auth)])

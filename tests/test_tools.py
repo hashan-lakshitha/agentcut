@@ -246,7 +246,7 @@ def test_unified_studio_api_and_db(tmp_path: Path, monkeypatch) -> None:
     body = r_health.json()
     assert body["status"] == "ok"
     assert body["version"] == "2.1.0"
-    assert body["tools"] == 37
+    assert body["tools"] == 38
     assert body["mcp"] is True
     assert body["native_qc"] is True
 

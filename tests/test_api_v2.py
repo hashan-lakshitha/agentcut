@@ -212,3 +212,39 @@ def test_v21_twelve_templates_and_faceless_motion_project(tmp_path: Path, monkey
         )
         assert res["ok"] is True
         assert out_mp4.exists() and out_mp4.stat().st_size > 2000
+
+
+def test_v21_sinhala_fm_engine_ispili_papili_and_font_routes(tmp_path: Path) -> None:
+    """Verify upgraded Sinhala FM converter (joined ispili/papili/sanyaka), mixed HTML & font serving API."""
+    from fastapi.testclient import TestClient
+    from app.server import create_app
+    from app.tools.sinhala_fm import build_fm_font_face_css, convert_sinhala_fm_tool, format_fm_html, unicode_to_fm
+
+    # Verified joined glyphs in FMRashmee x.ttf (no tofu boxes, no detached ispili)
+    assert "\xe3" in unicode_to_fm("ඩිජිටල්")   # ඩි joined
+    assert "\xc2" in unicode_to_fm("ඩිජිටල්")   # ජි joined
+    assert "\xae" in unicode_to_fm("හඬ")        # ඬ sanyaka fixed (no tofu)
+    assert "\xf8" in unicode_to_fm("දුන්නා")     # දු joined
+    assert "\xa8" in unicode_to_fm("ලු")        # ලු joined
+    assert "f\xcba" in unicode_to_fm("ක්‍ෂේත්‍රය")  # ක්‍ෂේ kombuwa fixed
+
+    # Mixed Sinhala + English/numbers/% keeps English/numbers/% in va-en span
+    mixed = format_fm_html("Clean Sri Lanka 2026 | +34% වර්ධනයක්")
+    assert '<span class="va-en">Clean Sri Lanka 2026 | +34% </span>' in mixed
+    assert '<span class="va-fm">' in mixed
+
+    # Base64 @font-face CSS works offline & inside sandboxed iframes
+    css = build_fm_font_face_css("FMRashmee x.ttf", embed_base64=True)
+    assert "VA_FM_FONT" in css and "data:font/ttf;base64," in css
+
+    # MCP helper + PIL proof PNG
+    proof_out = tmp_path / "fm_proof.png"
+    res = convert_sinhala_fm_tool("ඩිජිටල් ආර්ථිකය +34% හඬ", proof_png=str(proof_out))
+    assert res["ok"] is True and proof_out.exists() and proof_out.stat().st_size > 2000
+
+    # REST endpoints: /api/fonts/convert-fm and /api/fonts/file/FMRashmee x.ttf
+    client = TestClient(create_app())
+    r_conv = client.post("/api/fonts/convert-fm", json={"text": "ශ්‍රී ලංකා 2026"})
+    assert r_conv.status_code == 200 and r_conv.json()["has_sinhala"] is True
+    r_font = client.get("/api/fonts/file/FMRashmee%20x.ttf")
+    assert r_font.status_code == 200 and len(r_font.content) > 50000

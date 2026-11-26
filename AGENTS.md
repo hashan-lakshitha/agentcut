@@ -85,3 +85,19 @@ Never brute-force slow denoising or 9:16 reframing across an entire 30–120 min
 4. **Burn subtitles LAST** after zooms, B-roll overlays, scrims, progress bars, and white flashes.
 5. **Respect safe zones:** On `16:9` parliamentary footage with bottom-right Sign-Language PiP, use bottom captions `MarginV=38`, `scrim_spare_right_pip=True`, and keep badges in top-left clear of faces/maces. On `9:16` social Reels, keep bottom captions at `MarginV=265–275` above baked handles/UI chrome.
 6. **Skin-safe color grading:** Never push global saturation `2.5x+` on dark-wood + white-shirt scenes just to satisfy a 10% chroma floor; keep natural skin tones and report Kinocut QC metrics honestly.
+
+---
+
+## Sinhala FM Legacy Font Playbook (Mandatory AI Authoring Rules)
+
+To guarantee **100% broadcast-accurate Sinhala ispili (`ි`/`ී`), papili (`ු`/`ූ`), kombuwa (`ෙ`/`ේ`/`ො`/`ෝ`), rakaranshaya (`්‍ර`), yansaya (`්‍ය`), rephaya (`ර්`), and sanyaka (`ඟ`/`ඳ`/`ඬ`/`ඹ`)**:
+
+1. **Never hand-type raw FM ASCII gibberish (`äðg,a`) in prompts or templates.** Always write clean **Sinhala Unicode** and let AgentCut's verified `app/tools/sinhala_fm.py` engine convert it.
+2. **HTML / 3D Motion Overlays (`video_template_apply`, `video_render_html_overlay`, `video_render_motion_scene`):**
+   - Default BrandKit uses `fonts.sinhala_font_mode = "fm"` and `fonts.sinhala_fm = "FMRashmee x.ttf"` (users can upload any FM `.ttf`/`.otf` via `POST /api/fonts/upload` or drop it in `D:\video-agent\fonts\`).
+   - Pass normal Sinhala Unicode (even mixed with English/numbers like `"Clean Sri Lanka 2026 | +34% වර්ධනයක්"`). AgentCut's runtime (`VA_MOTION_RUNTIME_JS` + `build_fm_font_face_css`) automatically injects base64 `@font-face` (`'VA_FM_FONT'`) and splits Sinhala runs into `<span class="va-fm">...</span>` while keeping English, numbers, `%`, `Rs.`, and emojis in `<span class="va-en">...</span>`.
+   - When authoring **custom AI HTML `frame(t)` scenes**, ALWAYS mark Sinhala text containers with `data-va-id="..."` (or class `va-auto-fm`) so the runtime automatically converts them to FM glyphs in FM mode while preserving readable Unicode in `data-va-raw`.
+3. **Standalone / Custom FM Text Verification (`sinhala_convert_fm` MCP Tool):**
+   - Whenever you need verified FM text for custom scripts, DaVinci/CapCut titles, or want to double-check tricky words (`ඩිජිටල්`, `පාර්ලිමේන්තු`, `වර්ධනයක්`, `ශ්‍රී ලංකා`, `හඬ`, `ක්‍ෂේත්‍රය`, `කුරුණෑගල`), call `sinhala_convert_fm(text=..., font_filename="FMRashmee x.ttf", proof_png=...)` and **visually inspect `proof_png` via `read_file`**.
+4. **ASS Subtitles (`captions_build_fm`):**
+   - Wrap ALL English words, numbers, and non-FM symbols (`%`, `|`, `:`, `(`, `)`) in `<<EN:...>>` (e.g., `<<EN:34%>> වර්ධනයක්`), and ALWAYS inspect the generated `proof_png` via `read_file` before burning captions into video!
