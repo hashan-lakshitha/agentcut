@@ -59,11 +59,49 @@ def test_build_fm_captions_phrase_and_proof(tmp_path: Path) -> None:
     assert proof_out.exists() and proof_out.stat().st_size > 1000
     body = ass_out.read_text(encoding="utf-8")
     assert "Clean Sri Lanka" in body
-    assert "Style: Main,FMRashmee" in body
+    assert f"Style: Main,{res['fm_font_family']}" in body
+    assert res["margin_v"] == 78
     for ch in body:
         assert not ("\u0d80" <= ch <= "\u0dff")
     assert res["event_count"] == 2
     assert res["mode"] == "phrase"
+
+
+def test_smart_font_selection_and_mobile_safe_margin(tmp_path: Path) -> None:
+    from app.tools.captions import list_fonts, recommend_font_for_style
+
+    fl = list_fonts()
+    assert "recommendations" in fl
+    assert "viral_reel" in fl["recommendations"]
+    rec_pol = recommend_font_for_style("political_speech")
+    assert rec_pol["sinhala_fm_file"] in {"FMBasuru x.ttf", "FMGanganee x.ttf", "FMRashmee x.ttf"}
+
+    ass_si = tmp_path / "reel_si.ass"
+    res_si = build_fm_captions(
+        events=[{"start": 0.0, "end": 2.0, "style": "Highlight", "text": "<<EN:94,000>>න් <<EN:30>>න් <<EN:1>>ද?"}],
+        out_ass=str(ass_si),
+        proof_png="",
+        width=1080,
+        height=1920,
+        preset="reel_9_16",
+        video_style="political_speech",
+        margin_v=430,
+    )
+    assert res_si["margin_v"] == 430
+    assert ",430,1" in ass_si.read_text(encoding="utf-8")
+
+    ass_en = tmp_path / "reel_en.ass"
+    res_en = build_unicode_captions(
+        events=[{"start": 0.0, "end": 2.0, "style": "Highlight", "text": "1/30th of 94,000!"}],
+        out_ass=str(ass_en),
+        language="en",
+        width=1080,
+        height=1920,
+        preset="reel_9_16",
+        video_style="english_reel",
+    )
+    assert res_en["margin_v"] == 420
+    assert res_en["language"] == "en"
 
 
 def test_build_fm_captions_karaoke_and_en(tmp_path: Path) -> None:

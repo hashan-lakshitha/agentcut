@@ -157,7 +157,7 @@ def video_transcribe(
 
 @mcp.tool()
 def fonts_list() -> dict[str, Any]:
-    """List drop-in custom FM/TTF fonts in fonts/ and installed Noto Sinhala/Tamil/Latin system fonts."""
+    """List drop-in custom FM/Unicode/English fonts with style metadata and smart video-style recommendations."""
     return list_fonts()
 
 
@@ -168,13 +168,16 @@ def captions_build_fm(
     proof_png: str | None = None,
     width: int = 1920,
     height: int = 1080,
-    font_file: str = "FMRashmee x.ttf",
+    font_file: str | None = None,
+    en_font_file: str | None = None,
     font_size: int | None = None,
+    margin_v: int | None = None,
+    video_style: str | None = None,
     offset_s: float = 0.0,
     preset: str = "broadcast_16_9",
     mode: str = "phrase",
 ) -> dict[str, Any]:
-    """Generate legacy Sinhala FM ASS captions ('phrase' or 'karaoke', <<EN:...>> inline protection) + PIL glyph proof."""
+    """Generate bold legacy Sinhala FM ASS captions with matched bold EN/numbers, smart video_style font selection, custom margin_v & PIL proof."""
     return build_fm_captions(
         events=events,
         out_ass=out_ass,
@@ -182,7 +185,10 @@ def captions_build_fm(
         width=width,
         height=height,
         font_file=font_file,
+        en_font_file=en_font_file,
         font_size=font_size,
+        margin_v=margin_v,
+        video_style=video_style,
         offset_s=offset_s,
         preset=preset,
         mode=mode,
@@ -196,19 +202,25 @@ def captions_build_unicode(
     language: str = "si",
     width: int = 1080,
     height: int = 1920,
+    font_file: str | None = None,
     font_size: int | None = None,
+    margin_v: int | None = None,
+    video_style: str | None = None,
     offset_s: float = 0.0,
     preset: str = "reel_9_16",
     mode: str = "phrase",
 ) -> dict[str, Any]:
-    """Generate Unicode Sinhala/Tamil/English ASS captions ('phrase' or 'karaoke', Spacing=0 on Indic scripts)."""
+    """Generate Unicode Sinhala/Tamil/English ASS captions ('phrase' or 'karaoke', auto bold EN font, raised player-safe margin_v, Spacing=0 on Indic)."""
     return build_unicode_captions(
         events=events,
         out_ass=out_ass,
         language=language,
         width=width,
         height=height,
+        font_file=font_file,
         font_size=font_size,
+        margin_v=margin_v,
+        video_style=video_style,
         offset_s=offset_s,
         preset=preset,
         mode=mode,

@@ -83,8 +83,20 @@ Never brute-force slow denoising or 9:16 reframing across an entire 30–120 min
 2. **Always lock speaker `(anchor_x, anchor_y)`** across `normal <-> punch_in` cuts so eye height stays stationary.
 3. **Zero-drift `30ms` per-segment `afade` audio micro-fades** at cut boundaries (never `acrossfade` without overlapping video frames).
 4. **Burn subtitles LAST** after zooms, B-roll overlays, scrims, progress bars, and white flashes.
-5. **Respect safe zones:** On `16:9` parliamentary footage with bottom-right Sign-Language PiP, use bottom captions `MarginV=38`, `scrim_spare_right_pip=True`, and keep badges in top-left clear of faces/maces. On `9:16` social Reels, keep bottom captions at `MarginV=265–275` above baked handles/UI chrome.
-6. **Skin-safe color grading:** Never push global saturation `2.5x+` on dark-wood + white-shirt scenes just to satisfy a 10% chroma floor; keep natural skin tones and report Kinocut QC metrics honestly.
+5. **Respect safe zones (Player-Bar & Mobile Chrome Safe):**
+   - Never drop captions too close to the bottom edge where player seek bars or TikTok/Reels/FB UI cut through them!
+   - On `9:16` mobile Reels (`1080×1920`), default `MarginV=420` (chest/lower-middle sweet spot well above bottom UI & seek bars).
+   - On `16:9` broadcast (`1920×1080`), default `MarginV=78` (clear of player scrubber bars; use `scrim_spare_right_pip=True` on parliamentary Sign-Language PiP).
+6. **Smart Video-Style Font Selection (`fonts_list` + `video_style`):**
+   - Always pick a font matching the video's mood (`captions_build_fm(..., video_style=...)` or `captions_build_unicode(..., language="en", video_style=...)`):
+     - **Viral Reels / Political Climax (`viral_reel`, `political_speech`):** `FMBasuru x.ttf` + `Segoe UI Black.ttf` (bold matching numbers!)
+     - **Podcast / Interview / Documentary (`podcast_interview`):** `FMGanganee x.ttf` + `Segoe UI Black.ttf`
+     - **Breaking News / Bold Headlines (`news_broadcast`, `headline_punch`):** `FMGemunu x.ttf` + `Arial Black.ttf` / `Impact.ttf`
+     - **Cinematic Story / Travel (`story_cinematic`):** `Tharu Digital Run.ttf` + `Segoe UI Black.ttf`
+     - **Emotional Quotes / Poetry (`quote_emotional`):** `Tharu Digital Nidahasa.ttf` + `Segoe UI Black.ttf`
+     - **English Mobile Reels (`english_reel`):** `Segoe UI Black.ttf` (auto-selected on `language="en"`)
+   - Avoid skinny `FMRashmee x.ttf` or thin `Noto Sans` numbers on punchy social Reels!
+7. **Skin-safe color grading:** Never push global saturation `2.5x+` on dark-wood + white-shirt scenes just to satisfy a 10% chroma floor; keep natural skin tones and report Kinocut QC metrics honestly.
 
 ---
 

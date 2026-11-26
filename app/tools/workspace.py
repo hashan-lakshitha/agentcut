@@ -49,16 +49,16 @@ DEFAULT_BRANDKIT: dict[str, Any] = {
     },
     "fonts": {
         "sinhala": "Noto Sans Sinhala",
-        "sinhala_fm": "FMRashmee x.ttf",
+        "sinhala_fm": "FMBasuru x.ttf",
         "sinhala_font_mode": "fm",
         "tamil": "Noto Sans Tamil",
-        "english": "Inter",
+        "english": "Segoe UI Black.ttf",
         "mono": "DejaVu Sans Mono",
     },
     "safe_zones": {
         "pip_spare_bottom_right": True,
-        "reel_bottom_margin_px": 270,
-        "broadcast_bottom_margin_px": 42,
+        "reel_bottom_margin_px": 420,
+        "broadcast_bottom_margin_px": 78,
     },
     "logo_rel_path": None,
 }

@@ -223,7 +223,7 @@ def resolve_fm_font_path(font_filename: str | None = None) -> Path | None:
         for fp in sorted(fdir.iterdir()):
             if fp.is_file() and fp.name.lower() == target:
                 return fp
-    for default_name in ("FMRashmee x.ttf", "FMGanganee x.ttf", "FMAbhaya x.ttf"):
+    for default_name in ("FMBasuru x.ttf", "FMGanganee x.ttf", "FMGemunu x.ttf", "FMRashmee x.ttf", "FMAbhaya Bold.ttf"):
         fp = fdir / default_name
         if fp.is_file():
             return fp

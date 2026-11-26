@@ -21,7 +21,11 @@ class CaptionsBuildBody(BaseModel):
     mode: str = "phrase"
     language: str = "si"
     preset: str = "broadcast_16_9"
-    font_file: str = "FMRashmee x.ttf"
+    font_file: str | None = None
+    en_font_file: str | None = None
+    video_style: str | None = None
+    font_size: int | None = None
+    margin_v: int | None = None
     width: int = 1920
     height: int = 1080
     offset_s: float = 0.0
@@ -50,6 +54,10 @@ def api_build_captions(project_id: str, body: CaptionsBuildBody) -> dict[str, An
                 width=body.width,
                 height=body.height,
                 font_file=body.font_file,
+                en_font_file=body.en_font_file,
+                font_size=body.font_size,
+                margin_v=body.margin_v,
+                video_style=body.video_style,
                 offset_s=body.offset_s,
                 preset=body.preset,
                 mode=body.mode,
@@ -62,6 +70,10 @@ def api_build_captions(project_id: str, body: CaptionsBuildBody) -> dict[str, An
                 language=body.language,
                 width=body.width,
                 height=body.height,
+                font_file=body.font_file,
+                font_size=body.font_size,
+                margin_v=body.margin_v,
+                video_style=body.video_style,
                 offset_s=body.offset_s,
                 preset=body.preset,
                 mode=body.mode,
@@ -77,7 +89,7 @@ def api_build_captions(project_id: str, body: CaptionsBuildBody) -> dict[str, An
         mode=body.mode,
         language=body.language,
         preset=body.preset,
-        font_file=body.font_file,
+        font_file=res.get("fm_font_file") or res.get("font_file") or body.font_file or "FMBasuru x.ttf",
         events=body.events,
         last_ass_path=ass_rel,
         last_proof_path=proof_rel,
