@@ -26,14 +26,25 @@ const DEFAULT_GRADE: ColorGradeConfig = {
   vignette: 0,
 };
 
+function readSessionEditorState(projectId: string): { activeVideoRel?: string; curTime?: number } {
+  try {
+    const raw = sessionStorage.getItem(`agentcut:editor:${projectId}`);
+    return raw ? JSON.parse(raw) : {};
+  } catch {
+    return {};
+  }
+}
+
 export function useEditorState(projectId: string, onNotify: (msg: string, kind?: "ok" | "err") => void) {
+  const initialSession = useMemo(() => readSessionEditorState(projectId), [projectId]);
   const [data, setData] = useState<ProjectDetailResponse | null>(null);
-  const [activeVideoRel, setActiveVideoRel] = useState("");
+  const [loadError, setLoadError] = useState<string | null>(null);
+  const [activeVideoRel, setActiveVideoRel] = useState(initialSession.activeVideoRel || "");
 
   const videoRef = useRef<HTMLVideoElement | null>(null);
   const iframeRef = useRef<HTMLIFrameElement | null>(null);
   const [playing, setPlaying] = useState(false);
-  const [curTime, setCurTime] = useState(0);
+  const [curTime, setCurTime] = useState(initialSession.curTime || 0);
   const [vidDur, setVidDur] = useState(10);
   const [noteMode, setNoteMode] = useState(false);
 
@@ -52,19 +63,38 @@ export function useEditorState(projectId: string, onNotify: (msg: string, kind?:
   const [colorGrade, setColorGrade] = useState<ColorGradeConfig>(DEFAULT_GRADE);
   const [busy, setBusy] = useState<string | null>(null);
 
+  const activeVideoRelRef = useRef(activeVideoRel);
+  activeVideoRelRef.current = activeVideoRel;
+  const eventsCountRef = useRef(events.length);
+  eventsCountRef.current = events.length;
+
+  useEffect(() => {
+    try {
+      sessionStorage.setItem(
+        `agentcut:editor:${projectId}`,
+        JSON.stringify({ activeVideoRel, curTime: Number(curTime.toFixed(2)) })
+      );
+    } catch {
+      // ignore storage quota errors
+    }
+  }, [projectId, activeVideoRel, curTime]);
+
   const load = useCallback(async () => {
     try {
+      setLoadError(null);
       const res = await api.getProject(projectId);
       setData(res);
       if (res.project.duration_s) setVidDur(res.project.duration_s);
-      if (!activeVideoRel) {
+      const curRel = activeVideoRelRef.current;
+      const hasCurrent = curRel && res.files.some((f) => f.rel_path === curRel && f.kind === "video");
+      if (!hasCurrent) {
         const src = res.files.find((f) => f.rel_path === "source.mp4") || res.files.find((f) => f.kind === "video");
         if (src) setActiveVideoRel(src.rel_path);
       }
       setLocalOverlays(res.manifest?.overlays || []);
       if (res.tweaks?.overlays) setLocalTweaks(res.tweaks.overlays);
       if (res.manifest?.color_grade) setColorGrade(res.manifest.color_grade);
-      if (res.caption_draft && events.length === 0) {
+      if (res.caption_draft && eventsCountRef.current === 0) {
         setEvents(res.caption_draft.events || []);
         if (res.caption_draft.last_ass_path) setAssRelPath(res.caption_draft.last_ass_path);
         if (res.caption_draft.last_proof_path) {
@@ -72,13 +102,15 @@ export function useEditorState(projectId: string, onNotify: (msg: string, kind?:
         }
       }
     } catch (e: any) {
-      onNotify(e.message, "err");
+      const msg = e?.message || "Failed to load project.";
+      setLoadError(msg);
+      onNotify(msg, "err");
     }
-  }, [projectId, activeVideoRel, events.length, onNotify]);
+  }, [projectId, onNotify]);
 
   useEffect(() => {
     load();
-  }, [projectId]);
+  }, [load]);
 
   // Real-time Server-Sent Events (SSE) subscription for running background jobs (replaces blind polling)
   const runningJobIds = useMemo(
@@ -128,6 +160,7 @@ export function useEditorState(projectId: string, onNotify: (msg: string, kind?:
 
   useEffect(() => {
     const onMsg = (ev: MessageEvent) => {
+      if (iframeRef.current?.contentWindow && ev.source !== iframeRef.current.contentWindow) return;
       if (ev.data?.type === "va:elements" && ev.data.overlayId) {
         setElementsByOverlay((prev) => ({ ...prev, [ev.data.overlayId]: ev.data.elements || [] }));
       }
@@ -331,6 +364,7 @@ export function useEditorState(projectId: string, onNotify: (msg: string, kind?:
 
   return {
     data,
+    loadError,
     load,
     activeVideoRel,
     setActiveVideoRel,

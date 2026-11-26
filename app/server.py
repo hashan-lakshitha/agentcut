@@ -8,9 +8,9 @@ from pathlib import Path
 from typing import Any
 
 import uvicorn
-from fastapi import FastAPI, HTTPException
+from fastapi import FastAPI, HTTPException, Request
 from fastapi.middleware.cors import CORSMiddleware
-from fastapi.responses import FileResponse, JSONResponse
+from fastapi.responses import FileResponse, JSONResponse, Response
 from fastapi.staticfiles import StaticFiles
 
 from app.api import router as studio_router
@@ -60,6 +60,21 @@ def create_app() -> FastAPI:
         allow_headers=["*"],
     )
 
+    @app.middleware("http")
+    async def no_stale_cache_headers(request: Request, call_next: Any) -> Response:
+        resp = await call_next(request)
+        path = request.url.path
+        if path.startswith("/api/") and not path.startswith("/api/media/"):
+            resp.headers.setdefault("Cache-Control", "no-store, no-cache, must-revalidate, max-age=0")
+            resp.headers.setdefault("Pragma", "no-cache")
+        elif path.startswith("/assets/"):
+            resp.headers.setdefault("Cache-Control", "public, max-age=31536000, immutable")
+        return resp
+
+    @app.get("/favicon.ico", include_in_schema=False)
+    async def favicon() -> Response:
+        return Response(status_code=204)
+
     @app.get("/health")
     async def health() -> JSONResponse:
         return JSONResponse(
@@ -96,7 +111,14 @@ def create_app() -> FastAPI:
             candidate = (dist / full_path).resolve()
             if full_path and dist.resolve() in candidate.parents and candidate.is_file():
                 return FileResponse(str(candidate))
-            return FileResponse(str(dist / "index.html"))
+            return FileResponse(
+                str(dist / "index.html"),
+                headers={
+                    "Cache-Control": "no-store, no-cache, must-revalidate, max-age=0",
+                    "Pragma": "no-cache",
+                    "Expires": "0",
+                },
+            )
 
     return app
 

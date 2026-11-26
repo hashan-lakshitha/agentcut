@@ -7,6 +7,16 @@ import { SettingsModal } from "./components/SettingsModal";
 import { EditorShell } from "./components/editor/EditorShell";
 import type { DoctorInfo, JobSummary, Project } from "./types";
 
+function getProjectIdFromUrl(): string | null {
+  try {
+    const params = new URLSearchParams(window.location.search);
+    const id = params.get("project");
+    return id && id.trim() ? id.trim() : null;
+  } catch {
+    return null;
+  }
+}
+
 export default function App() {
   const [authChecked, setAuthChecked] = useState(false);
   const [authEnabled, setAuthEnabled] = useState(false);
@@ -18,9 +28,32 @@ export default function App() {
   const [projects, setProjects] = useState<Project[]>([]);
   const [discoverable, setDiscoverable] = useState<Array<{ folder: string; source_file: string; host_path: string }>>([]);
   const [activeJobs, setActiveJobs] = useState<JobSummary[]>([]);
-  const [selectedProjectId, setSelectedProjectId] = useState<string | null>(null);
+  const [selectedProjectId, setSelectedProjectId] = useState<string | null>(() => getProjectIdFromUrl());
   const [settingsOpen, setSettingsOpen] = useState(false);
   const [toast, setToast] = useState<{ msg: string; kind: "ok" | "err" } | null>(null);
+
+  const openProject = useCallback((id: string) => {
+    setSelectedProjectId(id);
+    const url = `/editor?project=${encodeURIComponent(id)}`;
+    if (window.location.pathname + window.location.search !== url) {
+      window.history.pushState({ projectId: id }, "", url);
+    }
+  }, []);
+
+  const closeProject = useCallback(() => {
+    setSelectedProjectId(null);
+    if (window.location.pathname !== "/" || window.location.search) {
+      window.history.pushState({}, "", "/");
+    }
+  }, []);
+
+  useEffect(() => {
+    const onPop = () => {
+      setSelectedProjectId(getProjectIdFromUrl());
+    };
+    window.addEventListener("popstate", onPop);
+    return () => window.removeEventListener("popstate", onPop);
+  }, []);
 
   const notify = useCallback((msg: string, kind: "ok" | "err" = "ok") => {
     setToast({ msg, kind });
@@ -79,11 +112,11 @@ export default function App() {
   const handleLogout = async () => {
     await api.logout();
     setAuthenticated(false);
-    setSelectedProjectId(null);
+    closeProject();
   };
 
   if (!authChecked) {
-    return <div className="flex h-screen items-center justify-center text-sm text-slate-400">Starting Video Agent Studio...</div>;
+    return <div className="flex h-dvh items-center justify-center bg-[#0A0A0B] text-sm text-zinc-400">Starting AgentCut...</div>;
   }
 
   if (authEnabled && !authenticated) {
@@ -95,7 +128,7 @@ export default function App() {
               <Film className="h-5 w-5 text-white" />
             </div>
             <div>
-              <h1 className="text-base font-bold text-white">Video Agent Studio</h1>
+              <h1 className="text-base font-bold text-white">AgentCut Studio</h1>
               <p className="text-xs text-slate-400">Protected Studio Workspace</p>
             </div>
           </div>
@@ -128,7 +161,7 @@ export default function App() {
           projectId={selectedProjectId}
           doctor={doctor}
           onBack={() => {
-            setSelectedProjectId(null);
+            closeProject();
             loadAll();
           }}
           onOpenSettings={() => setSettingsOpen(true)}
@@ -141,7 +174,7 @@ export default function App() {
             activeJobs={activeJobs}
             authEnabled={authEnabled}
             onGoHome={() => {
-              setSelectedProjectId(null);
+              closeProject();
               loadAll();
             }}
             onOpenSettings={() => setSettingsOpen(true)}
@@ -150,7 +183,7 @@ export default function App() {
           <Dashboard
             projects={projects}
             discoverable={discoverable}
-            onSelectProject={(id) => setSelectedProjectId(id)}
+            onSelectProject={openProject}
             onRefresh={loadAll}
             onNotify={notify}
           />

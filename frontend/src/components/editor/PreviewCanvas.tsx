@@ -205,7 +205,11 @@ export function PreviewCanvas({
       <div className="relative flex min-h-0 flex-1 items-center justify-center overflow-hidden bg-[#0E0E10] p-3">
         <div
           ref={stageBoxRef}
-          style={{ aspectRatio: `${width || 16} / ${height || 9}` }}
+          style={{
+            aspectRatio: `${width || 16} / ${height || 9}`,
+            height: isPortrait ? "100%" : undefined,
+            width: isPortrait ? undefined : "100%",
+          }}
           onClick={() => {
             if (!noteMode) {
               onSelectEl(null);
@@ -247,7 +251,13 @@ export function PreviewCanvas({
               onPause={() => onPlayingChange(false)}
               onTimeUpdate={(e) => onTimeUpdate(e.currentTarget.currentTime)}
               onLoadedMetadata={(e) => {
-                if (Number.isFinite(e.currentTarget.duration)) onLoadedDuration(e.currentTarget.duration);
+                const dur = e.currentTarget.duration;
+                if (Number.isFinite(dur)) {
+                  onLoadedDuration(dur);
+                  if (currentTime > 0.1 && currentTime < dur && e.currentTarget.currentTime < 0.1) {
+                    e.currentTarget.currentTime = currentTime;
+                  }
+                }
               }}
               className="h-full w-full object-contain"
             />

@@ -27,9 +27,9 @@ export function Header({ doctor, activeJobs, authEnabled, onGoHome, onOpenSettin
           </div>
           <div>
             <div className="flex items-center gap-2">
-              <span className="text-sm font-bold tracking-tight text-white">Video Agent Studio</span>
+              <span className="text-sm font-bold tracking-tight text-white">AgentCut</span>
               <span className="rounded bg-slate-800 px-1.5 py-0.5 text-[10px] font-semibold text-indigo-300">
-                v{doctor?.version ?? "1.0.0"}
+                v{doctor?.version ?? "2.0.0"}
               </span>
             </div>
             <p className="text-[11px] text-slate-400">Sinhala / Tamil / EN AI Video Studio + MCP</p>

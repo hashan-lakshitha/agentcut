@@ -25,15 +25,58 @@ interface Props {
   onNotify: (msg: string, kind?: "ok" | "err") => void;
 }
 
+const VALID_TOOLS: EditorToolTab[] = ["media", "motion", "textcut", "highlights", "captions", "enhance", "adjust", "notes"];
+
+function getToolFromUrl(): EditorToolTab {
+  try {
+    const t = new URLSearchParams(window.location.search).get("tool") as EditorToolTab | null;
+    return t && VALID_TOOLS.includes(t) ? t : "media";
+  } catch {
+    return "media";
+  }
+}
+
 export function EditorShell({ projectId, doctor, onBack, onOpenSettings, onNotify }: Props) {
-  const [activeTool, setActiveTool] = useState<EditorToolTab>("media");
+  const [activeTool, setActiveToolState] = useState<EditorToolTab>(() => getToolFromUrl());
   const [exportOpen, setExportOpen] = useState(false);
   const st = useEditorState(projectId, onNotify);
 
+  const setActiveTool = (tool: EditorToolTab) => {
+    setActiveToolState(tool);
+    try {
+      const params = new URLSearchParams(window.location.search);
+      params.set("project", projectId);
+      params.set("tool", tool);
+      window.history.replaceState({ projectId, tool }, "", `/editor?${params.toString()}`);
+    } catch {
+      // ignore history errors
+    }
+  };
+
   if (!st.data) {
     return (
-      <div className="flex h-screen items-center justify-center bg-[#0A0A0B] text-xs text-zinc-400">
-        Loading editor workspace...
+      <div className="flex h-dvh w-full flex-col items-center justify-center gap-3 bg-[#0A0A0B] p-6 text-xs text-zinc-400">
+        {st.loadError ? (
+          <>
+            <p className="text-sm font-medium text-red-400">Could not load project: {st.loadError}</p>
+            <div className="flex items-center gap-2">
+              <button
+                onClick={st.load}
+                className="rounded-lg bg-[#2EA8FF] px-3 py-1.5 font-semibold text-[#05080D] hover:bg-[#52B8FF]"
+              >
+                Retry
+              </button>
+              <button
+                onClick={onBack}
+                className="rounded-lg border border-white/10 bg-[#141416] px-3 py-1.5 text-zinc-200 hover:bg-white/5"
+              >
+                Back to Projects
+              </button>
+            </div>
+          </>
+        ) : (
+          <span>Loading editor workspace...</span>
+        )}
       </div>
     );
   }
@@ -43,7 +86,7 @@ export function EditorShell({ projectId, doctor, onBack, onOpenSettings, onNotif
   const enabledOverlaysCount = st.localOverlays.filter((o) => o.enabled !== false).length;
 
   return (
-    <div className="flex h-screen w-screen flex-col overflow-hidden bg-[#0A0A0B] text-zinc-100">
+    <div className="flex h-dvh w-full flex-col overflow-hidden bg-[#0A0A0B] text-zinc-100">
       <EditorHeader
         project={project}
         videoFiles={st.videoFiles}
